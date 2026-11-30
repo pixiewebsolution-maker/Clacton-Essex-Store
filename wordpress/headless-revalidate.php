@@ -54,6 +54,9 @@ add_action( 'woocommerce_product_set_stock', fn() => ces_headless_revalidate( ar
 add_action( 'woocommerce_variation_set_stock', fn() => ces_headless_revalidate( array( 'products' ) ) );
 
 // Category edits
+foreach ( array( 'created_product_brand', 'edited_product_brand', 'delete_product_brand' ) as $hook ) {
+	add_action( $hook, fn() => ces_headless_revalidate( array( 'brands', 'products' ) ) );
+}
 foreach ( array( 'created_product_cat', 'edited_product_cat', 'delete_product_cat' ) as $hook ) {
 	add_action( $hook, fn() => ces_headless_revalidate( array( 'categories', 'products' ) ) );
 }

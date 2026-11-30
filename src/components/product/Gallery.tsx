@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { ProductImage } from "./ProductImage";
+import { fillsTile, ProductImage } from "./ProductImage";
 
 export function Gallery({ images, name, category, size }: { images: string[]; name: string; category?: string; size?: string | null }) {
   const [active, setActive] = useState(0);
@@ -13,7 +13,7 @@ export function Gallery({ images, name, category, size }: { images: string[]; na
   return (
     <div>
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-white">
-        <Image src={images[active]} alt={name} fill priority sizes="(min-width:1024px) 600px, 100vw" className={images[active].includes("images.unsplash.com") ? "object-cover" : "object-contain p-8"} />
+        <Image src={images[active]} alt={name} fill priority sizes="(min-width:1024px) 600px, 100vw" className={fillsTile(images[active]) ? "object-cover" : "object-contain p-8"} />
       </div>
       {images.length > 1 && (
         <div className="mt-3 flex gap-3">

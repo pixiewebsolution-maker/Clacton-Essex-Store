@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { HeartHandshake, Leaf, MapPin, Wallet } from "lucide-react";
+import { CookingPot, Footprints, MapPin, Wheat } from "lucide-react";
 import { site } from "@/lib/site";
 import { unsplash } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: `${site.legalName}: your friend & partner for Kerala and South Indian groceries in Clacton-on-Sea since ${site.established}.`,
+  description: `${site.legalName} sells Kerala and South Indian groceries, kitchen appliances and footwear in ${site.address.city}.`,
 };
 
 const values = [
-  { icon: HeartHandshake, title: "Friend & partner", text: "We're the shop you can ring, message or pop into. We know our regulars by name and order." },
-  { icon: Leaf, title: "Authentic brands", text: "The labels you grew up with, from Kerala, Tamil Nadu and beyond, and not watered-down substitutes." },
-  { icon: Wallet, title: "Fair prices", text: "Weekly Wallet Savers and Price Cutters keep the monthly shop affordable for families." },
-  { icon: MapPin, title: "Rooted in Essex", text: `A local ${site.address.city} business serving Tendring and beyond since ${site.established}.` },
+  { icon: Wheat, title: "Kerala groceries", text: "Matta rice, breakfast flours, spices, pickles, snacks and more." },
+  { icon: CookingPot, title: "Kitchen and appliances", text: "Mixer grinders, puttu makers, cookers and cookware." },
+  { icon: Footprints, title: "Everyday footwear", text: "Cushioned sandals in a choice of styles and sizes." },
+  { icon: MapPin, title: "Based in Clacton", text: `Find us at ${site.address.line1}, ${site.address.city}, or order online.` },
 ];
 
 export default function AboutPage() {
@@ -25,18 +25,14 @@ export default function AboutPage() {
         <Breadcrumbs items={[{ label: "About" }]} />
         <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-bold text-brand-600">Established {site.established} in {site.address.city}</p>
-            <h1 className="mt-3 text-[40px] leading-[1.05] font-bold sm:text-[56px]">
-              A little piece of <span className=" font-semibold text-brand-600">home</span>, on the Essex coast.
-            </h1>
-            <p className="mt-6 text-[17px] leading-relaxed text-muted">
-              {site.legalName} started with a simple idea: nobody should have to drive to London for matta rice, fresh karimeen or a proper
-              puttu kutti. Today our shelves hold hundreds of Kerala and South Indian essentials, from everyday rice and spices to the steel and
-              clay kitchenware that&apos;s hard to find anywhere else in the UK.
+            <h1 className="text-[38px] leading-[1.08] font-bold sm:text-[52px]">Kerala groceries and more, here in Clacton</h1>
+            <p className="mt-6 text-[18.5px] leading-relaxed text-muted">
+              {site.legalName} sells Kerala and South Indian groceries, kitchen appliances, cookware and footwear. Our range includes
+              matta rice, breakfast flours, spices, pickles, snacks and fish.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              Our horse logo stands for what we want to be for every customer: a strong, dependable{" "}
-              <b className="text-ink">friend & partner</b>, there for the weekly shop and the festival feast alike.
+            <p className="mt-4 text-[18.5px] leading-relaxed text-muted">
+              Order online for local delivery or free click and collect. If you can&apos;t find a product, send us a message and
+              we&apos;ll let you know whether we can supply it.
             </p>
             <Link href="/shop" className="btn-primary mt-8">
               Start shopping

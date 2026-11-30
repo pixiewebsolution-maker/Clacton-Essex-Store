@@ -14,7 +14,7 @@ export default function WishlistPage() {
     <section className="container-x pt-8">
       <Breadcrumbs items={[{ label: "Favourites" }]} />
       <h1 className="mt-4 text-[34px] font-bold sm:text-[44px]">Your favourites</h1>
-      <p className="mt-1 text-muted">Saved on this device, so your regular shop is always one tap away.</p>
+      <p className="mt-1 text-muted">Your favourites are saved on this device.</p>
       {!mounted ? (
         <div className="mt-8 h-72 animate-pulse rounded-2xl bg-white" />
       ) : items.length === 0 ? (
@@ -23,7 +23,7 @@ export default function WishlistPage() {
             <Heart className="size-9" />
           </span>
           <p className="mt-5 text-lg font-bold">No favourites yet</p>
-          <p className="mt-1 text-sm text-muted">Tap the heart on any product to save it here.</p>
+          <p className="mt-1 text-sm text-muted">Select the heart on a product to save it here.</p>
           <Link href="/shop" className="btn-primary mt-6">
             Browse products
           </Link>

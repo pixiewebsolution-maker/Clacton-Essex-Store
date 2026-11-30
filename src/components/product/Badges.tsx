@@ -16,5 +16,5 @@ export function ProductBadges({ product, className }: { product: Pick<Product, "
     tone = "bg-brand-500 text-white";
   }
   if (!label) return null;
-  return <span className={cn("inline-block rounded-md px-2 py-1 text-[11px] leading-none font-bold", tone, className)}>{label}</span>;
+  return <span className={cn("inline-block rounded-md px-2 py-1 text-[12.5px] leading-none font-bold", tone, className)}>{label}</span>;
 }

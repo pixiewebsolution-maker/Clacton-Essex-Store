@@ -18,6 +18,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const input =
   process.argv[2] ?? path.join(ROOT, "..", "ASSETS", "Clacton Essex Store's - store.link - Products.csv");
 
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "src", "data", f), "utf8"));
+const BRANDS = readJson("brands.json").map((b) => ({ ...b, re: new RegExp(b.match, "i") }));
+/** Hand-checked names, descriptions and photos for the products on show. */
+const CURATED = Object.fromEntries(readJson("showcase.json").map((p) => [p.slug, p]));
+
 const raw = fs.readFileSync(input, "utf8").replace(/^﻿/, "");
 const { data: rows } = Papa.parse(raw, { header: true, skipEmptyLines: true });
 
@@ -25,21 +30,21 @@ const { data: rows } = Papa.parse(raw, { header: true, skipEmptyLines: true });
 /* Categories                                                          */
 /* ------------------------------------------------------------------ */
 export const CATEGORIES = [
-  { slug: "rice", name: "Rice", description: "Matta, basmati, jeerakasala, sona masoori and more." },
-  { slug: "atta-flours", name: "Atta & Flours", description: "Chakki atta, maida, gram flour and steamed flours." },
-  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Puttu podi, dosa & idli mixes, porotta, payasam mixes." },
-  { slug: "spices-masalas", name: "Spices & Masalas", description: "Whole spices, ground powders and ready masalas." },
-  { slug: "pulses-dals", name: "Pulses & Dals", description: "Moong, urad, chana, chickpeas and lentils." },
-  { slug: "snacks-sweets", name: "Snacks & Sweets", description: "Banana chips, mixtures, halwa, biscuits and pappad." },
-  { slug: "pickles", name: "Pickles", description: "Mango, lime, gooseberry and fish pickles." },
-  { slug: "oil-ghee", name: "Oil & Ghee", description: "Coconut oil, sunflower oil and pure butter ghee." },
-  { slug: "pantry", name: "Pantry Staples", description: "Sugar, salt, coconut, milk powder and everyday basics." },
-  { slug: "fresh-vegetables", name: "Fresh Vegetables", description: "Kerala and Indian vegetables, fresh every week." },
-  { slug: "fish-seafood", name: "Fish & Seafood", description: "Chilled and fresh-frozen fish, prawns and dry fish." },
-  { slug: "frozen", name: "Frozen Foods", description: "Frozen curries, vegetables, meat, porotta and pulps." },
-  { slug: "kitchenware", name: "Kitchenware & Cookware", description: "Steel vessels, chatties, knives, pooja items and disposables." },
-  { slug: "household", name: "Household & Personal Care", description: "Cleaning, personal care, herbal oils and home needs." },
-  { slug: "footwear", name: "Footwear", description: "Comfortable cushioned footwear for ladies and gents." },
+  { slug: "rice", name: "Rice", description: "Matta, basmati, jeerakasala and idli rice, from 1kg packs to family-size sacks." },
+  { slug: "atta-flours", name: "Atta & Flours", description: "Chapati atta, maida, gram flour, ragi and rava." },
+  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Puttu podi, appam and idli mixes, vermicelli and payasam mixes." },
+  { slug: "spices-masalas", name: "Spices & Masalas", description: "Whole spices, ground powders and ready-blended masalas." },
+  { slug: "pulses-dals", name: "Pulses & Dals", description: "Lentils, beans, chickpeas and dals for everyday cooking." },
+  { slug: "snacks-sweets", name: "Snacks & Sweets", description: "Banana chips, murukku, mixture, halwa, biscuits and pappad." },
+  { slug: "pickles", name: "Pickles", description: "Mango, lime, garlic, gooseberry, fish and prawn pickles." },
+  { slug: "oil-ghee", name: "Oil & Ghee", description: "Coconut, sunflower and gingelly oils, plus pure butter ghee." },
+  { slug: "pantry", name: "Pantry Staples", description: "Coconut, jaggery, tamarind, sugar, salt and other essentials." },
+  { slug: "fresh-vegetables", name: "Fresh Vegetables", description: "A small selection of vegetables. Ask us what is available." },
+  { slug: "fish-seafood", name: "Fish & Seafood", description: "Chilled and frozen fish, prawns and crab, plus dried fish." },
+  { slug: "frozen", name: "Frozen Foods", description: "Porotta, ready-made Kerala dishes, tapioca, coconut and meat." },
+  { slug: "kitchenware", name: "Kitchen & Appliances", description: "Mixer grinders, puttu makers, idli cookers and more for Kerala cooking." },
+  { slug: "household", name: "Household & Personal Care", description: "Toiletries, herbal care and everyday items for the home." },
+  { slug: "footwear", name: "Footwear", description: "Cushioned sandals and everyday shoes for women and men." },
 ];
 
 const DIRECT = {
@@ -142,14 +147,15 @@ function cleanName(original) {
   // Footwear size list "( 5/36 , 6/37 ... )"
   const sz = s.match(/\(\s*(\d+\/\d+\s*(,\s*\d+\/\d+\s*)+)\)/);
   if (sz) {
-    sizes = sz[1].split(",").map((x) => `UK ${x.trim().replace("/", " / EU ")}`);
+    sizes = sz[1].split(",").map((x) => `Size ${x.trim().replace("/", " (EU ")})`);
     s = s.replace(sz[0], " ");
   }
 
   // Multibuy "2 + 1", "4 + 1 @ 4.20"
   const multi = s.match(/(\d+)\s*\+\s*(\d+)\s*(?:special offer)?[^@]*?(?:@\s*£?\s*(\d+(?:\.\d+)?))?/i);
   if (multi && (flags.combo || /special offer|offer/i.test(s))) {
-    offerText = `Buy ${multi[1]} get ${multi[2]} free${multi[3] ? `, ${Number(multi[1]) + Number(multi[2])} for £${Number(multi[3]).toFixed(2)}` : ""}`;
+    // The sheet does not say whether the price covers one pack or the whole bundle, so never promise "free".
+    offerText = `${multi[1]} + ${multi[2]} offer pack${multi[3] ? `, £${Number(multi[3]).toFixed(2)}` : ""}`;
   }
 
   // Expiry / best-before notes
@@ -237,7 +243,9 @@ const money = (v) => {
 /* ------------------------------------------------------------------ */
 const products = [];
 const slugs = new Set();
-const skipped = { hidden: 0, noPrice: 0 };
+const skipped = { hidden: 0, noPrice: 0, notSold: 0 };
+// In the product sheet, but the shop has asked for these not to be sold online.
+const NOT_SOLD = new Set(["fresh-vegetables"]);
 
 rows.forEach((r, i) => {
   const rawName = (r.Name ?? "").trim();
@@ -277,6 +285,7 @@ rows.forEach((r, i) => {
   slugs.add(slug);
 
   const category = resolveCategory(r.Category ?? "", rawName);
+  if (NOT_SOLD.has(category)) return void skipped.notSold++;
   const badges = [];
   if (cleaned.flags.walletSaver) badges.push("wallet-saver");
   if (cleaned.flags.priceCutter) badges.push("price-cutter");
@@ -288,10 +297,11 @@ rows.forEach((r, i) => {
     id: i + 1,
     sku: `CES-${String(i + 1).padStart(4, "0")}`,
     slug,
-    name: cleaned.name,
+    name: cleaned.name.replace(/^(br|bramins|bhramins)\s+/i, "Brahmins "),
     price,
     regularPrice,
     categories: [category],
+    brand: BRANDS.find((b) => b.re.test(rawName))?.slug ?? null,
     image: /^https?:\/\//.test(thumb) ? thumb : null,
     size,
     stock,
@@ -324,7 +334,10 @@ fs.writeFileSync(path.join(ROOT, "src", "data", "catalog.json"), JSON.stringify(
 /* WooCommerce importer CSV ------------------------------------------ */
 const BADGE_TAG = { "wallet-saver": "Wallet Saver", "price-cutter": "Price Cutter", "special-offer": "Special Offer" };
 const catName = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
-const wooRows = products.map((p) => ({
+const brandName = Object.fromEntries(BRANDS.map((b) => [b.slug, b.name]));
+const curatedImage = (src) =>
+  src.startsWith("unsplash:") ? `https://images.unsplash.com/${src.slice(9)}?auto=format&fit=crop&w=1200&h=1200&q=80&fm=jpg` : "";
+const wooRows = products.map((p) => ({ ...p, ...(CURATED[p.slug] ?? {}) })).map((p) => ({
   Type: "simple",
   SKU: p.sku,
   Name: p.name,
@@ -333,15 +346,17 @@ const wooRows = products.map((p) => ({
   "Is featured?": p.featured ? 1 : 0,
   "Visibility in catalog": "visible",
   "Short description": [p.offerText, p.bestBefore ? `Best before: ${p.bestBefore}` : null].filter(Boolean).join(". "),
-  Description: "",
+  Description: p.description ?? "",
   "Tax status": "taxable",
   "In stock?": p.inStock ? 1 : 0,
   Stock: p.stock ?? "",
   "Regular price": (p.regularPrice ?? p.price).toFixed(2),
   "Sale price": p.regularPrice ? p.price.toFixed(2) : "",
   Categories: catName[p.categories[0]],
-  Tags: p.badges.map((b) => BADGE_TAG[b]).join(", "),
-  Images: p.image ?? "",
+  Brands: p.brand ? brandName[p.brand] : "",
+  Tags: [...p.badges.map((b) => BADGE_TAG[b]), ...(p.wholesale ? ["Wholesale"] : []), ...(p.department ? [{ women: "Womens", men: "Mens" }[p.department]] : [])].join(", "),
+  // Photos stored under /products/ need uploading to the WordPress media library by hand.
+  Images: CURATED[p.slug] ? curatedImage(p.image) : (p.image ?? ""),
   "Attribute 1 name": p.size ? "Pack size" : p.sizes ? "Size" : "",
   "Attribute 1 value(s)": p.size ?? (p.sizes ? p.sizes.join(", ") : ""),
   "Attribute 1 visible": p.size || p.sizes ? 1 : "",
@@ -352,5 +367,5 @@ fs.mkdirSync(path.join(ROOT, "wordpress"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "wordpress", "woocommerce-products.csv"), Papa.unparse(wooRows));
 
 console.log(`✔ ${products.length} products in ${categories.length} categories`);
-console.log(`  skipped: ${skipped.hidden} hidden, ${skipped.noPrice} without a price`);
+console.log(`  skipped: ${skipped.hidden} hidden, ${skipped.noPrice} without a price, ${skipped.notSold} not sold (vegetables)`);
 console.table(categories.map(({ name, count }) => ({ name, count })));

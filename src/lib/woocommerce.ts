@@ -1,5 +1,6 @@
 import "server-only";
-import type { Badge, Category, Post, Product, ProductPage, ProductQuery } from "./types";
+import brandData from "@/data/brands.json";
+import type { Badge, Brand, BrandGroup, Category, Post, Product, ProductPage, ProductQuery } from "./types";
 import { stripHtml } from "./utils";
 
 /**
@@ -45,6 +46,8 @@ interface StoreProduct {
   images: StoreImage[];
   categories: StoreTerm[];
   tags: StoreTerm[];
+  /** Built-in WooCommerce brands */
+  brands?: StoreTerm[];
   attributes: { name: string; terms: { name: string }[] }[];
   is_in_stock: boolean;
   is_purchasable: boolean;
@@ -81,7 +84,7 @@ async function storeGet<T>(path: string, params: Record<string, string | number 
 function parseShortDescription(html: string) {
   const text = stripHtml(html);
   const bestBefore = text.match(/best before:?\s*([^.|]+(?:\.\d+)?)/i)?.[1]?.trim() ?? null;
-  const offerText = text.match(/(buy \d+ get \d+ free(?:, \d+ for £[\d.]+)?)/i)?.[1]?.trim() ?? null;
+  const offerText = text.match(/(\d+ \+ \d+ offer pack(?:, £[\d.]+)?)/i)?.[1]?.trim() ?? null;
   return { bestBefore, offerText };
 }
 
@@ -100,6 +103,9 @@ function mapProduct(p: StoreProduct): Product {
     price,
     regularPrice: p.on_sale && regular > price ? regular : null,
     categories: p.categories.map((c) => c.slug),
+    brand: p.brands?.[0]?.slug ?? null,
+    wholesale: p.tags.some((t) => t.slug === "wholesale"),
+    department: p.tags.some((t) => t.slug === "womens") ? "women" : p.tags.some((t) => t.slug === "mens") ? "men" : undefined,
     image: p.images[0]?.src ?? null,
     images: p.images.map((i) => i.src),
     size: attr("pack size")[0]?.name ?? null,
@@ -132,6 +138,30 @@ export async function wooCategories(): Promise<(Category & { id: number })[]> {
     }));
 }
 
+/** Brands from WooCommerce, filled in with our own logo, group and summary where WordPress has none. */
+export async function wooBrands(): Promise<Brand[]> {
+  const { data } = await storeGet<(StoreTerm & { count: number; description: string; image: StoreImage | null })[]>("/products/brands", {
+    hide_empty: false,
+    per_page: 100,
+  });
+  const live = new Map(data.map((b) => [b.slug, b]));
+  const known = (brandData as (Omit<Brand, "count"> & { match: string })[]).map(({ match: _match, ...b }) => {
+    const w = live.get(b.slug);
+    live.delete(b.slug);
+    return { ...b, name: w ? stripHtml(w.name) : b.name, blurb: stripHtml(w?.description ?? "") || b.blurb, logo: w?.image?.src ?? b.logo, count: w?.count ?? 0 };
+  });
+  const extra = [...live.values()].map((w) => ({
+    slug: w.slug,
+    name: stripHtml(w.name),
+    group: "food" as BrandGroup,
+    blurb: stripHtml(w.description),
+    logo: w.image?.src ?? null,
+    main: false,
+    count: w.count,
+  }));
+  return [...known, ...extra];
+}
+
 async function tagId(slug: string) {
   const { data } = await storeGet<(StoreTerm & { count: number })[]>("/products/tags", { per_page: 100 });
   return data.find((t) => t.slug === slug)?.id;
@@ -156,8 +186,9 @@ export async function wooProducts(q: ProductQuery): Promise<ProductPage> {
     if (!match) return { items: [], total: 0, page, totalPages: 0 };
     category = String(match.id);
   }
-  const tag = q.badge ? await tagId(q.badge) : undefined;
-  if (q.badge && !tag) return { items: [], total: 0, page, totalPages: 0 };
+  const tagSlug = q.wholesale ? "wholesale" : q.department ? { women: "womens", men: "mens" }[q.department] : q.badge;
+  const tag = tagSlug ? await tagId(tagSlug) : undefined;
+  if (tagSlug && !tag) return { items: [], total: 0, page, totalPages: 0 };
   const sort = SORTS[q.sort ?? "popular"];
 
   const { data, total, totalPages } = await storeGet<StoreProduct[]>("/products", {
@@ -165,6 +196,7 @@ export async function wooProducts(q: ProductQuery): Promise<ProductPage> {
     per_page: perPage,
     category,
     tag: tag ? String(tag) : undefined,
+    brand: q.brands?.length ? q.brands.join(",") : undefined,
     search: q.search,
     on_sale: q.deals || q.sort === "discount" ? true : undefined,
     featured: q.featured ? true : undefined,
@@ -206,7 +238,14 @@ export interface WooOrderInput {
   status?: string;
   billing: Record<string, string>;
   shipping: Record<string, string>;
-  line_items: { product_id: number; quantity: number }[];
+  /** subtotal and total are only sent for wholesale lines, to record the discounted price */
+  line_items: {
+    product_id: number;
+    quantity: number;
+    subtotal?: string;
+    total?: string;
+    meta_data?: { key: string; value: string }[];
+  }[];
   shipping_lines: { method_id: string; method_title: string; total: string }[];
   customer_note?: string;
   meta_data?: { key: string; value: string }[];

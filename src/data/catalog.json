@@ -3,91 +3,85 @@
   {
    "slug": "rice",
    "name": "Rice",
-   "description": "Matta, basmati, jeerakasala, sona masoori and more.",
+   "description": "Matta, basmati, jeerakasala and idli rice, from 1kg packs to family-size sacks.",
    "count": 47
   },
   {
    "slug": "atta-flours",
    "name": "Atta & Flours",
-   "description": "Chakki atta, maida, gram flour and steamed flours.",
+   "description": "Chapati atta, maida, gram flour, ragi and rava.",
    "count": 17
   },
   {
    "slug": "breakfast",
    "name": "Breakfast & Ready Mixes",
-   "description": "Puttu podi, dosa & idli mixes, porotta, payasam mixes.",
+   "description": "Puttu podi, appam and idli mixes, vermicelli and payasam mixes.",
    "count": 70
   },
   {
    "slug": "spices-masalas",
    "name": "Spices & Masalas",
-   "description": "Whole spices, ground powders and ready masalas.",
+   "description": "Whole spices, ground powders and ready-blended masalas.",
    "count": 73
   },
   {
    "slug": "pulses-dals",
    "name": "Pulses & Dals",
-   "description": "Moong, urad, chana, chickpeas and lentils.",
+   "description": "Lentils, beans, chickpeas and dals for everyday cooking.",
    "count": 29
   },
   {
    "slug": "snacks-sweets",
    "name": "Snacks & Sweets",
-   "description": "Banana chips, mixtures, halwa, biscuits and pappad.",
+   "description": "Banana chips, murukku, mixture, halwa, biscuits and pappad.",
    "count": 78
   },
   {
    "slug": "pickles",
    "name": "Pickles",
-   "description": "Mango, lime, gooseberry and fish pickles.",
+   "description": "Mango, lime, garlic, gooseberry, fish and prawn pickles.",
    "count": 24
   },
   {
    "slug": "oil-ghee",
    "name": "Oil & Ghee",
-   "description": "Coconut oil, sunflower oil and pure butter ghee.",
+   "description": "Coconut, sunflower and gingelly oils, plus pure butter ghee.",
    "count": 18
   },
   {
    "slug": "pantry",
    "name": "Pantry Staples",
-   "description": "Sugar, salt, coconut, milk powder and everyday basics.",
+   "description": "Coconut, jaggery, tamarind, sugar, salt and other essentials.",
    "count": 56
-  },
-  {
-   "slug": "fresh-vegetables",
-   "name": "Fresh Vegetables",
-   "description": "Kerala and Indian vegetables, fresh every week.",
-   "count": 36
   },
   {
    "slug": "fish-seafood",
    "name": "Fish & Seafood",
-   "description": "Chilled and fresh-frozen fish, prawns and dry fish.",
+   "description": "Chilled and frozen fish, prawns and crab, plus dried fish.",
    "count": 30
   },
   {
    "slug": "frozen",
    "name": "Frozen Foods",
-   "description": "Frozen curries, vegetables, meat, porotta and pulps.",
+   "description": "Porotta, ready-made Kerala dishes, tapioca, coconut and meat.",
    "count": 34
   },
   {
    "slug": "kitchenware",
-   "name": "Kitchenware & Cookware",
-   "description": "Steel vessels, chatties, knives, pooja items and disposables.",
+   "name": "Kitchen & Appliances",
+   "description": "Mixer grinders, puttu makers, idli cookers and more for Kerala cooking.",
    "count": 196
   },
   {
    "slug": "household",
    "name": "Household & Personal Care",
-   "description": "Cleaning, personal care, herbal oils and home needs.",
+   "description": "Toiletries, herbal care and everyday items for the home.",
    "count": 37
   },
   {
    "slug": "footwear",
    "name": "Footwear",
-   "description": "Comfortable cushioned footwear for ladies and gents.",
+   "description": "Cushioned sandals and everyday shoes for women and men.",
    "count": 43
   }
  ],
@@ -102,6 +96,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 3,
@@ -119,12 +114,13 @@
    "id": 2,
    "sku": "CES-0002",
    "slug": "br-express-dosa-mix-1kg",
-   "name": "BR Express Dosa Mix 1kg",
+   "name": "Brahmins Express Dosa Mix 1kg",
    "price": 2.79,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "1kg",
    "stock": 8,
@@ -140,12 +136,13 @@
    "id": 3,
    "sku": "CES-0003",
    "slug": "br-rice-powder-1kg-200g-extra",
-   "name": "BR Rice Powder 1kg + 200g Extra",
+   "name": "Brahmins Rice Powder 1kg + 200g Extra",
    "price": 2.69,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -167,6 +164,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "454g",
    "stock": null,
@@ -188,6 +186,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -209,6 +208,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "10kg",
    "stock": null,
@@ -230,6 +230,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -251,6 +252,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -272,6 +274,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -293,6 +296,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": 8,
@@ -314,6 +318,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 9,
@@ -331,12 +336,13 @@
    "id": 12,
    "sku": "CES-0012",
    "slug": "br-vayanadan-kaima-jeerakasala-rice-2kg",
-   "name": "BR Vayanadan Kaima Jeerakasala Rice 2kg",
+   "name": "Brahmins Vayanadan Kaima Jeerakasala Rice 2kg",
    "price": 7.6,
    "regularPrice": null,
    "categories": [
     "rice"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "2kg",
    "stock": 9,
@@ -358,6 +364,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 10,
@@ -379,6 +386,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -400,6 +408,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 24,
@@ -421,6 +430,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 2,
@@ -442,6 +452,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "40 pcs",
    "stock": null,
@@ -463,6 +474,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1.8kg",
    "stock": 25,
@@ -484,6 +496,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -507,6 +520,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -530,6 +544,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": 16,
@@ -551,6 +566,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "heera",
    "image": null,
    "size": "500g",
    "stock": 6,
@@ -574,6 +590,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 9,
@@ -595,6 +612,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 9,
@@ -616,6 +634,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 10,
@@ -637,6 +656,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 46,
@@ -658,6 +678,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "400g",
    "stock": 11,
@@ -681,6 +702,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 3,
@@ -704,6 +726,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "niru",
    "image": null,
    "size": "5kg",
    "stock": 10,
@@ -727,6 +750,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -750,6 +774,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "125g",
    "stock": 12,
@@ -773,6 +798,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": 7,
@@ -796,6 +822,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "400g",
    "stock": 21,
@@ -811,12 +838,13 @@
    "id": 35,
    "sku": "CES-0035",
    "slug": "bramins-palada-instant-payasam-mix-200g",
-   "name": "Bramins Palada Instant Payasam Mix 200g",
+   "name": "Brahmins Palada Instant Payasam Mix 200g",
    "price": 2.15,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "200g",
    "stock": 38,
@@ -832,12 +860,13 @@
    "id": 36,
    "sku": "CES-0036",
    "slug": "bramins-semiya-instan-payasam-mix-200g",
-   "name": "Bramins Semiya Instan Payasam Mix 200g",
+   "name": "Brahmins Semiya Instan Payasam Mix 200g",
    "price": 2.15,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "200g",
    "stock": 39,
@@ -853,12 +882,13 @@
    "id": 37,
    "sku": "CES-0037",
    "slug": "br-semia-roasted-short-400g",
-   "name": "BR Semia Roasted Short 400g",
+   "name": "Brahmins Semia Roasted Short 400g",
    "price": 1.99,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "400g",
    "stock": 16,
@@ -880,6 +910,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "227g",
    "stock": null,
@@ -901,6 +932,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "2kg",
    "stock": 2,
@@ -922,6 +954,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -943,6 +976,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 0,
@@ -958,12 +992,13 @@
    "id": 42,
    "sku": "CES-0042",
    "slug": "br-rice-flakes-matta-aval-500g",
-   "name": "BR Rice Flakes Matta Aval 500g",
+   "name": "Brahmins Rice Flakes Matta Aval 500g",
    "price": 1.99,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -985,6 +1020,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "25 pcs",
    "stock": null,
@@ -1006,6 +1042,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 17,
@@ -1027,6 +1064,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "230g",
    "stock": null,
@@ -1050,6 +1088,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "400g",
    "stock": 8,
@@ -1071,6 +1110,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 0,
@@ -1094,6 +1134,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": 10,
@@ -1109,12 +1150,13 @@
    "id": 49,
    "sku": "CES-0049",
    "slug": "bramins-appom-idiappom-powder-1-2kg",
-   "name": "Bramins Appom Idiappom Powder 1.2kg",
+   "name": "Brahmins Appom Idiappom Powder 1.2kg",
    "price": 2.7,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "1.2kg",
    "stock": 10,
@@ -1130,12 +1172,13 @@
    "id": 50,
    "sku": "CES-0050",
    "slug": "bramins-white-putt-powder-1-2kg",
-   "name": "Bramins White Putt Powder 1.2kg",
+   "name": "Brahmins White Putt Powder 1.2kg",
    "price": 2.75,
    "regularPrice": 3.09,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "1.2kg",
    "stock": 9,
@@ -1153,12 +1196,13 @@
    "id": 51,
    "sku": "CES-0051",
    "slug": "bramins-white-putt-powder-economy-pack-2-5kg",
-   "name": "Bramins White Putt Powder Economy Pack 2.5kg",
+   "name": "Brahmins White Putt Powder Economy Pack 2.5kg",
    "price": 4.99,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "2.5kg",
    "stock": 4,
@@ -1182,6 +1226,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "400g",
    "stock": 16,
@@ -1203,6 +1248,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -1227,6 +1273,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": null,
    "stock": 14,
@@ -1248,6 +1295,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "5kg",
    "stock": 7,
@@ -1271,6 +1319,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "5kg",
    "stock": 14,
@@ -1292,6 +1341,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": 1,
@@ -1313,6 +1363,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "25 pcs",
    "stock": 25,
@@ -1334,6 +1385,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "50 pcs",
    "stock": 34,
@@ -1355,6 +1407,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": 15,
@@ -1376,6 +1429,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": 14,
@@ -1399,6 +1453,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "2 x 1kg",
    "stock": 14,
@@ -1420,6 +1475,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 40,
@@ -1441,6 +1497,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 12,
@@ -1464,6 +1521,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "2 x 1kg",
    "stock": 12,
@@ -1485,6 +1543,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "marias",
    "image": null,
    "size": "200g",
    "stock": 9,
@@ -1506,6 +1565,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -1514,7 +1574,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -1530,6 +1590,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -1538,7 +1599,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -1554,6 +1615,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -1562,7 +1624,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -1578,6 +1640,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": null,
    "stock": 12,
@@ -1586,7 +1649,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -1602,6 +1665,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "2*1",
    "stock": null,
@@ -1610,7 +1674,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -1626,6 +1690,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 11,
@@ -1647,6 +1712,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 8,
@@ -1668,6 +1734,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "20g",
    "stock": 12,
@@ -1689,6 +1756,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 12,
@@ -1712,6 +1780,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 5,
@@ -1729,12 +1798,13 @@
    "id": 77,
    "sku": "CES-0077",
    "slug": "bhramins-matta-rice-long-grain-matta-rice-10kg",
-   "name": "Bhramins Matta Rice Long Grain Matta Rice 10kg",
+   "name": "Brahmins Matta Rice Long Grain Matta Rice 10kg",
    "price": 15.49,
    "regularPrice": null,
    "categories": [
     "rice"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "10kg",
    "stock": 25,
@@ -1756,6 +1826,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 9,
@@ -1777,6 +1848,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 10,
@@ -1798,6 +1870,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "marias",
    "image": null,
    "size": "500g",
    "stock": 20,
@@ -1819,6 +1892,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -1840,6 +1914,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": 11,
@@ -1863,6 +1938,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "1kg",
    "stock": 11,
@@ -1884,6 +1960,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 9,
@@ -1905,6 +1982,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "2+ 1",
    "stock": null,
@@ -1928,6 +2006,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -1949,6 +2028,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "marias",
    "image": null,
    "size": "200g",
    "stock": 0,
@@ -1970,6 +2050,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "tilda",
    "image": null,
    "size": "1kg",
    "stock": 2,
@@ -1991,6 +2072,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 2,
@@ -2012,6 +2094,7 @@
    "categories": [
     "household"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": 13,
@@ -2033,6 +2116,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 6,
@@ -2041,7 +2125,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -2057,6 +2141,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -2065,7 +2150,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -2075,12 +2160,13 @@
    "id": 93,
    "sku": "CES-0093",
    "slug": "bramins-rasam-powder-100g",
-   "name": "Bramins Rasam Powder 100g ####",
+   "name": "Brahmins Rasam Powder 100g ####",
    "price": 1.85,
    "regularPrice": null,
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -2104,6 +2190,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": 10,
@@ -2119,12 +2206,13 @@
    "id": 95,
    "sku": "CES-0095",
    "slug": "br-vayanadan-kaima-jeerakasala-rice-4kg",
-   "name": "BR Vayanadan Kaima Jeerakasala Rice 4kg",
+   "name": "Brahmins Vayanadan Kaima Jeerakasala Rice 4kg",
    "price": 14.3,
    "regularPrice": null,
    "categories": [
     "rice"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "4kg",
    "stock": null,
@@ -2146,6 +2234,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "150g",
    "stock": 21,
@@ -2167,6 +2256,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 20,
@@ -2188,6 +2278,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "50 pcs",
    "stock": 24,
@@ -2209,6 +2300,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "140g",
    "stock": 22,
@@ -2232,6 +2324,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "180g",
    "stock": 11,
@@ -2253,6 +2346,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "125g",
    "stock": 12,
@@ -2276,6 +2370,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 6,
@@ -2284,7 +2379,7 @@
     "wallet-saver",
     "special-offer"
    ],
-   "offerText": "Buy 3 get 1 free",
+   "offerText": "3 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -2300,6 +2395,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "periyar",
    "image": null,
    "size": "10kg",
    "stock": 43,
@@ -2321,6 +2417,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": 23,
@@ -2344,6 +2441,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 12,
@@ -2367,6 +2465,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 16,
@@ -2388,6 +2487,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 20,
@@ -2409,6 +2509,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 2,
@@ -2432,6 +2533,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "5kg",
    "stock": 10,
@@ -2449,12 +2551,13 @@
    "id": 110,
    "sku": "CES-0110",
    "slug": "br-vegitable-curry-masala-100g",
-   "name": "BR Vegitable Curry Masala 100g",
+   "name": "Brahmins Vegitable Curry Masala 100g",
    "price": 1.49,
    "regularPrice": null,
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "100g",
    "stock": 7,
@@ -2478,6 +2581,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "marias",
    "image": null,
    "size": "500g",
    "stock": 7,
@@ -2485,7 +2589,7 @@
    "badges": [
     "special-offer"
    ],
-   "offerText": "Buy 2 get 1 free",
+   "offerText": "2 + 1 offer pack",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -2501,6 +2605,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "2 x 1kg",
    "stock": 49,
@@ -2524,6 +2629,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": null,
    "stock": 12,
@@ -2545,6 +2651,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -2568,6 +2675,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -2589,6 +2697,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "600g",
    "stock": 11,
@@ -2610,6 +2719,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "nolta",
    "image": null,
    "size": "5L",
    "stock": 4,
@@ -2631,6 +2741,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -2654,6 +2765,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "400g",
    "stock": 10,
@@ -2675,6 +2787,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 5,
@@ -2696,6 +2809,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "12 pcs",
    "stock": null,
@@ -2717,6 +2831,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 21,
@@ -2738,6 +2853,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "2kg",
    "stock": 1,
@@ -2759,6 +2875,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": 1,
@@ -2782,6 +2899,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "375g",
    "stock": 2,
@@ -2803,6 +2921,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "75 pcs",
    "stock": 9,
@@ -2824,6 +2943,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -2845,6 +2965,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 3,
@@ -2868,6 +2989,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 16,
@@ -2889,6 +3011,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "saras",
    "image": null,
    "size": "10kg",
    "stock": 48,
@@ -2912,6 +3035,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "200g",
    "stock": 6,
@@ -2935,6 +3059,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "2 pcs",
    "stock": null,
@@ -2956,6 +3081,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "100 pcs",
    "stock": null,
@@ -2977,6 +3103,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -3000,6 +3127,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -3023,6 +3151,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 24,
@@ -3046,6 +3175,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3067,6 +3197,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": 7,
@@ -3090,6 +3221,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "900g",
    "stock": 11,
@@ -3111,6 +3243,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "150g",
    "stock": 1,
@@ -3134,6 +3267,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 6,
@@ -3155,6 +3289,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 6,
@@ -3176,6 +3311,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "marias",
    "image": null,
    "size": "750ml",
    "stock": 5,
@@ -3197,6 +3333,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": 16,
@@ -3218,6 +3355,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3239,6 +3377,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -3262,6 +3401,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "800g",
    "stock": 15,
@@ -3283,6 +3423,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "4 x 60g",
    "stock": null,
@@ -3304,6 +3445,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "40 pcs",
    "stock": null,
@@ -3325,6 +3467,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": null,
@@ -3348,6 +3491,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3369,6 +3513,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 10,
@@ -3390,6 +3535,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "300g",
    "stock": null,
@@ -3411,6 +3557,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3432,6 +3579,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "nolta",
    "image": null,
    "size": "8.55L",
    "stock": 1,
@@ -3453,6 +3601,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "impex",
    "image": null,
    "size": "10L",
    "stock": 2,
@@ -3474,6 +3623,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "100 pcs",
    "stock": null,
@@ -3495,6 +3645,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "75 pcs",
    "stock": null,
@@ -3516,6 +3667,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "100 pcs",
    "stock": null,
@@ -3537,6 +3689,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "40 pcs",
    "stock": null,
@@ -3558,6 +3711,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "40 pcs",
    "stock": null,
@@ -3579,6 +3733,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "8 m",
    "stock": null,
@@ -3600,6 +3755,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "50 pcs",
    "stock": null,
@@ -3621,6 +3777,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "10 pcs",
    "stock": null,
@@ -3642,6 +3799,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "11 pcs",
    "stock": 10,
@@ -3663,6 +3821,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "12 pcs",
    "stock": null,
@@ -3684,6 +3843,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "50 pcs",
    "stock": null,
@@ -3705,6 +3865,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3726,6 +3887,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -3747,6 +3909,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -3768,6 +3931,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -3789,6 +3953,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -3810,6 +3975,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -3831,6 +3997,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "haldirams",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -3852,6 +4019,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "haldirams",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -3873,6 +4041,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -3894,6 +4063,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "300g",
    "stock": null,
@@ -3915,6 +4085,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "prince-foods",
    "image": null,
    "size": "50g",
    "stock": null,
@@ -3936,6 +4107,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "prince-foods",
    "image": null,
    "size": "50g",
    "stock": null,
@@ -3957,6 +4129,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -3978,6 +4151,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": null,
@@ -3999,6 +4173,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -4020,6 +4195,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 20,
@@ -4041,6 +4217,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "23cms",
    "stock": null,
@@ -4064,6 +4241,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "5L",
    "stock": null,
@@ -4085,6 +4263,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "26cms",
    "stock": null,
@@ -4106,6 +4285,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "heera",
    "image": null,
    "size": null,
    "stock": null,
@@ -4127,6 +4307,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "marias",
    "image": null,
    "size": "750ml",
    "stock": null,
@@ -4148,6 +4329,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 15,
@@ -4171,6 +4353,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 10,
@@ -4194,6 +4377,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4215,6 +4399,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4236,6 +4421,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4259,6 +4445,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -4282,6 +4469,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 3,
@@ -4303,6 +4491,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 1,
@@ -4324,6 +4513,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "heera",
    "image": null,
    "size": "10kg",
    "stock": 1,
@@ -4345,6 +4535,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 20,
@@ -4368,6 +4559,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": null,
@@ -4391,6 +4583,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "prince-foods",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4414,6 +4607,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "prince-foods",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4437,6 +4631,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "prince-foods",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -4460,6 +4655,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "melam",
    "image": null,
    "size": "250g",
    "stock": null,
@@ -4481,6 +4677,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": null,
@@ -4504,6 +4701,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "454g",
    "stock": null,
@@ -4527,6 +4725,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": null,
@@ -4548,6 +4747,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -4563,12 +4763,13 @@
    "id": 209,
    "sku": "CES-0209",
    "slug": "br-pathiri-powder-1kg",
-   "name": "BR Pathiri Powder 1kg",
+   "name": "Brahmins Pathiri Powder 1kg",
    "price": 2.79,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4590,6 +4791,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "100g",
    "stock": 1,
@@ -4611,6 +4813,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4626,12 +4829,13 @@
    "id": 212,
    "sku": "CES-0212",
    "slug": "br-fenugreek-200g",
-   "name": "BR Fenugreek 200g",
+   "name": "Brahmins Fenugreek 200g",
    "price": 1.99,
    "regularPrice": null,
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -4653,6 +4857,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 20,
@@ -4674,6 +4879,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "454g",
    "stock": null,
@@ -4695,6 +4901,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -4716,6 +4923,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 22,
@@ -4737,6 +4945,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "2 x 1kg",
    "stock": null,
@@ -4760,6 +4969,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4781,6 +4991,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4802,6 +5013,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "350g",
    "stock": null,
@@ -4823,6 +5035,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 36,
@@ -4844,6 +5057,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "marias",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -4865,6 +5079,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": null,
@@ -4886,6 +5101,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "marias",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -4907,6 +5123,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "2kg",
    "stock": 6,
@@ -4930,6 +5147,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -4953,6 +5171,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -4974,6 +5193,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": "niru",
    "image": null,
    "size": "100g",
    "stock": 3,
@@ -4995,6 +5215,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5016,6 +5237,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5037,6 +5259,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -5058,6 +5281,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "niru",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -5079,6 +5303,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -5100,6 +5325,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "10kg",
    "stock": 3,
@@ -5121,6 +5347,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "908g",
    "stock": 8,
@@ -5142,6 +5369,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "12 pcs",
    "stock": null,
@@ -5163,6 +5391,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "12 pcs",
    "stock": null,
@@ -5178,12 +5407,13 @@
    "id": 238,
    "sku": "CES-0238",
    "slug": "br-soya-balls-200g",
-   "name": "BR Soya Balls 200g",
+   "name": "Brahmins Soya Balls 200g",
    "price": 1.89,
    "regularPrice": null,
    "categories": [
     "pantry"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "200g",
    "stock": 29,
@@ -5205,6 +5435,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5226,6 +5457,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5247,6 +5479,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5268,6 +5501,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5289,6 +5523,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5310,6 +5545,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5331,6 +5567,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -5352,6 +5589,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5373,6 +5611,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 9,
@@ -5394,6 +5633,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 10,
@@ -5415,6 +5655,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 1,
@@ -5436,6 +5677,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "trs",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5457,6 +5699,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5478,6 +5721,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5499,6 +5743,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 24,
@@ -5520,6 +5765,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "trs",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5541,6 +5787,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "trs",
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5562,6 +5809,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "trs",
    "image": null,
    "size": "50g",
    "stock": null,
@@ -5583,6 +5831,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "tilda",
    "image": null,
    "size": "10kg",
    "stock": null,
@@ -5606,6 +5855,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5627,6 +5877,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "10g",
    "stock": null,
@@ -5648,6 +5899,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "600ml",
    "stock": null,
@@ -5669,6 +5921,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -5690,6 +5943,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -5713,6 +5967,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "150g",
    "stock": null,
@@ -5734,6 +5989,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -5755,6 +6011,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -5778,6 +6035,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -5799,6 +6057,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5820,6 +6079,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5841,6 +6101,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "2 x 1kg",
    "stock": null,
@@ -5864,6 +6125,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -5885,6 +6147,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5906,6 +6169,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5927,6 +6191,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5948,6 +6213,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "kayal",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -5969,6 +6235,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "4 trs -1",
    "stock": null,
@@ -5990,6 +6257,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "3 pcs",
    "stock": 41,
@@ -6011,6 +6279,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -6032,6 +6301,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6053,6 +6323,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6074,6 +6345,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6095,6 +6367,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6116,6 +6389,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6137,6 +6411,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6158,6 +6433,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6179,6 +6455,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6200,6 +6477,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6221,6 +6499,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6242,6 +6521,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6263,6 +6543,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6284,6 +6565,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6305,6 +6587,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6326,6 +6609,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6347,6 +6631,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6368,6 +6653,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6389,6 +6675,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6410,6 +6697,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6431,6 +6719,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6452,6 +6741,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6473,6 +6763,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6494,6 +6785,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6515,6 +6807,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6536,6 +6829,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6557,6 +6851,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6578,6 +6873,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6599,6 +6895,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6620,6 +6917,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6641,6 +6939,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6662,6 +6961,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 46,
@@ -6683,6 +6983,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "nc",
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -6704,6 +7005,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "nc",
    "image": null,
    "size": "1 pcs",
    "stock": 23,
@@ -6719,12 +7021,13 @@
    "id": 313,
    "sku": "CES-0313",
    "slug": "br-turmeric-powder-250g",
-   "name": "BR Turmeric Powder 250g",
+   "name": "Brahmins Turmeric Powder 250g",
    "price": 2.59,
    "regularPrice": null,
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "250g",
    "stock": 13,
@@ -6746,6 +7049,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6767,6 +7071,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6788,6 +7093,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6809,6 +7115,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6830,6 +7137,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6851,6 +7159,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6872,6 +7181,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6893,6 +7203,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6914,6 +7225,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6935,6 +7247,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 4,
@@ -6956,6 +7269,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -6977,6 +7291,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -6998,6 +7313,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7019,6 +7335,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7040,6 +7357,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7061,6 +7379,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7082,6 +7401,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -7103,6 +7423,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7124,6 +7445,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7145,6 +7467,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7166,6 +7489,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7187,6 +7511,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7208,6 +7533,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -7229,6 +7555,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7250,6 +7577,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7271,6 +7599,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7292,6 +7621,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7313,6 +7643,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7334,6 +7665,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7355,6 +7687,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7376,6 +7709,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7397,6 +7731,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7418,6 +7753,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7439,6 +7775,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7460,6 +7797,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 15,
@@ -7481,6 +7819,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 14,
@@ -7502,6 +7841,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7523,6 +7863,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7544,6 +7885,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7565,6 +7907,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7586,6 +7929,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7607,6 +7951,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7628,6 +7973,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "500ml",
    "stock": 24,
@@ -7649,6 +7995,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "140g",
    "stock": null,
@@ -7670,6 +8017,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -7685,12 +8033,13 @@
    "id": 370,
    "sku": "CES-0370",
    "slug": "br-ragi-puttu-1kgx1",
-   "name": "BR Ragi Puttu 1KGX1",
+   "name": "Brahmins Ragi Puttu 1KGX1",
    "price": 2.75,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "5kg",
    "stock": 12,
@@ -7712,6 +8061,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -7733,6 +8083,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 5,
@@ -7754,6 +8105,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": null,
@@ -7775,6 +8127,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "100g",
    "stock": 25,
@@ -7796,6 +8149,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -7817,6 +8171,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "300g",
    "stock": null,
@@ -7838,6 +8193,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "marias",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -7859,6 +8215,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -7880,6 +8237,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -7901,6 +8259,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 1,
@@ -7922,6 +8281,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 15,
@@ -7943,6 +8303,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -7964,6 +8325,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -7985,6 +8347,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -8006,6 +8369,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -8029,6 +8393,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -8052,6 +8417,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -8075,6 +8441,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 4,
@@ -8098,6 +8465,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -8121,6 +8489,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 4,
@@ -8144,6 +8513,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 4,
@@ -8167,6 +8537,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 4,
@@ -8190,6 +8561,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -8213,6 +8585,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 2,
@@ -8236,6 +8609,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 2,
@@ -8259,6 +8633,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -8282,6 +8657,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -8305,6 +8681,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "marias",
    "image": null,
    "size": null,
    "stock": 11,
@@ -8326,6 +8703,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 2,
@@ -8349,6 +8727,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1L",
    "stock": 12,
@@ -8370,6 +8749,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "heera",
    "image": null,
    "size": "10kg",
    "stock": 6,
@@ -8393,6 +8773,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "200g",
    "stock": 89,
@@ -8414,6 +8795,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "125g",
    "stock": 20,
@@ -8435,6 +8817,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "200g",
    "stock": 17,
@@ -8450,12 +8833,13 @@
    "id": 406,
    "sku": "CES-0406",
    "slug": "br-sambar-powder-160g",
-   "name": "BR Sambar Powder 160g",
+   "name": "Brahmins Sambar Powder 160g",
    "price": 2.69,
    "regularPrice": null,
    "categories": [
     "spices-masalas"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "160g",
    "stock": 40,
@@ -8471,12 +8855,13 @@
    "id": 407,
    "sku": "CES-0407",
    "slug": "br-rice-flake-white-500g",
-   "name": "BR Rice Flake White 500g",
+   "name": "Brahmins Rice Flake White 500g",
    "price": 2.09,
    "regularPrice": null,
    "categories": [
     "breakfast"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": "500g",
    "stock": 9,
@@ -8498,6 +8883,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "375g",
    "stock": 5,
@@ -8519,6 +8905,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 18,
@@ -8540,6 +8927,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "400g",
    "stock": 18,
@@ -8561,6 +8949,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "ktc",
    "image": null,
    "size": "3L",
    "stock": 8,
@@ -8582,6 +8971,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 12,
@@ -8603,6 +8993,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "saras",
    "image": null,
    "size": "160g",
    "stock": 5,
@@ -8624,6 +9015,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "saras",
    "image": null,
    "size": "160g",
    "stock": 8,
@@ -8645,6 +9037,7 @@
    "categories": [
     "household"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 5,
@@ -8666,6 +9059,7 @@
    "categories": [
     "household"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 5,
@@ -8687,6 +9081,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 10,
@@ -8708,6 +9103,7 @@
    "categories": [
     "household"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 8,
@@ -8729,6 +9125,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "kayal",
    "image": null,
    "size": null,
    "stock": 5,
@@ -8750,6 +9147,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -8773,6 +9171,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 7,
@@ -8796,6 +9195,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 11,
@@ -8817,6 +9217,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 12,
@@ -8840,6 +9241,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 12,
@@ -8863,6 +9265,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 10,
@@ -8886,6 +9289,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 12,
@@ -8909,6 +9313,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 12,
@@ -8932,6 +9337,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "200g",
    "stock": 37,
@@ -8953,6 +9359,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "454g",
    "stock": 14,
@@ -8974,6 +9381,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "400g",
    "stock": 18,
@@ -8995,6 +9403,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 10,
@@ -9018,6 +9427,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "400g",
    "stock": 5,
@@ -9039,6 +9449,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "2kg",
    "stock": 6,
@@ -9062,6 +9473,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 10,
@@ -9083,6 +9495,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 7,
@@ -9106,6 +9519,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 10,
@@ -9129,6 +9543,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 14,
@@ -9152,6 +9567,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "trs",
    "image": null,
    "size": "50g",
    "stock": 20,
@@ -9175,6 +9591,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": 10,
@@ -9196,6 +9613,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "675g",
    "stock": 12,
@@ -9219,6 +9637,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "85g",
    "stock": 20,
@@ -9240,6 +9659,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "72g",
    "stock": 43,
@@ -9261,6 +9681,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 18,
@@ -9282,6 +9703,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "10g",
    "stock": 19,
@@ -9303,6 +9725,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "50g",
    "stock": 18,
@@ -9324,6 +9747,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 11,
@@ -9345,6 +9769,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9366,6 +9791,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9387,6 +9813,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9408,6 +9835,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9429,6 +9857,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "70g",
    "stock": 32,
@@ -9450,6 +9879,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "72g",
    "stock": 5,
@@ -9471,6 +9901,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9494,6 +9925,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9517,6 +9949,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9540,6 +9973,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9563,6 +9997,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9586,6 +10021,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "28ml",
    "stock": 12,
@@ -9609,6 +10045,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 27,
@@ -9630,6 +10067,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 29,
@@ -9651,6 +10089,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 29,
@@ -9672,6 +10111,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -9693,6 +10133,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 18,
@@ -9714,6 +10155,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 20,
@@ -9735,6 +10177,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nithya",
    "image": null,
    "size": "200g",
    "stock": 50,
@@ -9756,6 +10199,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nithya",
    "image": null,
    "size": "200g",
    "stock": 60,
@@ -9779,6 +10223,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "nithya",
    "image": null,
    "size": "600g",
    "stock": 10,
@@ -9800,6 +10245,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 2,
@@ -9821,6 +10267,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "50g",
    "stock": 2,
@@ -9842,6 +10289,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 25,
@@ -9863,6 +10311,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -9884,6 +10333,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "pigeon",
    "image": null,
    "size": null,
    "stock": 2,
@@ -9905,6 +10355,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -9926,6 +10377,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 10,
@@ -9947,6 +10399,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 6,
@@ -9968,6 +10421,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 5,
@@ -9989,6 +10443,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 10,
@@ -10010,6 +10465,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10031,6 +10487,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10052,6 +10509,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10073,6 +10531,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10094,6 +10553,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10115,6 +10575,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "1.5kg",
    "stock": 23,
@@ -10136,6 +10597,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10157,6 +10619,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10180,6 +10643,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "heera",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10201,6 +10665,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "ktc",
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -10222,6 +10687,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "ktc",
    "image": null,
    "size": "5L",
    "stock": null,
@@ -10243,6 +10709,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -10266,6 +10733,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -10289,6 +10757,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -10312,6 +10781,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -10335,6 +10805,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10358,6 +10829,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10381,6 +10853,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -10404,6 +10877,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "trs",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -10425,6 +10899,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -10448,6 +10923,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "melam",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -10471,6 +10947,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "melam",
    "image": null,
    "size": "500g",
    "stock": null,
@@ -10494,6 +10971,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "melam",
    "image": null,
    "size": "250g",
    "stock": null,
@@ -10517,6 +10995,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 2,
@@ -10538,6 +11017,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "heera",
    "image": null,
    "size": "1kg",
    "stock": 11,
@@ -10561,6 +11041,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "50 pcs",
    "stock": 1,
@@ -10582,6 +11063,7 @@
    "categories": [
     "household"
    ],
+   "brand": "heera",
    "image": null,
    "size": "300ml",
    "stock": 3,
@@ -10603,6 +11085,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10624,6 +11107,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10645,6 +11129,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10666,6 +11151,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10687,6 +11173,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10708,6 +11195,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10729,6 +11217,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10750,6 +11239,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10771,6 +11261,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10792,6 +11283,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10813,6 +11305,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10834,6 +11327,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10855,6 +11349,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10876,6 +11371,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10897,6 +11393,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10918,6 +11415,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10939,6 +11437,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10960,6 +11459,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -10981,6 +11481,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -11002,6 +11503,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -11023,6 +11525,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -11044,6 +11547,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -11065,6 +11569,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 3,
@@ -11086,6 +11591,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "preethi",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11107,6 +11613,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "preethi",
    "image": null,
    "size": null,
    "stock": 3,
@@ -11128,6 +11635,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11149,6 +11657,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 15,
@@ -11170,6 +11679,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11191,6 +11701,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11212,6 +11723,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11233,6 +11745,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11254,6 +11767,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11275,6 +11789,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11296,6 +11811,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11317,6 +11833,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11338,6 +11855,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11359,6 +11877,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11380,6 +11899,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11401,6 +11921,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11422,6 +11943,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11443,6 +11965,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11464,6 +11987,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11485,6 +12009,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "sreeram",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11506,6 +12031,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11527,6 +12053,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11548,6 +12075,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11569,6 +12097,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11590,6 +12119,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11611,6 +12141,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "thahina",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11632,6 +12163,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11640,11 +12172,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11659,6 +12191,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11667,11 +12200,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11686,6 +12219,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "stylo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11694,11 +12228,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11713,6 +12247,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "stylo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11721,11 +12256,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11740,6 +12275,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "stylo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11748,11 +12284,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11767,6 +12303,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "kasilas",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11775,11 +12312,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11794,6 +12331,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "kasilas",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11802,11 +12340,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11821,6 +12359,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "kasilas",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11829,11 +12368,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11848,6 +12387,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "kasilas",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11856,11 +12396,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11875,6 +12415,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -11883,11 +12424,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11902,6 +12443,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 5,
@@ -11910,11 +12452,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11929,6 +12471,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "ebaxo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11937,11 +12480,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11956,6 +12499,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "ebaxo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11964,11 +12508,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -11983,6 +12527,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -11991,11 +12536,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12010,6 +12555,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12018,11 +12564,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12037,6 +12583,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12045,11 +12592,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12064,6 +12611,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12072,11 +12620,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12091,6 +12639,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12099,11 +12648,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12118,6 +12667,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12126,11 +12676,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12145,6 +12695,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12153,11 +12704,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12172,6 +12723,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12180,11 +12732,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12199,6 +12751,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12207,11 +12760,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12226,6 +12779,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12234,11 +12788,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12253,6 +12807,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12261,11 +12816,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12280,6 +12835,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12288,11 +12844,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 6 / EU 40",
-    "UK 7 / EU 41",
-    "UK 8 / EU 42",
-    "UK 9 / EU 43",
-    "UK 10 / EU 44"
+    "Size 6 (EU 40)",
+    "Size 7 (EU 41)",
+    "Size 8 (EU 42)",
+    "Size 9 (EU 43)",
+    "Size 10 (EU 44)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12307,6 +12863,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12315,11 +12872,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 6 / EU 40",
-    "UK 7 / EU 41",
-    "UK 8 / EU 42",
-    "UK 9 / EU 43",
-    "UK 10 / EU 44"
+    "Size 6 (EU 40)",
+    "Size 7 (EU 41)",
+    "Size 8 (EU 42)",
+    "Size 9 (EU 43)",
+    "Size 10 (EU 44)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12334,6 +12891,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12342,11 +12900,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 6 / EU 40",
-    "UK 7 / EU 41",
-    "UK 8 / EU 42",
-    "UK 9 / EU 43",
-    "UK 10 / EU 44"
+    "Size 6 (EU 40)",
+    "Size 7 (EU 41)",
+    "Size 8 (EU 42)",
+    "Size 9 (EU 43)",
+    "Size 10 (EU 44)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12361,6 +12919,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12369,11 +12928,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 6 / EU 40",
-    "UK 7 / EU 41",
-    "UK 8 / EU 42",
-    "UK 9 / EU 43",
-    "UK 10 / EU 44"
+    "Size 6 (EU 40)",
+    "Size 7 (EU 41)",
+    "Size 8 (EU 42)",
+    "Size 9 (EU 43)",
+    "Size 10 (EU 44)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12388,6 +12947,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "helixo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12396,11 +12956,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12415,6 +12975,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "helixo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12423,11 +12984,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12442,6 +13003,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12450,11 +13012,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12469,6 +13031,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12477,11 +13040,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12496,6 +13059,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12504,11 +13068,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 6 / EU 40",
-    "UK 7 / EU 41",
-    "UK 8 / EU 42",
-    "UK 9 / EU 43",
-    "UK 10 / EU 44"
+    "Size 6 (EU 40)",
+    "Size 7 (EU 41)",
+    "Size 8 (EU 42)",
+    "Size 9 (EU 43)",
+    "Size 10 (EU 44)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12523,6 +13087,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12531,11 +13096,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12550,6 +13115,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12558,11 +13124,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12577,6 +13143,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "nexo",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12585,11 +13152,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12604,6 +13171,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12612,11 +13180,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12631,6 +13199,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12639,11 +13208,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12658,6 +13227,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12666,11 +13236,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12685,6 +13255,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12693,11 +13264,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12712,6 +13283,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12720,11 +13292,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12739,6 +13311,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": 5,
@@ -12747,11 +13320,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12766,6 +13339,7 @@
    "categories": [
     "footwear"
    ],
+   "brand": "mocs",
    "image": null,
    "size": null,
    "stock": null,
@@ -12774,11 +13348,11 @@
    "offerText": null,
    "bestBefore": null,
    "sizes": [
-    "UK 5 / EU 36",
-    "UK 6 / EU 37",
-    "UK 7 / EU 38",
-    "UK 8 / EU 39",
-    "UK 10 / EU 40"
+    "Size 5 (EU 36)",
+    "Size 6 (EU 37)",
+    "Size 7 (EU 38)",
+    "Size 8 (EU 39)",
+    "Size 10 (EU 40)"
    ],
    "vatIncluded": true,
    "featured": false
@@ -12793,6 +13367,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "mallus-choice",
    "image": null,
    "size": "500ml",
    "stock": null,
@@ -12814,6 +13389,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "mallus-choice",
    "image": null,
    "size": "1000ml",
    "stock": null,
@@ -12835,6 +13411,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -12856,6 +13433,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg.",
    "stock": null,
@@ -12877,6 +13455,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg.",
    "stock": null,
@@ -12898,6 +13477,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg.",
    "stock": null,
@@ -12919,6 +13499,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg.",
    "stock": null,
@@ -12940,6 +13521,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg.",
    "stock": null,
@@ -12963,6 +13545,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "799g",
    "stock": null,
@@ -12984,6 +13567,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "60g X 4",
    "stock": null,
@@ -13005,6 +13589,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "82.5g",
    "stock": null,
@@ -13026,6 +13611,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "82.5g",
    "stock": null,
@@ -13047,6 +13633,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "82.5g",
    "stock": null,
@@ -13068,6 +13655,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "82.5g",
    "stock": null,
@@ -13089,6 +13677,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "parle",
    "image": null,
    "size": "82.5g",
    "stock": null,
@@ -13110,6 +13699,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "200ml.",
    "stock": null,
@@ -13131,6 +13721,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "850g",
    "stock": null,
@@ -13152,6 +13743,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "350g",
    "stock": null,
@@ -13173,6 +13765,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "12\" - 41g",
    "stock": null,
@@ -13194,6 +13787,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "52.9g",
    "stock": null,
@@ -13215,6 +13809,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "52.9g",
    "stock": null,
@@ -13236,6 +13831,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "52.9g",
    "stock": null,
@@ -13257,6 +13853,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": null,
@@ -13278,6 +13875,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "marias",
    "image": null,
    "size": "150g",
    "stock": 12,
@@ -13299,6 +13897,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "5kg",
    "stock": 3,
@@ -13320,6 +13919,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -13341,6 +13941,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "2kg",
    "stock": 6,
@@ -13362,6 +13963,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": 14,
@@ -13383,6 +13985,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "1kg",
    "stock": 14,
@@ -13404,6 +14007,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "150g",
    "stock": 25,
@@ -13425,6 +14029,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "niru",
    "image": null,
    "size": "400g",
    "stock": 15,
@@ -13446,6 +14051,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "250g",
    "stock": 14,
@@ -13467,6 +14073,7 @@
    "categories": [
     "pulses-dals"
    ],
+   "brand": "heera",
    "image": null,
    "size": "2 x 1kg",
    "stock": 40,
@@ -13490,6 +14097,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "nc",
    "image": null,
    "size": "150g",
    "stock": 10,
@@ -13497,7 +14105,7 @@
    "badges": [
     "special-offer"
    ],
-   "offerText": "Buy 4 get 1 free, 5 for £4.20",
+   "offerText": "4 + 1 offer pack, £4.20",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -13513,6 +14121,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": 10,
@@ -13520,7 +14129,7 @@
    "badges": [
     "special-offer"
    ],
-   "offerText": "Buy 3 get 1 free, 4 for £6.60",
+   "offerText": "3 + 1 offer pack, £6.60",
    "bestBefore": null,
    "sizes": null,
    "vatIncluded": false,
@@ -13536,6 +14145,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 9,
@@ -13557,6 +14167,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "2 x 10kg",
    "stock": 3,
@@ -13580,6 +14191,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "ktc",
    "image": null,
    "size": "10L",
    "stock": 2,
@@ -13601,6 +14213,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "908g",
    "stock": 35,
@@ -13622,6 +14235,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "1.5kg",
    "stock": 13,
@@ -13643,6 +14257,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "908g",
    "stock": 16,
@@ -13664,6 +14279,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "200g",
    "stock": 30,
@@ -13685,6 +14301,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "908g",
    "stock": 10,
@@ -13706,6 +14323,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "908g",
    "stock": 16,
@@ -13727,6 +14345,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "908g",
    "stock": 7,
@@ -13748,6 +14367,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "900g",
    "stock": 16,
@@ -13769,6 +14389,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "mother-bird",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -13790,6 +14411,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "mother-bird",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -13811,6 +14433,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 10,
@@ -13832,6 +14455,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "700g",
    "stock": 11,
@@ -13853,6 +14477,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": null,
    "image": null,
    "size": "1 pcs",
    "stock": 1,
@@ -13874,6 +14499,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": null,
    "image": null,
    "size": "700g",
    "stock": 12,
@@ -13895,6 +14521,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": "500g",
    "stock": 28,
@@ -13916,6 +14543,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -13937,6 +14565,7 @@
    "categories": [
     "rice"
    ],
+   "brand": null,
    "image": null,
    "size": "300g",
    "stock": 24,
@@ -13958,6 +14587,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": "1 PACK",
    "stock": 1,
@@ -13979,6 +14609,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "3 x 908g",
    "stock": 36,
@@ -14000,6 +14631,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "3 x 908g",
    "stock": 18,
@@ -14021,6 +14653,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": "2 x 2kg",
    "stock": 8,
@@ -14042,6 +14675,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "thekkans",
    "image": null,
    "size": ".300g",
    "stock": 14,
@@ -14057,12 +14691,13 @@
    "id": 702,
    "sku": "CES-0702",
    "slug": "br-butter-murukk-150g",
-   "name": "Br Butter Murukk 150g",
+   "name": "Brahmins Butter Murukk 150g",
    "price": 1.5,
    "regularPrice": null,
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": ".150g",
    "stock": 36,
@@ -14078,12 +14713,13 @@
    "id": 703,
    "sku": "CES-0703",
    "slug": "br-conflex-mixture-150g",
-   "name": "Br Conflex Mixture 150g",
+   "name": "Brahmins Conflex Mixture 150g",
    "price": 1.5,
    "regularPrice": null,
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": ".150g",
    "stock": 36,
@@ -14099,12 +14735,13 @@
    "id": 704,
    "sku": "CES-0704",
    "slug": "br-mini-masala-pappadavada-150g",
-   "name": "Br Mini Masala Pappadavada 150g",
+   "name": "Brahmins Mini Masala Pappadavada 150g",
    "price": 1.5,
    "regularPrice": null,
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "brahmins",
    "image": null,
    "size": ".150g",
    "stock": 36,
@@ -14126,6 +14763,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14147,6 +14785,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14168,6 +14807,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "1kg",
    "stock": 11,
@@ -14189,6 +14829,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "300g",
    "stock": 24,
@@ -14210,6 +14851,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "300g",
    "stock": 24,
@@ -14231,6 +14873,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -14252,6 +14895,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -14273,6 +14917,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "100g",
    "stock": 10,
@@ -14294,6 +14939,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": 10,
@@ -14315,6 +14961,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "pavizham",
    "image": null,
    "size": "200g",
    "stock": 10,
@@ -14336,6 +14983,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 12,
@@ -14357,6 +15005,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -14378,6 +15027,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 9,
@@ -14399,6 +15049,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 8,
@@ -14420,6 +15071,7 @@
    "categories": [
     "household"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 10,
@@ -14441,6 +15093,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14462,6 +15115,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14483,6 +15137,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 11,
@@ -14504,6 +15159,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14525,6 +15181,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "palat",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -14546,6 +15203,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14567,6 +15225,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1L",
    "stock": 12,
@@ -14588,6 +15247,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14609,6 +15269,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "palat",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -14630,6 +15291,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 24,
@@ -14651,6 +15313,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "marias",
    "image": null,
    "size": "400g",
    "stock": 24,
@@ -14672,6 +15335,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "5L",
    "stock": 50,
@@ -14693,6 +15357,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "2L",
    "stock": null,
@@ -14714,6 +15379,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "1L",
    "stock": null,
@@ -14735,6 +15401,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "saro",
    "image": null,
    "size": "750g",
    "stock": null,
@@ -14756,6 +15423,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "saro",
    "image": null,
    "size": "750g",
    "stock": null,
@@ -14777,6 +15445,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "saro",
    "image": null,
    "size": "2kg",
    "stock": null,
@@ -14798,6 +15467,7 @@
    "categories": [
     "snacks-sweets"
    ],
+   "brand": "saro",
    "image": null,
    "size": "400g",
    "stock": null,
@@ -14819,197 +15489,9 @@
    "categories": [
     "pantry"
    ],
+   "brand": "saro",
    "image": null,
    "size": "400g",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 739,
-   "sku": "CES-0739",
-   "slug": "green-plantain-banana-kg-billing-actul-weight-1kg",
-   "name": "Green Plantain Banana KG (Billing Actul Weight) 1kg",
-   "price": 2.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 740,
-   "sku": "CES-0740",
-   "slug": "yellow-plantain-ripe-banana-kg-billing-actul-weight-1kg",
-   "name": "Yellow Plantain Ripe Banana KG (Billing Actul Weight) 1kg",
-   "price": 2.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 741,
-   "sku": "CES-0741",
-   "slug": "drum-stic-leaf-assorted-1pkt",
-   "name": "Drum Stic Leaf Assorted 1pkt",
-   "price": 3.4,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1 Packet",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 742,
-   "sku": "CES-0742",
-   "slug": "drum-stic-leaf-assorted-2-pcs",
-   "name": "Drum Stic Leaf Assorted 2 pcs",
-   "price": 6.35,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1 x 2 Packet",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 743,
-   "sku": "CES-0743",
-   "slug": "garlic-bunch-assorted-1-pkt",
-   "name": "Garlic Bunch Assorted 1 Pkt",
-   "price": 1.4,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1 Packet",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 744,
-   "sku": "CES-0744",
-   "slug": "garlic-peeled-packet-900g-1pkt",
-   "name": "Garlic Peeled Packet 900g 1PKT",
-   "price": 4.6,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "2 Packet",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 745,
-   "sku": "CES-0745",
-   "slug": "drum-stick-by-kg-billing-actul-weight-1kg",
-   "name": "Drum Stick By Kg (Billing Actul Weight) 1kg",
-   "price": 7.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 746,
-   "sku": "CES-0746",
-   "slug": "green-chilli-india-billing-actul-weight-1kg",
-   "name": "Green Chilli India (Billing Actul Weight) 1kg",
-   "price": 6,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 747,
-   "sku": "CES-0747",
-   "slug": "ginger-china-billing-actul-weight-1kg",
-   "name": "Ginger China (Billing Actul Weight) 1kg",
-   "price": 3.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
    "stock": null,
    "inStock": true,
    "badges": [],
@@ -15029,6 +15511,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": null,
@@ -15050,113 +15533,9 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": null,
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 750,
-   "sku": "CES-0750",
-   "slug": "kerala-pavakka-billing-actul-weight-1kg",
-   "name": "Kerala (PAVAKKA) (Billing Actul Weight) 1kg",
-   "price": 6.75,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 751,
-   "sku": "CES-0751",
-   "slug": "okra-indian-mex-1kg-vedakka",
-   "name": "Okra Indian Mex 1kg (Vedakka)",
-   "price": 4.45,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 752,
-   "sku": "CES-0752",
-   "slug": "small-onion-brown-indian-1kg-shallots",
-   "name": "Small Onion Brown Indian 1kg (Shallots)",
-   "price": 9.25,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 753,
-   "sku": "CES-0753",
-   "slug": "onion-brown-indian-9kg-sabola",
-   "name": "Onion Brown Indian 9kg (Sabola)",
-   "price": 6.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "8kg",
-   "stock": null,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 754,
-   "sku": "CES-0754",
-   "slug": "banana-leaf-10-pcs",
-   "name": "Banana Leaf 10 pcs",
-   "price": 9.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "10 pcs",
    "stock": null,
    "inStock": true,
    "badges": [],
@@ -15176,6 +15555,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15197,6 +15577,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15218,6 +15599,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15239,6 +15621,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15260,6 +15643,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15281,6 +15665,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15302,6 +15687,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15323,6 +15709,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15344,6 +15731,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15365,6 +15753,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15386,6 +15775,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15407,6 +15797,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15428,6 +15819,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15449,6 +15841,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15470,6 +15863,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15491,6 +15885,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15512,6 +15907,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15533,6 +15929,7 @@
    "categories": [
     "fish-seafood"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": null,
@@ -15554,6 +15951,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15575,6 +15973,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -15596,6 +15995,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -15617,6 +16017,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15638,6 +16039,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15659,6 +16061,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "1kg",
    "stock": null,
@@ -15680,6 +16083,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -15701,6 +16105,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -15722,6 +16127,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "5kg",
    "stock": null,
@@ -15743,6 +16149,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "20kg",
    "stock": null,
@@ -15764,6 +16171,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "10kg",
    "stock": null,
@@ -15785,6 +16193,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -15806,6 +16215,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "200g",
    "stock": null,
@@ -15827,6 +16237,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -15848,6 +16259,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "200g",
    "stock": 12,
@@ -15869,6 +16281,7 @@
    "categories": [
     "pickles"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "400g",
    "stock": 12,
@@ -15890,6 +16303,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "180g",
    "stock": 15,
@@ -15911,6 +16325,7 @@
    "categories": [
     "kitchenware"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "454g",
    "stock": 12,
@@ -15932,6 +16347,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "908g",
    "stock": 12,
@@ -15953,6 +16369,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": "ajmi",
    "image": null,
    "size": "2kg",
    "stock": 12,
@@ -15974,6 +16391,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "500g",
    "stock": 6,
@@ -15995,6 +16413,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 6,
@@ -16016,6 +16435,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "aashirvaad",
    "image": null,
    "size": "10kg",
    "stock": 9,
@@ -16037,6 +16457,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "aashirvaad",
    "image": null,
    "size": "5kg",
    "stock": 25,
@@ -16058,6 +16479,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "khanum",
    "image": null,
    "size": "500g",
    "stock": 24,
@@ -16079,6 +16501,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 3,
@@ -16100,6 +16523,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "300g",
    "stock": 6,
@@ -16121,6 +16545,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "niru",
    "image": null,
    "size": "1kg",
    "stock": 12,
@@ -16142,6 +16567,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "10kg",
    "stock": 3,
@@ -16163,6 +16589,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "peepal",
    "image": null,
    "size": "5kg",
    "stock": 1,
@@ -16184,6 +16611,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "85g",
    "stock": 10,
@@ -16205,6 +16633,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "trs",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16226,6 +16655,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": null,
    "image": null,
    "size": "25g",
    "stock": 20,
@@ -16247,6 +16677,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 5,
@@ -16268,6 +16699,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": "2L",
    "stock": 7,
@@ -16289,6 +16721,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16310,6 +16743,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16331,6 +16765,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "400g",
    "stock": 10,
@@ -16352,6 +16787,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16373,6 +16809,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16394,6 +16831,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 20,
@@ -16415,6 +16853,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 24,
@@ -16436,6 +16875,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": "heera",
    "image": null,
    "size": "100g",
    "stock": 24,
@@ -16457,6 +16897,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": "heera",
    "image": null,
    "size": "1kg",
    "stock": 24,
@@ -16478,6 +16919,7 @@
    "categories": [
     "spices-masalas"
    ],
+   "brand": "heera",
    "image": null,
    "size": "50g",
    "stock": 24,
@@ -16499,6 +16941,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "khanum",
    "image": null,
    "size": "1kg",
    "stock": 24,
@@ -16520,6 +16963,7 @@
    "categories": [
     "oil-ghee"
    ],
+   "brand": "khanum",
    "image": null,
    "size": "2kg",
    "stock": 24,
@@ -16541,6 +16985,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "1kg",
    "stock": 24,
@@ -16562,6 +17007,7 @@
    "categories": [
     "rice"
    ],
+   "brand": "periyar",
    "image": null,
    "size": "10kg",
    "stock": 40,
@@ -16583,6 +17029,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "10 pcs",
    "stock": 50,
@@ -16604,6 +17051,7 @@
    "categories": [
     "breakfast"
    ],
+   "brand": null,
    "image": null,
    "size": "20 pcs",
    "stock": 48,
@@ -16625,6 +17073,7 @@
    "categories": [
     "pantry"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 6,
@@ -16646,6 +17095,7 @@
    "categories": [
     "frozen"
    ],
+   "brand": null,
    "image": null,
    "size": null,
    "stock": 20,
@@ -16667,6 +17117,7 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "10kg",
    "stock": 10,
@@ -16688,471 +17139,10 @@
    "categories": [
     "atta-flours"
    ],
+   "brand": null,
    "image": null,
    "size": "5kg",
    "stock": 10,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 828,
-   "sku": "CES-0828",
-   "slug": "tomato-wine-1kg",
-   "name": "Tomato Wine 1kg",
-   "price": 2.45,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 5,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 829,
-   "sku": "CES-0829",
-   "slug": "curry-leaves-1pkt",
-   "name": "Curry Leaves 1PKT",
-   "price": 1.3,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1 pcs",
-   "stock": 39,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 830,
-   "sku": "CES-0830",
-   "slug": "long-padawal-snake-guard-1kg",
-   "name": "Long Padawal (Snake Guard) 1kg",
-   "price": 8,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 5,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 831,
-   "sku": "CES-0831",
-   "slug": "tindori-kovakka-1kg",
-   "name": "Tindori Kovakka 1kg",
-   "price": 6.75,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 832,
-   "sku": "CES-0832",
-   "slug": "kola-ash-guard-kumbalanga-1kg",
-   "name": "Kola (Ash Guard) Kumbalanga 1kg",
-   "price": 7.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 833,
-   "sku": "CES-0833",
-   "slug": "suran-elephant-foot-yam-chena-1kg",
-   "name": "Suran (Elephant Foot Yam) Chena 1kg",
-   "price": 8.2,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 834,
-   "sku": "CES-0834",
-   "slug": "onion-25kg-sabola",
-   "name": "Onion 25kg Sabola",
-   "price": 19,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "25kg",
-   "stock": 25,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 835,
-   "sku": "CES-0835",
-   "slug": "raw-mango-nadan-pacha-manga-1kg",
-   "name": "Raw Mango Nadan Pacha Manga 1kg",
-   "price": 6.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 20,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 836,
-   "sku": "CES-0836",
-   "slug": "methi-fenugrook-leaves-1-pkt",
-   "name": "Methi Fenugrook Leaves 1 pkt",
-   "price": 3.45,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 7,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 837,
-   "sku": "CES-0837",
-   "slug": "vellarika-kerala-cucumber-1kg",
-   "name": "Vellarika (Kerala Cucumber) 1kg",
-   "price": 7.25,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 838,
-   "sku": "CES-0838",
-   "slug": "sweet-potatto-red-1kg-madura-kizhang",
-   "name": "Sweet Potatto Red 1kg (Madura Kizhang)",
-   "price": 2.9,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 10,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 839,
-   "sku": "CES-0839",
-   "slug": "cassava-tappiaco-pacaha-kappa-ndan-maracheeni-1kg",
-   "name": "Cassava Tappiaco (Pacaha Kappa Ndan Maracheeni 1kg)",
-   "price": 2.75,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 18,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 840,
-   "sku": "CES-0840",
-   "slug": "green-long-beans-1kg",
-   "name": "Green Long Beans 1kg",
-   "price": 8.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 841,
-   "sku": "CES-0841",
-   "slug": "red-onion-9kg",
-   "name": "Red Onion 9kg",
-   "price": 7.99,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "9kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 842,
-   "sku": "CES-0842",
-   "slug": "red-onion-4kg",
-   "name": "Red Onion 4kg",
-   "price": 3.7,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "4kg",
-   "stock": 3,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 843,
-   "sku": "CES-0843",
-   "slug": "red-sagg-packet-red-cheera-1pkt",
-   "name": "Red Sagg Packet (Red Cheera) 1pkt",
-   "price": 3.7,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1pkt",
-   "stock": 10,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 844,
-   "sku": "CES-0844",
-   "slug": "banana-flower-nadan-vazha-kudappan-gms",
-   "name": "Banana Flower (Nadan Vazha Kudappan) Gms",
-   "price": 8,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 8,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 845,
-   "sku": "CES-0845",
-   "slug": "yam-ghana-african-tapiaco-20kg",
-   "name": "Yam Ghana African Tapiaco 20kg",
-   "price": 28,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "20kg",
-   "stock": 5,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 846,
-   "sku": "CES-0846",
-   "slug": "avri-nadan-chemb-1kg",
-   "name": "Avri (Nadan Chemb) 1kg",
-   "price": 8.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 4,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 847,
-   "sku": "CES-0847",
-   "slug": "bird-eye-green-chilli-nadan-extra-hot-green-chilly",
-   "name": "Bird Eye Green Chilli (Nadan Extra Hot Green Chilly)",
-   "price": 6.75,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "1kg",
-   "stock": 3,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 848,
-   "sku": "CES-0848",
-   "slug": "white-onion-brown-2kg-sabola",
-   "name": "White Onion Brown 2kg (SABOLA)",
-   "price": 1.5,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "2kg",
-   "stock": 20,
-   "inStock": true,
-   "badges": [],
-   "offerText": null,
-   "bestBefore": null,
-   "sizes": null,
-   "vatIncluded": false,
-   "featured": false
-  },
-  {
-   "id": 849,
-   "sku": "CES-0849",
-   "slug": "red-onion-brown-2kg-sabola",
-   "name": "Red Onion Brown 2kg (SABOLA)",
-   "price": 1.75,
-   "regularPrice": null,
-   "categories": [
-    "fresh-vegetables"
-   ],
-   "image": null,
-   "size": "2kg",
-   "stock": 30,
    "inStock": true,
    "badges": [],
    "offerText": null,

@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product } from "@/lib/types";
 
-type SavedProduct = Pick<Product, "id" | "slug" | "name" | "price" | "regularPrice" | "image" | "size" | "categories" | "inStock" | "badges" | "stock" | "offerText" | "bestBefore" | "sizes" | "vatIncluded" | "featured" | "sku">;
+type SavedProduct = Pick<Product, "id" | "slug" | "name" | "price" | "regularPrice" | "image" | "size" | "categories" | "inStock" | "badges" | "stock" | "offerText" | "bestBefore" | "sizes" | "vatIncluded" | "featured" | "sku" | "brand" | "wholesale" | "imageNote">;
 
 interface WishlistState {
   items: SavedProduct[];
@@ -27,6 +27,7 @@ export const useWishlist = create<WishlistState>()(
                     image: p.image, size: p.size, categories: p.categories, inStock: p.inStock, badges: p.badges,
                     stock: p.stock, offerText: p.offerText, bestBefore: p.bestBefore, sizes: p.sizes,
                     vatIncluded: p.vatIncluded, featured: p.featured,
+                    brand: p.brand, wholesale: p.wholesale, imageNote: p.imageNote,
                   },
                   ...s.items,
                 ],

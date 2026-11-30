@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CalendarClock, Info, PackageCheck, ShieldCheck, Store, Truck } from "lucide-react";
 import { getCategory, getProduct, getRelatedProducts, getStaticProductSlugs } from "@/lib/catalog";
+import { brandName } from "@/lib/brand-names";
 import { delivery, site } from "@/lib/site";
 import { formatPrice, stripHtml } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/ui/PageHeader";
@@ -12,8 +13,7 @@ import { Rail } from "@/components/ui/Rail";
 import { Gallery } from "@/components/product/Gallery";
 import { Price } from "@/components/product/Price";
 import { ProductBadges } from "@/components/product/Badges";
-import { AddToCart } from "@/components/product/AddToCart";
-import { WishlistButton } from "@/components/product/WishlistButton";
+import { BuyBox } from "@/components/product/BuyBox";
 import { ProductCard } from "@/components/product/ProductCard";
 
 export async function generateStaticParams() {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p) return { title: "Product not found" };
-  const desc = p.description ? stripHtml(p.description).slice(0, 155) : `${p.name}${p.size ? ` (${p.size})` : ""}, ${formatPrice(p.price)}. Delivery across Clacton & Essex or click & collect.`;
+  const desc = p.description ? stripHtml(p.description).slice(0, 155) : `${p.name}${p.size ? ` (${p.size})` : ""}, ${formatPrice(p.price)}. Choose local delivery or click and collect.`;
   return {
     title: p.name,
     description: desc,
@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   };
 }
 
+const NON_FOOD = ["kitchenware", "household", "footwear"];
+
 async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">["params"] }) {
   const { slug } = await params;
   const product = await getProduct(slug);
@@ -41,6 +43,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
   const [category, related] = await Promise.all([getCategory(product.categories[0]), getRelatedProducts(product)]);
 
   const details = [
+    ["Brand", product.brand ? brandName(product.brand) : null],
     ["Pack size", product.size],
     ["Sizes", product.sizes?.join(", ")],
     ["Best before", product.bestBefore],
@@ -57,6 +60,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
     image: product.images?.length ? product.images : product.image ? [product.image] : undefined,
     description: product.description ? stripHtml(product.description) : undefined,
     category: category?.name,
+    brand: product.brand ? { "@type": "Brand", name: brandName(product.brand) } : undefined,
     offers: {
       "@type": "Offer",
       priceCurrency: "GBP",
@@ -81,16 +85,23 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="relative lg:sticky lg:top-40 lg:self-start">
             <Gallery images={product.images?.length ? product.images : product.image ? [product.image] : []} name={product.name} category={product.categories[0]} size={product.size} />
-            <ProductBadges product={product} className="absolute top-5 left-5 [&>span]:px-3 [&>span]:py-1 [&>span]:text-xs" />
+            <ProductBadges product={product} className="absolute top-5 left-5 px-3 py-1.5 text-xs" />
+            {product.imageNote && <p className="mt-3 text-center text-xs text-muted">{product.imageNote}</p>}
           </div>
 
           <div>
-            {category && (
-              <Link href={`/category/${category.slug}`} className="text-sm font-bold text-brand-600 hover:text-brand-700">
-                {category.name}
+            {product.brand ? (
+              <Link href={`/brands/${product.brand}`} className="text-sm font-bold text-brand-600 hover:text-brand-700">
+                More from {brandName(product.brand)}
               </Link>
+            ) : (
+              category && (
+                <Link href={`/category/${category.slug}`} className="text-sm font-bold text-brand-600 hover:text-brand-700">
+                  {category.name}
+                </Link>
+              )
             )}
-            <h1 className="mt-2 text-[30px] leading-[1.12] font-bold sm:text-[38px]">{product.name}</h1>
+            <h1 className="mt-2 text-[31px] leading-[1.15] font-bold sm:text-[36px]">{product.name}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2.5 text-sm">
               {product.size && <span className="rounded-full bg-surface px-3 py-1 font-semibold">{product.size}</span>}
               {product.inStock ? (
@@ -111,11 +122,8 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
               {product.offerText && (
                 <p className="mt-3 rounded-xl bg-sun-100 px-3.5 py-2.5 text-sm font-bold text-sale">{product.offerText}</p>
               )}
-              <div className="mt-5 flex gap-3">
-                <AddToCart product={product} variant="page" className="flex-1" />
-                <WishlistButton product={product} withLabel />
-              </div>
-              <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-[13.5px] sm:grid-cols-2">
+              <BuyBox key={product.id} product={product} />
+              <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-[15px] sm:grid-cols-2">
                 <li className="flex gap-2.5">
                   <Truck className="size-5 shrink-0 text-brand-600" />
                   <span>
@@ -126,22 +134,22 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
                 <li className="flex gap-2.5">
                   <Store className="size-5 shrink-0 text-brand-600" />
                   <span>
-                    <b className="block">Click & collect</b>
-                    <span className="text-muted">Free from our {site.address.city} store</span>
+                    <b className="block">Click and collect</b>
+                    <span className="text-muted">Free from our {site.address.city} shop</span>
                   </span>
                 </li>
                 <li className="flex gap-2.5">
                   <CalendarClock className="size-5 shrink-0 text-brand-600" />
                   <span>
                     <b className="block">Choose a slot</b>
-                    <span className="text-muted">Pick a delivery window at checkout</span>
+                    <span className="text-muted">Pick a day and time at checkout</span>
                   </span>
                 </li>
                 <li className="flex gap-2.5">
                   <ShieldCheck className="size-5 shrink-0 text-brand-600" />
                   <span>
-                    <b className="block">Secure payment</b>
-                    <span className="text-muted">Card, Apple Pay, Google Pay</span>
+                    <b className="block">Ways to pay</b>
+                    <span className="text-muted">See the options at checkout</span>
                   </span>
                 </li>
               </ul>
@@ -170,17 +178,19 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
               </div>
             )}
 
-            <p className="mt-8 flex gap-2 rounded-2xl bg-brand-50 p-4 text-[13px] text-ink">
-              <Info className="mt-0.5 size-4 shrink-0" />
-              Always read the label before use. Packaging and ingredients may change, so check the product for allergen information.
-            </p>
+            {!NON_FOOD.includes(product.categories[0]) && (
+              <p className="mt-8 flex gap-2 rounded-2xl bg-brand-50 p-4 text-[14.5px] text-ink">
+                <Info className="mt-0.5 size-4 shrink-0" />
+                If you have a food allergy or intolerance, contact us for ingredient information before you order. Always check the label before use.
+              </p>
+            )}
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
         <section className="container-x pt-20">
-          <SectionHeading title="You Might Also Like" href={category ? `/category/${category.slug}` : "/shop"} />
+          <SectionHeading title="You may also like" href={category ? `/category/${category.slug}` : "/shop"} />
           <Rail>
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />

@@ -47,7 +47,7 @@ export function MobileMenuButton({ categories }: { categories: Category[] }) {
                 <ul className="divide-y divide-line border-b border-line">
                   {nav.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} className="block py-3 text-[15px] font-bold">
+                      <Link href={n.href} className="block py-3 text-[16.5px] font-bold">
                         {n.label}
                       </Link>
                     </li>
@@ -61,7 +61,7 @@ export function MobileMenuButton({ categories }: { categories: Category[] }) {
                         <span className="relative size-16 overflow-hidden rounded-full bg-surface">
                           <Image src={c.image ?? categoryPhoto(c.slug, 140, 140)} alt="" fill sizes="64px" className="object-cover" />
                         </span>
-                        <span className="text-[11.5px] leading-tight font-bold text-ink">{c.name}</span>
+                        <span className="text-[13px] leading-tight font-bold text-ink">{c.name}</span>
                       </Link>
                     </li>
                   ))}
@@ -86,7 +86,7 @@ export function MobileTabBar() {
   const openCart = useCart((s) => s.open);
   const openMenu = useMobileUi((s) => s.set);
 
-  const item = "flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition";
+  const item = "flex flex-1 flex-col items-center gap-1 py-2 text-[12.5px] font-bold transition";
   const on = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -108,7 +108,7 @@ export function MobileTabBar() {
           <span className="relative">
             <ShoppingBag className="size-[22px]" />
             {mounted && count > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
+              <span className="absolute -top-1.5 -right-2.5 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-bold text-white">
                 {count}
               </span>
             )}

@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Banknote, CreditCard, Loader2, Lock, MapPin, ShoppingBasket, Store, Truck } from "lucide-react";
 import { checkoutSchema, totals, upcomingDays, type CheckoutData, type CheckoutInput } from "@/lib/checkout";
 import { delivery, site } from "@/lib/site";
+import { lineTotal, wholesaleTier } from "@/lib/wholesale";
 import { cartSubtotal, useCart } from "@/store/cart";
 import { useMounted } from "@/lib/use-mounted";
 import { cn, formatPrice } from "@/lib/utils";
@@ -17,7 +18,7 @@ import { ProductImage } from "@/components/product/ProductImage";
 function Field({ label, error, children, className }: { label: string; error?: string; children: React.ReactNode; className?: string }) {
   return (
     <label className={cn("block", className)}>
-      <span className="mb-1.5 block text-[13px] font-semibold text-ink">{label}</span>
+      <span className="mb-1.5 block text-[14.5px] font-semibold text-ink">{label}</span>
       {children}
       {error && <span className="mt-1 block text-xs font-medium text-sale">{error}</span>}
     </label>
@@ -73,7 +74,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
   useEffect(() => {
     setValue(
       "items",
-      lines.map((l) => ({ id: l.id, quantity: l.quantity })),
+      lines.map((l) => ({ id: l.id, quantity: l.quantity, option: l.option })),
     );
   }, [lines, setValue]);
 
@@ -152,7 +153,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
           <div className="grid gap-3 sm:grid-cols-2">
             {[
               { value: "delivery", label: "Home delivery", sub: subtotal >= delivery.freeThreshold ? "Free for this order" : `${formatPrice(delivery.fee)}, free over £${delivery.freeThreshold}`, icon: Truck },
-              { value: "collection", label: "Click & collect", sub: `Free from our ${site.address.city} store`, icon: Store },
+              { value: "collection", label: "Click and collect", sub: `Free from our ${site.address.city} shop`, icon: Store },
             ].map((o) => (
               <label
                 key={o.value}
@@ -167,7 +168,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 </span>
                 <span>
                   <span className="block font-bold">{o.label}</span>
-                  <span className="text-[13px] text-muted">{o.sub}</span>
+                  <span className="text-[14.5px] text-muted">{o.sub}</span>
                 </span>
               </label>
             ))}
@@ -196,13 +197,13 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
               <MapPin className="size-5 shrink-0 text-brand-700" />
               <span>
                 <b className="block">{site.legalName}</b>
-                {site.address.line1}, {site.address.city}, {site.address.postcode}. We&apos;ll text you when it&apos;s ready.
+                {site.address.line1}, {site.address.city}, {site.address.postcode}. Bring your order number when you collect.
               </span>
             </div>
           )}
 
           <div className="mt-6">
-            <p className="text-[13px] font-semibold">{method === "delivery" ? "Delivery day" : "Collection day"}</p>
+            <p className="text-[14.5px] font-semibold">{method === "delivery" ? "Delivery day" : "Collection day"}</p>
             <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
               {days.map((d) => (
                 <button
@@ -219,7 +220,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-[13px] font-semibold">Time slot</p>
+            <p className="mt-4 text-[14.5px] font-semibold">Time slot</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {delivery.slots.map((s) => (
                 <button
@@ -257,14 +258,14 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 <p.icon className="size-5 text-brand-600" />
                 <span className="flex-1">
                   <span className="block font-bold">{p.label}</span>
-                  <span className="text-[13px] text-muted">{p.sub}</span>
+                  <span className="text-[14.5px] text-muted">{p.sub}</span>
                 </span>
               </label>
             ))}
             {errors.payment && <p className="text-xs font-medium text-sale">{errors.payment.message}</p>}
           </div>
           <Field label="Order notes (optional)" className="mt-5">
-            <textarea {...register("notes")} rows={3} placeholder="Gate code, substitutions, cutting preference for fish…" className="input resize-none" />
+            <textarea {...register("notes")} rows={3} placeholder="Delivery instructions or anything else we should know" className="input resize-none" />
           </Field>
         </Step>
       </div>
@@ -274,17 +275,21 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
           <h2 className="text-lg font-bold">Order summary</h2>
           <ul className="mt-4 max-h-[320px] divide-y divide-line overflow-y-auto pr-1">
             {lines.map((l) => (
-              <li key={l.id} className="flex items-center gap-3 py-3">
+              <li key={l.key} className="flex items-center gap-3 py-3">
                 <div className="relative">
                   <ProductImage src={l.image} alt="" category={l.category} sizes="56px" className="size-14 rounded-xl [&_svg]:size-6" />
-                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand-500 text-[10px] font-bold text-white">{l.quantity}</span>
+                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand-500 text-[12px] font-bold text-white">{l.quantity}</span>
                 </div>
-                <span className="line-clamp-2 flex-1 text-[13px] font-semibold">{l.name}</span>
-                <span className="text-sm font-bold tabular-nums">{formatPrice(l.price * l.quantity)}</span>
+                <span className="min-w-0 flex-1 text-[14.5px] font-semibold">
+                  <span className="line-clamp-2">{l.name}</span>
+                  {l.option && <span className="block text-xs text-muted">{l.option}</span>}
+                  {wholesaleTier(l, l.quantity) && <span className="block text-xs text-brand-600">Bulk saving applied</span>}
+                </span>
+                <span className="text-sm font-bold tabular-nums">{formatPrice(lineTotal(l, l.quantity))}</span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-[15px]">
+          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-[16.5px]">
             <div className="flex justify-between">
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(t.subtotal)}</dd>
@@ -300,7 +305,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
           </dl>
           {belowMinimum && (
             <p className="mt-4 rounded-xl bg-sun-100 px-3 py-2 text-xs font-medium text-sale">
-              Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Add a little more or choose click & collect.
+              Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Add a little more or choose click and collect.
             </p>
           )}
           <button type="submit" disabled={submitting || belowMinimum} className="btn-primary mt-5 h-14 w-full text-base">
@@ -308,7 +313,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
             {submitting ? "Placing order…" : payment === "card" ? `Pay ${formatPrice(t.total)}` : "Place order"}
           </button>
           <p className="mt-3 text-center text-xs text-muted">
-            By placing your order you agree to our terms. Prices are checked again when you order.
+            We check prices and stock again when you place your order.
           </p>
         </div>
       </aside>

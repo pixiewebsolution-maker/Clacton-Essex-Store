@@ -1,0 +1,344 @@
+[
+  {
+    "slug": "periyar",
+    "name": "Periyar",
+    "group": "food",
+    "match": "\\bperiyar\\b",
+    "blurb": "Kerala matta rice, including long-grain vadi and short-grain unda.",
+    "logo": "/brands/periyar.webp",
+    "main": true
+  },
+  {
+    "slug": "pavizham",
+    "name": "Pavizham",
+    "group": "food",
+    "match": "\\bpavizha(m|h)?\\b",
+    "blurb": "Kerala rice, breakfast flours, spices and crunchy snacks.",
+    "logo": "/brands/pavizham.webp",
+    "main": true
+  },
+  {
+    "slug": "brahmins",
+    "name": "Brahmins",
+    "group": "food",
+    "match": "\\b(bramins|brahmins|bhramins)\\b|^\\s*br\\b",
+    "blurb": "Vegetarian spice blends, breakfast powders and payasam mixes.",
+    "logo": "/brands/brahmins.webp",
+    "main": true
+  },
+  {
+    "slug": "ajmi",
+    "name": "Ajmi",
+    "group": "food",
+    "match": "\\bajmi\\b",
+    "blurb": "Puttu podi, rice flours, spices and seafood pickles.",
+    "logo": "/brands/ajmi.webp",
+    "main": true
+  },
+  {
+    "slug": "melam",
+    "name": "Melam",
+    "group": "food",
+    "match": "\\bmelam\\b",
+    "blurb": "Ground spices for everyday Kerala cooking.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "saras",
+    "name": "Saras",
+    "group": "food",
+    "match": "\\bsaras\\b",
+    "blurb": "Kerala spices, masalas and rice.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "thekkans",
+    "name": "Thekkans",
+    "group": "food",
+    "match": "\\bthekkans\\b",
+    "blurb": "Frozen Kerala favourites, sweets, snacks and store-cupboard basics.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "kayal",
+    "name": "Kayal",
+    "group": "food",
+    "match": "\\bkayal\\b",
+    "blurb": "Kerala snacks, flours, jaggery and earthenware.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "marias",
+    "name": "Maria's",
+    "group": "food",
+    "match": "\\b(marias|mariyas|mariysa)\\b",
+    "blurb": "Kerala pickles, masalas, squashes and preserves.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "palat",
+    "name": "Palat",
+    "group": "food",
+    "match": "\\bpalat\\b",
+    "blurb": "Rice flours, breakfast mixes and coconut oil.",
+    "logo": "/brands/palat.webp",
+    "main": true
+  },
+  {
+    "slug": "mother-bird",
+    "name": "Mother Bird",
+    "group": "food",
+    "match": "\\bmother bird\\b",
+    "blurb": "Mango pickles in generous 1kg jars.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "mallus-choice",
+    "name": "Mallu's Choice",
+    "group": "food",
+    "match": "\\bmallus choice\\b",
+    "blurb": "Coconut oil for Kerala cooking.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "nithya",
+    "name": "Nithya",
+    "group": "food",
+    "match": "\\bnithya\\b",
+    "blurb": "Pappad, banana chips and roasted pulses.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "saro",
+    "name": "Saro",
+    "group": "food",
+    "match": "\\bsaro\\b",
+    "blurb": "Frozen porotta, tapioca and Kerala snacks.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "nc",
+    "name": "NC",
+    "group": "food",
+    "match": "^\\s*(any )?nc\\b",
+    "blurb": "Murukku, mixtures, chips and candies.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "prince-foods",
+    "name": "Prince Foods",
+    "group": "food",
+    "match": "\\bprince foods\\b",
+    "blurb": "Whole spices, jaggery and rice ada.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "tilda",
+    "name": "Tilda",
+    "group": "food",
+    "match": "\\btilda\\b",
+    "blurb": "Basmati and easy-cook rice.",
+    "logo": "/brands/tilda.webp",
+    "main": true
+  },
+  {
+    "slug": "aashirvaad",
+    "name": "Aashirvaad",
+    "group": "food",
+    "match": "\\baashirvaad\\b",
+    "blurb": "Wholewheat atta for soft chapatis.",
+    "logo": "/brands/aashirvaad.webp",
+    "main": true
+  },
+  {
+    "slug": "heera",
+    "name": "Heera",
+    "group": "food",
+    "match": "\\bheera\\b",
+    "blurb": "Spices, pulses, flours and cooking essentials.",
+    "logo": "/brands/heera.webp",
+    "main": true
+  },
+  {
+    "slug": "trs",
+    "name": "TRS",
+    "group": "food",
+    "match": "\\btrs\\b",
+    "blurb": "Pulses, lentils and whole spices.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "khanum",
+    "name": "Khanum",
+    "group": "food",
+    "match": "\\bkhanum\\b",
+    "blurb": "Pure butter ghee.",
+    "logo": "/brands/khanum.webp",
+    "main": true
+  },
+  {
+    "slug": "ktc",
+    "name": "KTC",
+    "group": "food",
+    "match": "\\bktc\\b",
+    "blurb": "Cooking oils and ghee.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "peepal",
+    "name": "Peepal",
+    "group": "food",
+    "match": "\\bpeepal\\b",
+    "blurb": "Basmati rice and pulses in family-size bags.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "niru",
+    "name": "Niru",
+    "group": "food",
+    "match": "\\bniru\\b",
+    "blurb": "Rice, coconut milk and dried fish.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "parle",
+    "name": "Parle",
+    "group": "food",
+    "match": "\\b(parle|krack ?jack|hide (&|and) seek)\\b",
+    "blurb": "Biscuits and rusks for tea time.",
+    "logo": "/brands/parle.webp",
+    "main": true
+  },
+  {
+    "slug": "haldirams",
+    "name": "Haldiram's",
+    "group": "food",
+    "match": "\\bhaldirams?\\b",
+    "blurb": "Indian sweets and savoury snacks.",
+    "logo": "/brands/haldirams.webp",
+    "main": true
+  },
+  {
+    "slug": "sreeram",
+    "name": "Sreeram",
+    "group": "kitchen",
+    "match": "\\bs?sreeram\\b|\\bshree ?ram\\b",
+    "blurb": "Stainless steel puttu makers, idli cookers and urulis.",
+    "logo": null,
+    "main": true
+  },
+  {
+    "slug": "preethi",
+    "name": "Preethi",
+    "group": "kitchen",
+    "match": "\\bpreeth?i\\b",
+    "blurb": "Mixer grinders for batters, chutneys and masalas.",
+    "logo": "/brands/preethi.webp",
+    "main": true
+  },
+  {
+    "slug": "pigeon",
+    "name": "Pigeon",
+    "group": "kitchen",
+    "match": "\\bpigeon\\b",
+    "blurb": "Cookware and practical kitchen gadgets.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "nolta",
+    "name": "Nolta",
+    "group": "kitchen",
+    "match": "\\bnolta\\b",
+    "blurb": "Pressure cookers and biryani pots.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "thahina",
+    "name": "Thahina",
+    "group": "kitchen",
+    "match": "\\bthahina\\b",
+    "blurb": "Cooking pots, biryani pots and appam pans.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "impex",
+    "name": "Impex",
+    "group": "kitchen",
+    "match": "\\bimpex\\b",
+    "blurb": "Biryani pots and cookware.",
+    "logo": null,
+    "main": false
+  },
+  {
+    "slug": "nexo",
+    "name": "Nexo",
+    "group": "footwear",
+    "match": "\\bnexo\\b",
+    "blurb": "Cushioned sandals and everyday shoes.",
+    "logo": "/brands/nexo.webp",
+    "main": true
+  },
+  {
+    "slug": "stylo",
+    "name": "Stylo",
+    "group": "footwear",
+    "match": "\\bstylo\\b",
+    "blurb": "Soft-cushion sandals.",
+    "logo": "/brands/stylo.webp",
+    "main": true
+  },
+  {
+    "slug": "kasilas",
+    "name": "Kasilas",
+    "group": "footwear",
+    "match": "\\bkasilas\\b",
+    "blurb": "Comfortable everyday sandals.",
+    "logo": "/brands/kasilas.webp",
+    "main": true
+  },
+  {
+    "slug": "helixo",
+    "name": "Helixo",
+    "group": "footwear",
+    "match": "\\bhelixo\\b",
+    "blurb": "Slim-strap sandals with a cushioned sole.",
+    "logo": "/brands/helixo.webp",
+    "main": true
+  },
+  {
+    "slug": "ebaxo",
+    "name": "Ebaxo",
+    "group": "footwear",
+    "match": "\\bebaxo\\b",
+    "blurb": "Cushion-comfort slip-on sandals.",
+    "logo": "/brands/ebaxo.webp",
+    "main": true
+  },
+  {
+    "slug": "mocs",
+    "name": "Mocs",
+    "group": "footwear",
+    "match": "\\bmocs\\b",
+    "blurb": "Extra-soft sandals for everyday wear.",
+    "logo": null,
+    "main": false
+  }
+]

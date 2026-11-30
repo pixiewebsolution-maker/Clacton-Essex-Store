@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/components/product/ProductCard";
-import { Reveal } from "@/components/ui/Reveal";
 
 export interface Tab {
   slug: string;
@@ -20,19 +19,21 @@ export function PopularTabs({ title, tabs }: { title: string; tabs: Tab[] }) {
   if (!tab) return null;
   return (
     <div>
-      <h2 className="text-2xl font-bold sm:text-[28px]">{title}</h2>
-      <div role="tablist" aria-label="Filter products" className="no-scrollbar -mx-4 mt-5 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <h2 className="text-2xl font-bold sm:text-[31px]">{title}</h2>
+        <div role="group" aria-label="Filter products" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         {tabs.map((t) => (
-          <button key={t.slug} role="tab" aria-selected={t.slug === active} onClick={() => setActive(t.slug)} className={cn("chip shrink-0", t.slug === active && "chip-active")}>
+          <button key={t.slug} aria-pressed={t.slug === active} onClick={() => setActive(t.slug)} className={cn("chip shrink-0", t.slug === active && "chip-active")}>
             {t.label}
           </button>
         ))}
+        </div>
       </div>
-      <Reveal stagger key={tab.slug} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+      <div key={tab.slug} className="grid animate-fade grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         {tab.products.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
-      </Reveal>
+      </div>
     </div>
   );
 }

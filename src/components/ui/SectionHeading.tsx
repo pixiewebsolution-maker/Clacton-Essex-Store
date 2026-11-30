@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function SectionHeading({
   title,
   href,
-  linkLabel = "View All",
+  linkLabel = "View all",
   className,
   children,
 }: {
@@ -18,7 +18,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3", className)}>
-      <h2 className="text-2xl font-bold text-ink sm:text-[28px]">{title}</h2>
+      <h2 className="text-2xl font-bold text-ink sm:text-[31px]">{title}</h2>
       {children}
       {href && (
         <Link href={href} className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">

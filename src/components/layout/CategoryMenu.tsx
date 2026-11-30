@@ -8,8 +8,8 @@ import type { Category } from "@/lib/types";
 import { categoryPhoto } from "@/lib/category-meta";
 import { cn } from "@/lib/utils";
 
-/** Category dropdown. "select" sits next to the search bar, "link" sits in the main navigation. */
-export function CategoryMenu({ categories, variant = "select" }: { categories: Category[]; variant?: "select" | "link" }) {
+/** Category dropdown on the left of the main navigation. */
+export function CategoryMenu({ categories }: { categories: Category[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -37,35 +37,15 @@ export function CategoryMenu({ categories, variant = "select" }: { categories: C
         timer.current = setTimeout(() => setOpen(false), 150);
       }}
     >
-      {variant === "select" ? (
-        <button
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-          className="flex h-11 w-52 shrink-0 items-center justify-between gap-2 rounded-lg border border-line bg-white px-4 text-sm font-bold text-ink"
-        >
-          <span className="flex items-center gap-2">
-            <LayoutGrid className="size-4 text-brand-500" />
-            All Categories
-          </span>
-          <ChevronDown className={cn("size-4 transition", open && "rotate-180")} />
-        </button>
-      ) : (
-        <button
-          onClick={() => setOpen(true)}
-          aria-expanded={open}
-          className="flex items-center gap-1 px-3 py-2 text-[15px] font-semibold text-ink transition hover:text-brand-600"
-        >
-          Categories
-          <ChevronDown className={cn("size-4 transition", open && "rotate-180")} />
-        </button>
-      )}
+      <button onClick={() => setOpen(true)} aria-expanded={open} className="btn h-10 bg-brand-800 px-4 text-white hover:bg-brand-700">
+        <LayoutGrid className="size-4 text-sun-400" />
+        Browse categories
+        <ChevronDown className={cn("size-4 transition", open && "rotate-180")} />
+      </button>
 
       {open && (
         <div
-          className={cn(
-            "absolute top-[calc(100%+8px)] z-50 w-[620px] animate-fade rounded-xl border border-line bg-white p-3 shadow-pop [animation-duration:0.2s]",
-            variant === "select" ? "left-0" : "left-1/2 -translate-x-1/2",
-          )}
+          className="absolute top-[calc(100%+8px)] left-0 z-50 w-[620px] animate-fade rounded-xl border border-line bg-white p-3 shadow-pop [animation-duration:0.2s]"
         >
           <ul className="grid grid-cols-2 gap-1">
             {categories.map((c) => (
@@ -76,7 +56,7 @@ export function CategoryMenu({ categories, variant = "select" }: { categories: C
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold text-ink">{c.name}</span>
-                    <span className="text-xs text-muted">{c.count} items</span>
+                    <span className="text-xs text-muted">{c.count} {c.count === 1 ? "product" : "products"}</span>
                   </span>
                 </Link>
               </li>

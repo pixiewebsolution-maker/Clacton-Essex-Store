@@ -14,13 +14,13 @@ export function FilterSheet({ children, activeCount }: { children: ReactNode; ac
     <>
       <button onClick={() => setOpen(true)} className="chip h-11 px-4 font-semibold lg:hidden">
         <SlidersHorizontal className="size-4" /> Filters
-        {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-brand-500 text-[10px] text-white">{activeCount}</span>}
+        {activeCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-brand-500 text-[12px] text-white">{activeCount}</span>}
       </button>
       {open && (
         <div className="fixed inset-0 z-[65] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
           <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(false)} />
           <div
-            onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
+            onClick={(e) => (e.target as HTMLElement).closest("a:not([data-keep-open])") && setOpen(false)}
             className="absolute inset-x-0 bottom-0 max-h-[85dvh] animate-fade overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] [animation-duration:0.25s]"
           >
             <div className="mb-4 flex items-center justify-between">
@@ -30,6 +30,11 @@ export function FilterSheet({ children, activeCount }: { children: ReactNode; ac
               </button>
             </div>
             {children}
+            <div className="sticky -bottom-5 -mx-5 mt-5 border-t border-line bg-white p-4">
+              <button onClick={() => setOpen(false)} className="btn-primary w-full">
+                Show results
+              </button>
+            </div>
           </div>
         </div>
       )}

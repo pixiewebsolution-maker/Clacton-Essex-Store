@@ -2,22 +2,36 @@
 
 /*
  * Design tokens. One typeface (Quicksand) everywhere.
- * Green is taken from the cart in the Clacton Essex Store's logo, navy only appears in the logo itself.
+ * Banana leaf greens, turmeric yellow and chilli red. Navy only appears in the logo itself.
  */
 @theme {
   --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-50: #eef8ee;
-  --color-brand-100: #dcf0da;
-  --color-brand-200: #b8e1b4;
-  --color-brand-300: #89cb83;
-  --color-brand-400: #5cb354;
-  --color-brand-500: #3c9a35;
-  --color-brand-600: #2f8129;
-  --color-brand-700: #276723;
-  --color-brand-800: #22531f;
-  --color-brand-900: #1b431a;
-  --color-brand-950: #0f2a10;
+  /* Type scale, slightly larger than Tailwind's default so small text is easy to read */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.975rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.25;
+
+  --color-brand-50: #eef7f1;
+  --color-brand-100: #d6ecdf;
+  --color-brand-200: #abd8bd;
+  --color-brand-300: #73bb93;
+  --color-brand-400: #3d9d6c;
+  --color-brand-500: #17794f;
+  --color-brand-600: #116542;
+  --color-brand-700: #0f5639;
+  --color-brand-800: #0e4b3a;
+  --color-brand-900: #0a3a2d;
+  --color-brand-950: #06251c;
 
   --color-navy-600: #2840a3;
   --color-navy-800: #172679;
@@ -25,9 +39,9 @@
   --color-sun-100: #fdf6d6;
   --color-sun-200: #fbecac;
   --color-sun-300: #f8de78;
-  --color-sun-400: #f4cd45;
+  --color-sun-400: #f3c11b;
 
-  --color-sale: #e5484d;
+  --color-sale: #d43d2a;
   --color-ink: #1f2a22;
   --color-muted: #6b7570;
   --color-line: #e6ebe5;
@@ -116,6 +130,17 @@
 .hero-slide[data-active="true"] .hero-copy > :nth-child(2) { animation-delay: 0.12s; }
 .hero-slide[data-active="true"] .hero-copy > :nth-child(3) { animation-delay: 0.24s; }
 
+/* Hero packs rise onto the table one after another */
+.hero-slide .hero-packs > * {
+  opacity: 0;
+}
+.hero-slide[data-active="true"] .hero-packs > * {
+  animation: rise 0.8s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-slide[data-active="true"] .hero-packs > :nth-child(2) { animation-delay: 0.37s; }
+.hero-slide[data-active="true"] .hero-packs > :nth-child(3) { animation-delay: 0.49s; }
+.hero-slide[data-active="true"] .hero-packs > :nth-child(4) { animation-delay: 0.61s; }
+
 /* Inner page heroes: slow zoom on the photo, text rises in on load */
 .hero-zoom {
   animation: kenburns 9s ease-out forwards;
@@ -191,7 +216,7 @@
 }
 
 @utility input {
-  @apply h-12 w-full rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink transition placeholder:text-muted/70 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+  @apply h-12 w-full rounded-lg border border-line bg-white px-4 text-[16.5px] font-medium text-ink transition placeholder:text-muted/70 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none;
 }
 
 @utility no-scrollbar {
@@ -201,9 +226,14 @@
   }
 }
 
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-200) transparent;
+}
+
 @layer components {
   .prose-wp {
-    @apply text-[15px] leading-7 text-ink/85;
+    @apply text-[16.5px] leading-7 text-ink/85;
   }
   .prose-wp :where(h2, h3) {
     @apply mt-8 mb-3 font-bold text-ink;
@@ -244,7 +274,8 @@
   .reveal,
   .reveal-stagger > *,
   .hero-copy-static > *,
-  .hero-slide .hero-copy > * {
+  .hero-slide .hero-copy > *,
+  .hero-slide .hero-packs > * {
     opacity: 1 !important;
     transform: none !important;
   }

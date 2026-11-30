@@ -22,7 +22,11 @@ export const checkoutSchema = z
     payment: z.enum(["card", "cod", "store"]),
     notes: z.string().trim().max(500).optional().default(""),
     items: z
-      .array(z.object({ id: z.number().int().positive(), quantity: z.number().int().min(1).max(50) }))
+      .array(z.object({
+          id: z.number().int().positive(),
+          quantity: z.number().int().min(1).max(200),
+          option: z.string().max(60).nullish(),
+        }))
       .min(1, "Your basket is empty")
       .max(100),
   })
@@ -33,7 +37,7 @@ export const checkoutSchema = z
       const pc = v.postcode.toUpperCase().replace(/\s+/g, "");
       if (!UK_POSTCODE.test(pc)) ctx.addIssue({ code: "custom", path: ["postcode"], message: "Enter a valid UK postcode" });
       else if (!delivery.areas.some((a) => pc.startsWith(a)))
-        ctx.addIssue({ code: "custom", path: ["postcode"], message: "Sorry, we don't deliver there yet. Choose click & collect." });
+        ctx.addIssue({ code: "custom", path: ["postcode"], message: "Sorry, we don't deliver there yet. Choose click and collect." });
       if (v.payment === "store") ctx.addIssue({ code: "custom", path: ["payment"], message: "Pay in store is only for collection" });
     }
     if (v.method === "collection" && v.payment === "cod")

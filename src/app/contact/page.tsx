@@ -13,7 +13,7 @@ export default function ContactPage() {
   const mapQuery = encodeURIComponent(`${site.address.line1}, ${site.address.city}, ${site.address.postcode}`);
   return (
     <>
-      <PageHeader crumbs={[{ label: "Contact" }]} title="Contact and Delivery" description="Questions about an order, a product or a special request? Get in touch however suits you." image={unsplash("photo-1739066598279-1297113f5c6a", 2000, 700)} />
+      <PageHeader crumbs={[{ label: "Contact" }]} title="Contact and delivery" description="Have a question about a product, delivery or an order? Call, message or email us." image={unsplash("photo-1758745464235-ccb8c1253074", 2000, 700)} />
 
       <section className="container-x grid gap-4 pt-10 sm:grid-cols-2 lg:grid-cols-4">
         {[
@@ -35,12 +35,12 @@ export default function ContactPage() {
       <section className="container-x grid gap-6 pt-12 lg:grid-cols-3">
         <div id="delivery" className="scroll-mt-40 rounded-2xl bg-white p-7 shadow-card lg:col-span-2">
           <h2 className="flex items-center gap-2.5 text-2xl font-bold">
-            <Truck className="size-6 text-brand-600" /> Delivery & collection
+            <Truck className="size-6 text-brand-600" /> Delivery and collection
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             <div>
               <h3 className="font-bold">Home delivery</h3>
-              <ul className="mt-2 space-y-1.5 text-[15px] text-muted">
+              <ul className="mt-2 space-y-1.5 text-[16.5px] text-muted">
                 <li>Free on orders over {formatPrice(delivery.freeThreshold)}</li>
                 <li>{formatPrice(delivery.fee)} on smaller orders</li>
                 <li>Minimum order {formatPrice(delivery.minimumOrder)}</li>
@@ -50,24 +50,23 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="flex items-center gap-2 font-bold">
-                <Store className="size-4" /> Click & collect
+                <Store className="size-4" /> Click and collect
               </h3>
-              <ul className="mt-2 space-y-1.5 text-[15px] text-muted">
+              <ul className="mt-2 space-y-1.5 text-[16.5px] text-muted">
                 <li>Always free, no minimum spend</li>
                 <li>Choose your day and time at checkout</li>
-                <li>We&apos;ll text you when it&apos;s ready</li>
-                <li>Pay online or in store</li>
+                <li>Bring your order number with you</li>
+                <li>See your payment options at checkout</li>
               </ul>
             </div>
           </div>
           <div id="returns" className="mt-8 scroll-mt-40 border-t border-line pt-6">
             <h3 className="flex items-center gap-2 font-bold">
-              <RotateCcw className="size-4" /> Returns & refunds
+              <RotateCcw className="size-4" /> Returns and refunds
             </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">
-              If anything arrives damaged, incorrect or not up to standard, contact us within 48 hours and we&apos;ll replace it or refund you.
-              Unopened non-food items (kitchenware, footwear) can be returned within 14 days. Chilled and frozen goods can&apos;t be returned
-              unless faulty.
+            <p className="mt-2 text-[16.5px] leading-relaxed text-muted">
+              If something is wrong with your order, contact us with your order number and, if it helps, a photo. You can also contact us
+              about cancelling an order or returning an item. Nothing on this page affects your statutory rights.
             </p>
           </div>
         </div>

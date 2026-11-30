@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { BadgePercent, Clock, Mail, MapPin, Phone, RotateCcw, ShieldCheck, Store, Truck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getCategories } from "@/lib/catalog";
-import { delivery, site } from "@/lib/site";
+import { mainFirst } from "@/lib/category-meta";
+import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
-import { Reveal } from "@/components/ui/Reveal";
 
 async function Year() {
   "use cache";
@@ -12,17 +13,11 @@ async function Year() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const features = [
-  { icon: BadgePercent, title: "Best prices and offers", text: "Weekly Wallet Savers" },
-  { icon: Truck, title: "Free delivery", text: `On orders over £${delivery.freeThreshold}` },
-  { icon: Store, title: "Click and collect", text: "Free from our store" },
-  { icon: ShieldCheck, title: "Secure payment", text: "Card, Apple Pay, Google Pay" },
-  { icon: RotateCcw, title: "Easy returns", text: "Within 48 hours" },
-];
-
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Brands", href: "/brands" },
+  { label: "Wholesale", href: "/wholesale" },
   { label: "Offers", href: "/deals" },
   { label: "Recipes", href: "/recipes" },
   { label: "About Us", href: "/about" },
@@ -37,7 +32,11 @@ const help = [
   { label: "Checkout", href: "/checkout" },
 ];
 
+// Card logos only appear once Stripe is connected.
+const cardEnabled = Boolean(process.env.STRIPE_SECRET_KEY);
+
 function Social({ label, href, path }: { label: string; href: string; path: string }) {
+  if (href === "#") return null; // no profile link yet
   return (
     <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-brand-500">
       <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden>
@@ -51,30 +50,14 @@ export async function Footer() {
   const categories = await getCategories();
   return (
     <footer className="mt-20 pb-20 lg:pb-0">
-      <div className="border-y border-line bg-brand-50">
-        <Reveal as="ul" stagger className="container-x grid grid-cols-2 gap-6 py-8 sm:grid-cols-3 lg:grid-cols-5">
-          {features.map((f) => (
-            <li key={f.title} className="flex items-center gap-3">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-card">
-                <f.icon className="size-6" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-sm font-bold">{f.title}</span>
-                <span className="mt-0.5 block text-xs text-muted">{f.text}</span>
-              </span>
-            </li>
-          ))}
-        </Reveal>
-      </div>
-
-      <div className="bg-brand-900 text-white/80">
+      <div className="border-t-4 border-sun-400 bg-brand-900 text-white/80">
         <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr]">
           <div>
             <div className="inline-flex rounded-xl bg-white p-2.5">
               <Logo />
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
-              Your friend and partner for Kerala and South Indian groceries in Essex since {site.established}.
+              Kerala and South Indian groceries, kitchen appliances and footwear in {site.address.city}.
             </p>
             <div className="mt-5 flex gap-2">
               <Social label="Facebook" href={site.social.facebook} path="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z" />
@@ -92,9 +75,9 @@ export async function Footer() {
           </div>
 
           {[
-            { title: "Quick Links", links: quickLinks },
-            { title: "Customer Service", links: help },
-            { title: "Categories", links: categories.slice(0, 6).map((c) => ({ label: c.name, href: `/category/${c.slug}` })) },
+            { title: "Quick links", links: quickLinks },
+            { title: "Customer service", links: help },
+            { title: "Categories", links: mainFirst(categories).slice(0, 8).map((c) => ({ label: c.name, href: `/category/${c.slug}` })) },
           ].map((col) => (
             <div key={col.title}>
               <h3 className="text-base font-bold text-white">{col.title}</h3>
@@ -111,7 +94,7 @@ export async function Footer() {
           ))}
 
           <div>
-            <h3 className="text-base font-bold text-white">Contact Us</h3>
+            <h3 className="text-base font-bold text-white">Contact us</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" />
@@ -143,9 +126,9 @@ export async function Footer() {
             <p className="text-center sm:text-left">
               © <Year /> {site.legalName}. Registered in England and Wales, company no. {site.company.number}. VAT no. {site.company.vat}.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className={cn("flex flex-wrap items-center justify-center gap-2", !cardEnabled && "hidden")}>
               {["VISA", "Mastercard", "Amex", "Apple Pay", "Google Pay"].map((p) => (
-                <span key={p} className="rounded bg-white px-2 py-1 text-[10px] font-bold text-ink">
+                <span key={p} className="rounded bg-white px-2 py-1 text-[12px] font-bold text-ink">
                   {p}
                 </span>
               ))}

@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-/** Floating "chat with us" button, the way most UK and Indian grocery shops take quick orders. */
+/** Floating WhatsApp button. */
 export function WhatsAppFloat() {
   const text = encodeURIComponent("Hello, I would like to place an order.");
   return (

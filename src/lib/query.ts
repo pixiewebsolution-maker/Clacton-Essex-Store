@@ -8,6 +8,13 @@ export const PER_PAGE = 24;
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+/** ?brand=ajmi,periyar */
+export const selectedBrands = (sp: SearchParams) =>
+  (one(sp.brand) ?? "")
+    .split(",")
+    .filter((b) => /^[a-z0-9-]{1,60}$/.test(b))
+    .slice(0, 20);
+
 export function parseQuery(sp: SearchParams, base: ProductQuery = {}): ProductQuery {
   const sort = one(sp.sort) as SortKey | undefined;
   const badge = one(sp.badge) as Badge | undefined;
@@ -18,6 +25,8 @@ export function parseQuery(sp: SearchParams, base: ProductQuery = {}): ProductQu
     search: one(sp.q)?.trim().slice(0, 80) || base.search,
     sort: sort && SORTS.includes(sort) ? sort : (base.sort ?? "popular"),
     badge: badge && BADGES.includes(badge) ? badge : base.badge,
+    brands: base.brands ?? (selectedBrands(sp).length ? selectedBrands(sp) : undefined),
+    department: one(sp.for) === "women" || one(sp.for) === "men" ? (one(sp.for) as "women" | "men") : base.department,
     inStock: one(sp.stock) === "1" || base.inStock,
     deals: one(sp.deals) === "1" || base.deals,
     min: num(one(sp.min)),

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getCategories, getCategory } from "@/lib/catalog";
-import { categoryPhoto } from "@/lib/category-meta";
+import { categoryBanner, categoryMeta } from "@/lib/category-meta";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   const cat = await getCategory(slug);
   if (!cat) return { title: "Category not found" };
   return {
-    title: `${cat.name} | Buy online`,
-    description: `${cat.description} ${cat.count} products available for delivery or click & collect in Clacton-on-Sea, Essex.`,
+    title: `Buy ${cat.name} online`,
+    description: `${cat.description} Order for local delivery in Essex or collect from our Clacton-on-Sea shop.`,
     alternates: { canonical: `/category/${cat.slug}` },
   };
 }
@@ -30,9 +30,10 @@ async function Header({ params }: { params: PageProps<"/category/[slug]">["param
     <PageHeader
       crumbs={[{ label: "Shop", href: "/shop" }, { label: cat.name }]}
       title={cat.name}
-      meta={`${cat.count} products`}
+      meta={`${cat.count} ${cat.count === 1 ? "product" : "products"}`}
       description={cat.description}
-      image={cat.image ?? categoryPhoto(cat.slug, 2000, 700)}
+      image={cat.image ?? categoryBanner(cat.slug)}
+      light={cat.image ? undefined : categoryMeta(cat.slug).banner}
     />
   );
 }

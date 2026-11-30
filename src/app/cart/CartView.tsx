@@ -23,7 +23,7 @@ export function CartView() {
           <ShoppingBasket className="size-10" strokeWidth={1.5} />
         </span>
         <p className="mt-5 text-xl font-bold">Your basket is empty</p>
-        <p className="mt-1 text-muted">Browse the aisles and add a few favourites.</p>
+        <p className="mt-1 text-muted">Add something you like and it will appear here.</p>
         <Link href="/shop" className="btn-primary mt-6">
           Start shopping <ArrowRight className="size-4" />
         </Link>
@@ -38,14 +38,14 @@ export function CartView() {
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
       <div className="rounded-2xl bg-white p-5 shadow-card sm:p-7">
         <div className="flex items-center justify-between border-b border-line pb-4">
-          <p className="font-semibold">{cartCount(lines)} items</p>
+          <p className="font-semibold">{cartCount(lines)} {cartCount(lines) === 1 ? "item" : "items"}</p>
           <button onClick={clear} className="text-sm font-semibold text-muted hover:text-sale">
             Clear basket
           </button>
         </div>
         <ul className="divide-y divide-line">
           {lines.map((l) => (
-            <CartLineItem key={l.id} line={l} />
+            <CartLineItem key={l.key} line={l} />
           ))}
         </ul>
       </div>
@@ -54,7 +54,7 @@ export function CartView() {
         <div className="rounded-2xl bg-white p-6 shadow-card">
           <h2 className="text-lg font-bold">Order summary</h2>
           <FreeDeliveryMeter subtotal={subtotal} className="mt-4" />
-          <dl className="mt-5 space-y-2.5 text-[15px]">
+          <dl className="mt-5 space-y-2.5 text-[16.5px]">
             <div className="flex justify-between">
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
@@ -67,7 +67,7 @@ export function CartView() {
             </div>
             <div className="flex justify-between">
               <dt className="flex items-center gap-1.5 text-muted">
-                <Store className="size-4" /> Click & collect
+                <Store className="size-4" /> Click and collect
               </dt>
               <dd className="font-semibold text-brand-600">Free</dd>
             </div>

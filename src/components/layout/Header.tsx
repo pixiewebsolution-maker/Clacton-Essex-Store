@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { getCategories } from "@/lib/catalog";
 import { nav, site } from "@/lib/site";
 import { Logo } from "@/components/brand/Logo";
@@ -9,53 +10,41 @@ import { MobileMenuButton } from "./MobileNav";
 import { NavLink } from "./NavLink";
 import { StickyHeader } from "./StickyHeader";
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-    </svg>
-  );
-}
-
+/** Search on the left, logo in the centre and basket on the right, with the main links underneath. */
 export async function Header() {
   const categories = await getCategories();
   return (
     <>
       <AnnouncementBar />
-      <div className="hidden bg-brand-50 lg:block">
-        <div className="container-x flex h-16 items-center gap-3">
-          <CategoryMenu categories={categories} variant="select" />
-          <SearchBar className="w-full max-w-xl" />
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="ml-auto flex items-center gap-2 text-sm font-bold text-ink hover:text-brand-600">
-            <WhatsAppIcon className="size-5 text-brand-500" />
-            {site.phone}
-          </a>
-        </div>
-      </div>
       <StickyHeader>
-        <div className="container-x flex h-[68px] items-center gap-3 lg:h-[76px]">
-          <MobileMenuButton categories={categories} />
+        <div className="container-x grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-[78px] lg:gap-8">
+          <div className="flex items-center">
+            <MobileMenuButton categories={categories} />
+            <SearchBar className="hidden w-full max-w-sm lg:block" />
+          </div>
           <Logo />
-          <nav aria-label="Main" className="mx-auto hidden items-center gap-1 lg:flex">
-            {nav.slice(0, 2).map((item) => (
-              <NavLink key={item.href} href={item.href}>
-                {item.label}
-              </NavLink>
-            ))}
-            <CategoryMenu categories={categories} variant="link" />
-            {nav.slice(2).map((item) => (
-              <NavLink key={item.href} href={item.href}>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
           <HeaderActions />
         </div>
         <div className="container-x pb-3 lg:hidden">
           <SearchBar />
         </div>
+        <div className="hidden border-t border-line lg:block">
+          <div className="container-x flex h-[54px] items-center justify-between gap-4">
+            <CategoryMenu categories={categories} />
+            <nav aria-label="Main" className="flex flex-1 items-center justify-end min-[1360px]:justify-center">
+              {nav.map((item) => (
+                <NavLink key={item.href} href={item.href}>
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+            <a href={site.phoneHref} className="hidden items-center gap-2 text-sm font-bold whitespace-nowrap hover:text-brand-600 min-[1360px]:flex">
+              <Phone className="size-4 text-brand-500" />
+              {site.phone}
+            </a>
+          </div>
+        </div>
       </StickyHeader>
     </>
   );
 }
-

@@ -7,7 +7,7 @@ export const site = {
   tagline: "Friend & Partner",
   established: 2023,
   description:
-    "Kerala and South Indian groceries in Clacton-on-Sea. Matta rice, spices, snacks, fresh fish, vegetables and kitchenware, delivered across Essex or ready to collect.",
+    "Shop Kerala and South Indian groceries, kitchen appliances and footwear in Clacton-on-Sea. Choose local delivery or free click and collect.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   phone: "+44 7442 322362",
@@ -45,8 +45,11 @@ export const delivery = {
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Kitchen", href: "/category/kitchenware" },
+  { label: "Footwear", href: "/category/footwear" },
+  { label: "Brands", href: "/brands" },
+  { label: "Wholesale", href: "/wholesale" },
   { label: "Offers", href: "/deals" },
-  { label: "Recipes", href: "/recipes" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

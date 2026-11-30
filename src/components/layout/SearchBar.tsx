@@ -8,7 +8,7 @@ import type { Product } from "@/lib/types";
 import { cn, formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product/ProductImage";
 
-const SUGGESTIONS = ["Matta rice", "Banana chips", "Puttu podi", "Coconut oil", "Pickle", "Sambar powder"];
+const SUGGESTIONS = ["Matta rice", "Puttu", "Banana chips", "Coconut oil", "Periyar", "Sandals"];
 
 /** Instant search with keyboard navigation; Enter goes to the full results page. */
 export function SearchBar({ className, autoFocus, onNavigate }: { className?: string; autoFocus?: boolean; onNavigate?: () => void }) {
@@ -95,7 +95,7 @@ export function SearchBar({ className, autoFocus, onNavigate }: { className?: st
               setActive((a) => Math.max(a - 1, -1));
             } else if (e.key === "Escape") setOpen(false);
           }}
-          placeholder="Search for rice, spices, snacks, fish..."
+          placeholder="Search products or brands"
           aria-label="Search products"
           aria-expanded={showResults}
           aria-controls={listId}
@@ -121,7 +121,7 @@ export function SearchBar({ className, autoFocus, onNavigate }: { className?: st
               <p className="mb-2.5 text-sm font-bold text-ink">Popular searches</p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} onClick={() => submit(s)} className="chip h-9 text-[13px]">
+                  <button key={s} onClick={() => submit(s)} className="chip h-9 text-[14.5px]">
                     <Search className="size-3 text-muted" /> {s}
                   </button>
                 ))}

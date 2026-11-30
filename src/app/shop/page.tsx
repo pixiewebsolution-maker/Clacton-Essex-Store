@@ -5,8 +5,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { unsplash } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Shop all groceries",
-  description: "Browse every product: rice, atta, spices, snacks, pickles, fresh fish, vegetables and kitchenware.",
+  title: "Shop all products",
+  description: "Shop Kerala rice, breakfast mixes, spices, snacks, pickles, fish, kitchen appliances and footwear.",
 };
 
 async function Heading({ searchParams }: { searchParams: PageProps<"/shop">["searchParams"] }) {
@@ -14,9 +14,10 @@ async function Heading({ searchParams }: { searchParams: PageProps<"/shop">["sea
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 80) : "";
   return (
     <PageHeader
-      title={q ? `Results for "${q}"` : "Shop All Groceries"}
+      title={q ? `Results for "${q}"` : "Shop all products"}
       crumbs={[{ label: "Shop", href: "/shop" }, ...(q ? [{ label: `Search: ${q}` }] : [])]}
-      image={unsplash("photo-1542838132-92c53300491e", 2000, 700)}
+      description={q ? undefined : "Kerala groceries, kitchen appliances and footwear, all in one place."}
+      image={unsplash("photo-1758745464235-ccb8c1253074", 2000, 700)}
     />
   );
 }

@@ -8,8 +8,8 @@ import { hrefWith } from "@/lib/query";
 import { unsplash, cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Wallet Savers & offers",
-  description: "This week's price cuts, multi-buys and Wallet Saver deals on Kerala and South Indian groceries.",
+  title: "Offers",
+  description: "See current price cuts, Wallet Savers and multi-buy offers on Kerala and South Indian groceries.",
 };
 
 const FILTERS = [
@@ -42,10 +42,10 @@ export default function DealsPage(props: PageProps<"/deals">) {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Wallet Savers" }]}
-        title="Wallet Savers and Offers"
-        description="Price cuts, multi buys and short dated bargains on the brands you already love."
-        image={unsplash("photo-1784382265423-d5b445f04405", 2000, 700)}
+        crumbs={[{ label: "Offers" }]}
+        title="Offers"
+        description="Current price cuts, Wallet Savers and multi-buys, while stocks last."
+        image={unsplash("photo-1682490301133-db17d61a5324", 2000, 700)}
       />
       <section className="container-x pt-10">
         <Suspense fallback={<ListingSkeleton />}>

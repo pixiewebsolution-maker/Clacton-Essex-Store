@@ -3,19 +3,22 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { CartLine, Product } from "@/lib/types";
+import { lineTotal } from "@/lib/wholesale";
+import { round2 } from "@/lib/utils";
 
 interface CartState {
   lines: CartLine[];
   isOpen: boolean;
-  add: (product: Product, quantity?: number) => void;
-  setQuantity: (id: number, quantity: number) => void;
-  remove: (id: number) => void;
+  add: (product: Product, quantity?: number, option?: string | null) => void;
+  setQuantity: (key: string, quantity: number) => void;
+  remove: (key: string) => void;
   clear: () => void;
   open: () => void;
   close: () => void;
 }
 
-const MAX_PER_LINE = 50;
+export const MAX_PER_LINE = 200;
+export const lineKey = (id: number, option?: string | null) => (option ? `${id}:${option}` : String(id));
 const cap = (q: number, max: number | null) => Math.max(0, Math.min(q, max ?? MAX_PER_LINE, MAX_PER_LINE));
 
 export const useCart = create<CartState>()(
@@ -23,18 +26,23 @@ export const useCart = create<CartState>()(
     (set) => ({
       lines: [],
       isOpen: false,
-      add: (product, quantity = 1) =>
+      add: (product, quantity = 1, option = null) =>
         set((s) => {
-          const existing = s.lines.find((l) => l.id === product.id);
+          const key = lineKey(product.id, option);
+          const existing = s.lines.find((l) => l.key === key);
           if (existing) {
             return {
               lines: s.lines.map((l) =>
-                l.id === product.id ? { ...l, quantity: cap(l.quantity + quantity, l.maxQuantity) } : l,
+                l.key === key ? { ...l, quantity: cap(l.quantity + quantity, l.maxQuantity) } : l,
               ),
             };
           }
           const line: CartLine = {
+            key,
             id: product.id,
+            option,
+            regularPrice: product.regularPrice,
+            wholesale: Boolean(product.wholesale),
             slug: product.slug,
             name: product.name,
             price: product.price,
@@ -46,20 +54,22 @@ export const useCart = create<CartState>()(
           };
           return { lines: [...s.lines, line] };
         }),
-      setQuantity: (id, quantity) =>
+      setQuantity: (key, quantity) =>
         set((s) => ({
           lines: s.lines
-            .map((l) => (l.id === id ? { ...l, quantity: cap(quantity, l.maxQuantity) } : l))
+            .map((l) => (l.key === key ? { ...l, quantity: cap(quantity, l.maxQuantity) } : l))
             .filter((l) => l.quantity > 0),
         })),
-      remove: (id) => set((s) => ({ lines: s.lines.filter((l) => l.id !== id) })),
+      remove: (key) => set((s) => ({ lines: s.lines.filter((l) => l.key !== key) })),
       clear: () => set({ lines: [] }),
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
     }),
     {
       name: "ces-cart",
-      version: 1,
+      version: 2,
+      // Older baskets had no sizes or wholesale flags, so start those afresh.
+      migrate: () => ({ lines: [] }),
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ lines: s.lines }),
     },
@@ -67,5 +77,4 @@ export const useCart = create<CartState>()(
 );
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.quantity, 0);
-export const cartSubtotal = (lines: CartLine[]) =>
-  Math.round(lines.reduce((n, l) => n + l.price * l.quantity, 0) * 100) / 100;
+export const cartSubtotal = (lines: CartLine[]) => round2(lines.reduce((n, l) => n + lineTotal(l, l.quantity), 0));

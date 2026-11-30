@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, PackageSearch, X } from "lucide-react";
-import { getCategories, getProducts } from "@/lib/catalog";
+import { getBrands, getCategories, getProducts } from "@/lib/catalog";
+import { brandName } from "@/lib/brand-names";
 import { categoryMeta } from "@/lib/category-meta";
-import { hrefWith, parseQuery, SORT_OPTIONS, type SearchParams } from "@/lib/query";
+import { hrefWith, parseQuery, selectedBrands, SORT_OPTIONS, type SearchParams } from "@/lib/query";
 import type { ProductQuery } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SortSelect } from "./SortSelect";
 import { FilterSheet } from "./FilterSheet";
-import { Reveal } from "@/components/ui/Reveal";
 
 interface Props {
   path: string;
@@ -19,12 +19,26 @@ interface Props {
 
 export async function ProductListing({ path, searchParams, base = {}, activeCategory }: Props) {
   const query = parseQuery(searchParams, base);
-  const [result, categories] = await Promise.all([getProducts(query), getCategories()]);
+  const picked = base.brands ? [] : selectedBrands(searchParams);
+  const [result, categories, allBrands] = await Promise.all([
+    getProducts(query),
+    getCategories(),
+    base.brands ? [] : getBrands({ ...base, search: query.search, inStock: query.inStock, deals: query.deals, badge: query.badge, department: query.department }),
+  ]);
+  const brands = allBrands
+    .filter((b) => b.count > 0 || picked.includes(b.slug))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const brandHref = (slug: string) => {
+    const next = picked.includes(slug) ? picked.filter((b) => b !== slug) : [...picked, slug];
+    return hrefWith(path, searchParams, { brand: next.length ? next.join(",") : null });
+  };
   const { items, total, page, totalPages } = result;
 
   const sortHrefs = Object.fromEntries(SORT_OPTIONS.map((o) => [o.value, hrefWith(path, searchParams, { sort: o.value === "popular" ? null : o.value })]));
   const activeFilters = [
+    ...picked.map((slug) => ({ label: brandName(slug), href: brandHref(slug) })),
     query.search && !base.search && { label: `"${query.search}"`, href: hrefWith(path, searchParams, { q: null }) },
+    query.department && !base.department && { label: query.department === "women" ? "Women's" : "Men's", href: hrefWith(path, searchParams, { for: null }) },
     searchParams.stock === "1" && { label: "In stock", href: hrefWith(path, searchParams, { stock: null }) },
     searchParams.deals === "1" && !base.deals && { label: "On offer", href: hrefWith(path, searchParams, { deals: null }) },
   ].filter(Boolean) as { label: string; href: string }[];
@@ -34,46 +48,33 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
     return query.search && !base.search ? `${href}?q=${encodeURIComponent(query.search)}` : href;
   };
 
+  const showCategories = path === "/shop" || Boolean(activeCategory);
   const sidebar = (
     <div className="space-y-7">
+      {activeCategory === "footwear" && (
+        <div>
+          <p className="mb-3 text-sm font-bold">Shop for</p>
+          {(["women", "men"] as const).map((d) => (
+            <FilterOption key={d} href={hrefWith(path, searchParams, { for: query.department === d ? null : d })} on={query.department === d}>
+              {d === "women" ? "Women" : "Men"}
+            </FilterOption>
+          ))}
+        </div>
+      )}
+      {brands.length > 0 && (
+        <div>
+          <p className="mb-3 text-sm font-bold">Brands</p>
+          <div className="thin-scrollbar max-h-[296px] space-y-0.5 overflow-y-auto pr-1">
+            {brands.map((b) => (
+              <FilterOption key={b.slug} href={brandHref(b.slug)} on={picked.includes(b.slug)}>
+                {b.name}
+              </FilterOption>
+            ))}
+          </div>
+        </div>
+      )}
       <div>
-        <p className="mb-3 text-xs font-bold text-muted">Categories</p>
-        <ul className="space-y-0.5">
-          <li>
-            <Link
-              href={carry("/shop")}
-              className={cn(
-                "flex items-center justify-between rounded-xl px-3 py-2 text-[14px] font-medium transition",
-                !activeCategory && path === "/shop" ? "bg-brand-500 text-white" : "hover:bg-brand-50",
-              )}
-            >
-              All products
-            </Link>
-          </li>
-          {categories.map((c) => {
-            const meta = categoryMeta(c.slug);
-            const Icon = meta.icon;
-            const active = activeCategory === c.slug;
-            return (
-              <li key={c.slug}>
-                <Link
-                  href={carry(`/category/${c.slug}`)}
-                  className={cn(
-                    "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium transition",
-                    active ? "bg-brand-500 text-white" : "text-ink/85 hover:bg-brand-50",
-                  )}
-                >
-                  <Icon className="size-4 shrink-0" style={{ color: active ? undefined : meta.ink }} />
-                  <span className="flex-1">{c.name}</span>
-                  <span className={cn("text-xs", active ? "text-brand-100" : "text-muted")}>{c.count}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <div>
-        <p className="mb-3 text-xs font-bold text-muted">Refine</p>
+        <p className="mb-3 text-sm font-bold">Availability and offers</p>
         <div className="space-y-2">
           {[
             { key: "stock", label: "In stock only" },
@@ -81,28 +82,58 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
           ].map((f) => {
             const on = searchParams[f.key] === "1";
             return (
-              <Link
-                key={f.key}
-                href={hrefWith(path, searchParams, { [f.key]: on ? null : "1" })}
-                scroll={false}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium hover:bg-brand-50"
-              >
-                <span className={cn("grid size-5 place-items-center rounded-md border-2 transition", on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white")}>
-                  {on && <Check className="size-3.5" strokeWidth={3} />}
-                </span>
+              <FilterOption key={f.key} href={hrefWith(path, searchParams, { [f.key]: on ? null : "1" })} on={on}>
                 {f.label}
-              </Link>
+              </FilterOption>
             );
           })}
         </div>
       </div>
+      {showCategories && (
+        <div>
+          <p className="mb-3 text-sm font-bold">Categories</p>
+          <ul className="space-y-0.5">
+            <li>
+              <Link
+                href={carry("/shop")}
+                className={cn(
+                  "flex items-center justify-between rounded-xl px-3 py-2 text-[15.5px] font-medium transition",
+                  !activeCategory && path === "/shop" ? "bg-brand-500 text-white" : "hover:bg-brand-50",
+                )}
+              >
+                All products
+              </Link>
+            </li>
+            {categories.map((c) => {
+              const meta = categoryMeta(c.slug);
+              const Icon = meta.icon;
+              const active = activeCategory === c.slug;
+              return (
+                <li key={c.slug}>
+                  <Link
+                    href={carry(`/category/${c.slug}`)}
+                    className={cn(
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[15.5px] font-medium transition",
+                      active ? "bg-brand-500 text-white" : "text-ink/85 hover:bg-brand-50",
+                    )}
+                  >
+                    <Icon className="size-4 shrink-0" style={{ color: active ? undefined : meta.ink }} />
+                    <span className="flex-1">{c.name}</span>
+                    <span className={cn("text-xs", active ? "text-brand-100" : "text-muted")}>{c.count}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 
   return (
     <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-40">{sidebar}</div>
+        {sidebar}
       </aside>
 
       <div>
@@ -129,20 +160,20 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
             <span className="grid size-20 place-items-center rounded-full bg-brand-50 text-brand-600">
               <PackageSearch className="size-9" strokeWidth={1.5} />
             </span>
-            <p className="mt-5 text-lg font-bold">Nothing matches just yet</p>
+            <p className="mt-5 text-lg font-bold">No products match</p>
             <p className="mt-1 max-w-sm text-sm text-muted">
-              Try a different spelling or a brand name, or message us on WhatsApp. We can often order items in.
+              Remove a filter or try a different word. You can also message us on WhatsApp to ask about a product.
             </p>
             <Link href="/shop" className="btn-primary mt-6">
               Browse all products
             </Link>
           </div>
         ) : (
-          <Reveal stagger className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
             {items.map((p, i) => (
               <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}
-          </Reveal>
+          </div>
         )}
 
         {totalPages > 1 && (
@@ -166,6 +197,24 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
         )}
       </div>
     </div>
+  );
+}
+
+/** Filter row that works as a link, so filters stay in the URL and can be shared. */
+function FilterOption({ href, on, children }: { href: string; on: boolean; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      scroll={false}
+      data-keep-open
+      aria-current={on ? "true" : undefined}
+      className="flex items-center gap-3 rounded-lg px-3 py-2 text-[15.5px] font-medium hover:bg-brand-50"
+    >
+      <span className={cn("grid size-5 shrink-0 place-items-center rounded border-2 transition", on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white")}>
+        {on && <Check className="size-3.5" strokeWidth={3} />}
+      </span>
+      {children}
+    </Link>
   );
 }
 

@@ -5,6 +5,7 @@ import { delivery, site } from "@/lib/site";
 import { stripe, stripeEnabled } from "@/lib/stripe";
 import { wooCreateOrder, wooOrdersEnabled, wooEnabled } from "@/lib/woocommerce";
 import { formatPrice, round2 } from "@/lib/utils";
+import { lineTotal, unitPrice, wholesaleTier } from "@/lib/wholesale";
 
 /**
  * Creates the order. Prices are always recalculated here from the catalogue:
@@ -34,12 +35,18 @@ export async function POST(request: NextRequest) {
       return [];
     }
     if (!p.inStock) problems.push(`${p.name} is out of stock.`);
-    else if (p.stock !== null && item.quantity > p.stock) problems.push(`Only ${p.stock} × ${p.name} available.`);
-    return [{ product: p, quantity: item.quantity }];
+    // Sized products (footwear) must be ordered in a size we actually list
+    if (p.sizes?.length && !p.sizes.includes(item.option ?? "")) problems.push(`Please choose a size for ${p.name}.`);
+    return [{ product: p, quantity: item.quantity, option: p.sizes?.length ? (item.option ?? null) : null }];
   });
+  // Stock is shared between sizes of the same product, so check the combined quantity
+  for (const p of products) {
+    const wanted = lines.filter((l) => l.product.id === p.id).reduce((n, l) => n + l.quantity, 0);
+    if (p.inStock && p.stock !== null && wanted > p.stock) problems.push(`Only ${p.stock} × ${p.name} available.`);
+  }
   if (problems.length) return Response.json({ error: problems.join(" "), problems }, { status: 409 });
 
-  const subtotal = round2(lines.reduce((n, l) => n + l.product.price * l.quantity, 0));
+  const subtotal = round2(lines.reduce((n, l) => n + lineTotal(l.product, l.quantity), 0));
   if (data.method === "delivery" && subtotal < delivery.minimumOrder) {
     return Response.json({ error: `Minimum order for delivery is ${formatPrice(delivery.minimumOrder)}.` }, { status: 422 });
   }
@@ -75,7 +82,17 @@ export async function POST(request: NextRequest) {
         status: isCard ? "pending" : "processing",
         billing: { ...address, email: data.email, phone: data.phone },
         shipping: address,
-        line_items: lines.map((l) => ({ product_id: l.product.id, quantity: l.quantity })),
+        line_items: lines.map((l) => ({
+          product_id: l.product.id,
+          quantity: l.quantity,
+          ...(wholesaleTier(l.product, l.quantity)
+            ? {
+                subtotal: round2(l.product.price * l.quantity).toFixed(2),
+                total: lineTotal(l.product, l.quantity).toFixed(2),
+              }
+            : {}),
+          ...(l.option ? { meta_data: [{ key: "Size", value: l.option }] } : {}),
+        })),
         shipping_lines: [
           {
             method_id: data.method === "delivery" ? "flat_rate" : "local_pickup",
@@ -115,8 +132,12 @@ export async function POST(request: NextRequest) {
             quantity: l.quantity,
             price_data: {
               currency: "gbp",
-              unit_amount: Math.round(l.product.price * 100),
-              product_data: { name: l.product.name, ...(l.product.image ? { images: [l.product.image] } : {}) },
+              unit_amount: Math.round(unitPrice(l.product, l.quantity) * 100),
+              product_data: {
+                name: l.option ? `${l.product.name} (${l.option})` : l.product.name,
+                // Stripe needs absolute image URLs
+                ...(l.product.image?.startsWith("https://") ? { images: [l.product.image] } : {}),
+              },
             },
           })),
           ...(shipping > 0

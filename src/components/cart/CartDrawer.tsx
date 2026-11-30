@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ShoppingBasket, X } from "lucide-react";
 import { useEffect } from "react";
+import { toast } from "sonner";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
 import { useMounted } from "@/lib/use-mounted";
 import { delivery } from "@/lib/site";
@@ -20,6 +21,10 @@ export function CartDrawer() {
   const belowMinimum = subtotal < delivery.minimumOrder;
 
   useEffect(() => close(), [pathname, close]);
+  // Clear any "Added to your basket" message so it never covers the basket.
+  useEffect(() => {
+    if (isOpen) toast.dismiss();
+  }, [isOpen]);
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -47,7 +52,7 @@ export function CartDrawer() {
         <header className="flex items-center justify-between border-b border-line bg-white px-5 py-4">
           <h2 className="flex items-center gap-2 text-lg font-bold">
             Your basket
-            <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-600">{count} items</span>
+            <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-600">{count} {count === 1 ? "item" : "items"}</span>
           </h2>
           <button onClick={close} aria-label="Close basket" className="grid size-10 place-items-center rounded-full bg-surface transition hover:bg-line">
             <X className="size-5" />
@@ -60,7 +65,7 @@ export function CartDrawer() {
               <ShoppingBasket className="size-10" strokeWidth={1.5} />
             </span>
             <p className="mt-5 text-lg font-bold">Your basket is empty</p>
-            <p className="mt-1 text-sm text-muted">Matta rice, fresh fish, crunchy banana chips: start filling it up.</p>
+            <p className="mt-1 text-sm text-muted">Add something you like and it will appear here.</p>
             <Link href="/shop" onClick={close} className="btn-primary mt-6">
               Start shopping <ArrowRight className="size-4" />
             </Link>
@@ -72,7 +77,7 @@ export function CartDrawer() {
             </div>
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
               {lines.map((l) => (
-                <CartLineItem key={l.id} line={l} compact onNavigate={close} />
+                <CartLineItem key={l.key} line={l} compact onNavigate={close} />
               ))}
             </ul>
             <footer className="border-t border-line bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -80,10 +85,10 @@ export function CartDrawer() {
                 <span className="text-sm text-muted">Subtotal</span>
                 <span className="text-2xl font-bold tabular-nums">{formatPrice(subtotal)}</span>
               </div>
-              <p className="mt-0.5 text-xs text-muted">Delivery & offers calculated at checkout.</p>
+              <p className="mt-0.5 text-xs text-muted">Bulk savings are included. Delivery is added at checkout.</p>
               {belowMinimum && (
                 <p className="mt-3 rounded-xl bg-sun-100 px-3 py-2 text-xs font-medium text-sale">
-                  Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Click & collect has no minimum.
+                  Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Click and collect has no minimum.
                 </p>
               )}
               <div className="mt-4 grid grid-cols-2 gap-2.5">

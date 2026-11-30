@@ -8,10 +8,10 @@ export function FreeDeliveryMeter({ subtotal, className }: { subtotal: number; c
   const done = remaining === 0;
   return (
     <div className={cn("rounded-xl bg-brand-50 p-3.5", className)}>
-      <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
+      <p className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
         {done ? <PartyPopper className="size-4 text-brand-600" /> : <Truck className="size-4 text-brand-600" />}
         {done ? (
-          <>You&apos;ve unlocked <span className="text-brand-700">free local delivery</span></>
+          <>You qualify for <span className="text-brand-700">free local delivery</span></>
         ) : (
           <>
             Add <span className="text-brand-600">{formatPrice(remaining)}</span> more for free delivery

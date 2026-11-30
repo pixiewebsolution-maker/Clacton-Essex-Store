@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { Category, Post, Product, ProductPage, ProductQuery } from "./types";
+import type { Brand, Category, Post, Product, ProductPage, ProductQuery } from "./types";
 import * as woo from "./woocommerce";
 import * as local from "./local-catalog";
 
@@ -23,6 +23,18 @@ export async function getCategories(): Promise<Category[]> {
 export async function getCategory(slug: string): Promise<Category | null> {
   const cats = await getCategories();
   return cats.find((c) => c.slug === slug) ?? null;
+}
+
+/** Pass a listing's filters to count only matching products. WooCommerce always returns shop-wide counts. */
+export async function getBrands(scope: ProductQuery = {}): Promise<Brand[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("brands", "products");
+  return woo.wooEnabled ? woo.wooBrands() : local.localBrands(scope);
+}
+
+export async function getBrand(slug: string): Promise<Brand | null> {
+  return (await getBrands()).find((b) => b.slug === slug) ?? null;
 }
 
 export async function getProducts(query: ProductQuery = {}): Promise<ProductPage> {

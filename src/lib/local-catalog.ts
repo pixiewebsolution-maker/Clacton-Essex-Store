@@ -1,36 +1,79 @@
 import "server-only";
 import data from "@/data/catalog.json";
-import type { Category, Product, ProductPage, ProductQuery } from "./types";
+import brandData from "@/data/brands.json";
+import showcaseData from "@/data/showcase.json";
+import type { Brand, Category, Product, ProductPage, ProductQuery } from "./types";
 import { discountPercent, unsplash } from "./utils";
-import { SHOWCASE } from "@/data/showcase";
 
 /**
- * Local catalogue generated from the store's CSV (npm run import:csv).
+ * Local catalogue generated from the store's product sheet (npm run import:csv).
  * Used automatically while WOOCOMMERCE_URL is not configured, so the storefront
  * can be designed, demoed and tested before WordPress is live.
- * By default only the 20 showcase products (src/data/showcase.ts) are listed.
+ *
+ * By default only the curated products in src/data/showcase.json are listed, with checked names,
+ * descriptions and photos. Set LOCAL_CATALOG=full to list everything in the sheet.
  */
-const SHOW_ALL = process.env.LOCAL_CATALOG === "full";
+interface Curated {
+  slug: string;
+  name: string;
+  description: string;
+  /** "/products/..." or "unsplash:photo-..." */
+  image: string;
+  note?: string;
+  size?: string;
+  badges?: Product["badges"];
+  wholesale?: boolean;
+  department?: Product["department"];
+  featured?: boolean;
+}
 
-const products: Product[] = SHOW_ALL
-  ? (data.products as Product[])
-  : (data.products as Product[])
-      .filter((p) => SHOWCASE[p.slug])
-      .map((p) => {
-        const image = unsplash(SHOWCASE[p.slug], 800, 800);
-        return { ...p, image, images: [image] };
-      });
+const SHOW_ALL = process.env.LOCAL_CATALOG === "full";
+const order = new Map((showcaseData as Curated[]).map((c, i) => [c.slug, i]));
+const curated = new Map((showcaseData as Curated[]).map((c) => [c.slug, c]));
+
+const products: Product[] = (data.products as Product[]).flatMap((p) => {
+  const c = curated.get(p.slug);
+  if (!c) return SHOW_ALL ? [p] : [];
+  const image = c.image.startsWith("unsplash:") ? unsplash(c.image.slice(9), 900, 900) : c.image;
+  return [
+    {
+      ...p,
+      name: c.name,
+      description: c.description,
+      image,
+      images: [image],
+      imageNote: c.note,
+      size: c.size ?? p.size,
+      badges: c.badges ?? p.badges,
+      wholesale: Boolean(c.wholesale),
+      department: c.department,
+      featured: Boolean(c.featured),
+    },
+  ];
+});
 
 const categories: Category[] = (data.categories as Category[])
   .map((c) => ({ ...c, count: products.filter((p) => p.categories.includes(c.slug)).length }))
   .filter((c) => c.count > 0);
 
+/** Every brand in the registry, with the number of products matching the given filters. */
+export function localBrands(scope: ProductQuery = {}): Brand[] {
+  const pool = filterProducts({ ...scope, brands: undefined }).list;
+  return (brandData as (Omit<Brand, "count"> & { match: string })[]).map(({ match: _match, ...b }) => ({
+    ...b,
+    count: pool.filter((p) => p.brand === b.slug).length,
+  }));
+}
+
 export const localCategories = () => categories;
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ");
 
+/** Other spellings customers may search for. */
+const ALIASES: Record<string, string> = { sreeram: "shree ram shreeram" };
+
 function score(p: Product, terms: string[]) {
-  const name = norm(p.name);
+  const name = norm(`${p.name} ${p.brand ?? ""} ${ALIASES[p.brand ?? ""] ?? ""}`);
   let s = 0;
   for (const t of terms) {
     if (!name.includes(t)) {
@@ -41,14 +84,15 @@ function score(p: Product, terms: string[]) {
   return s;
 }
 
-export function localProducts(q: ProductQuery): ProductPage {
-  const page = q.page ?? 1;
-  const perPage = q.perPage ?? 24;
+function filterProducts(q: ProductQuery) {
   let list = products.slice();
 
   if (q.category) list = list.filter((p) => p.categories.includes(q.category!));
   if (q.deals) list = list.filter((p) => p.regularPrice || p.badges.length);
   if (q.badge) list = list.filter((p) => p.badges.includes(q.badge!));
+  if (q.brands?.length) list = list.filter((p) => p.brand && q.brands!.includes(p.brand));
+  if (q.wholesale) list = list.filter((p) => p.wholesale);
+  if (q.department) list = list.filter((p) => p.department === q.department);
   if (q.inStock) list = list.filter((p) => p.inStock);
   if (q.featured) list = list.filter((p) => p.featured);
   if (q.min !== undefined) list = list.filter((p) => p.price >= q.min!);
@@ -61,8 +105,16 @@ export function localProducts(q: ProductQuery): ProductPage {
     scores = new Map(list.map((p) => [p.id, score(p, terms)]));
     list = list.filter((p) => scores!.get(p.id)! > 0);
   }
+  return { list, scores };
+}
 
-  const popularity = (p: Product) => (p.featured ? 1000 : 0) + (p.inStock ? 100 : 0) + (p.stock ?? 5);
+export function localProducts(q: ProductQuery): ProductPage {
+  const page = q.page ?? 1;
+  const perPage = q.perPage ?? 24;
+  const { list, scores } = filterProducts(q);
+
+  // Curated order first, then whatever is best stocked.
+  const popularity = (p: Product) => (p.featured ? 1000 : 0) + (p.inStock ? 100 : 0) + (order.has(p.slug) ? 1 - order.get(p.slug)! / order.size : 0);
   switch (q.sort) {
     case "price-asc":
       list.sort((a, b) => a.price - b.price);

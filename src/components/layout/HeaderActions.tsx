@@ -10,7 +10,7 @@ import { formatPrice } from "@/lib/utils";
 function Dot({ n }: { n: number }) {
   if (!n) return null;
   return (
-    <span key={n} className="absolute -top-1 -right-1 grid min-w-[18px] animate-pop place-items-center rounded-full bg-sun-400 px-1 text-[10px] font-bold text-ink">
+    <span key={n} className="absolute -top-1 -right-1 grid min-w-[18px] animate-pop place-items-center rounded-full bg-sun-400 px-1 text-[12px] font-bold text-ink">
       {n}
     </span>
   );
@@ -25,16 +25,16 @@ export function HeaderActions() {
   const total = mounted ? cartSubtotal(lines) : 0;
 
   return (
-    <div className="ml-auto flex items-center gap-2 lg:ml-0 lg:gap-3">
-      <Link href="/wishlist" aria-label="Favourites" className="relative grid size-10 place-items-center rounded-lg border border-line text-ink transition hover:border-brand-300 hover:text-brand-600">
+    <div className="flex items-center justify-end gap-2 lg:gap-3">
+      <Link href="/wishlist" aria-label="Favourites" className="relative hidden size-10 sm:grid place-items-center rounded-lg border border-line text-ink transition hover:border-brand-300 hover:text-brand-600">
         <Heart className="size-5" />
         <Dot n={mounted ? saved : 0} />
       </Link>
-      <button onClick={open} aria-label={`Basket, ${count} items`} className="relative grid size-10 place-items-center rounded-lg border border-line text-ink transition hover:border-brand-300 hover:text-brand-600 sm:hidden">
+      <button onClick={open} aria-label={`Basket, ${count} ${count === 1 ? "item" : "items"}`} className="relative grid size-10 place-items-center rounded-lg border border-line text-ink transition hover:border-brand-300 hover:text-brand-600 sm:hidden">
         <ShoppingBag className="size-5" />
         <Dot n={count} />
       </button>
-      <button onClick={open} className="btn-primary relative hidden h-10 px-4 sm:inline-flex" aria-label={`Basket, ${count} items`}>
+      <button onClick={open} className="btn-primary relative hidden h-10 px-4 sm:inline-flex" aria-label={`Basket, ${count} ${count === 1 ? "item" : "items"}`}>
         <ShoppingBag className="size-[18px]" />
         <span className="tabular-nums">{formatPrice(total)}</span>
         <Dot n={count} />

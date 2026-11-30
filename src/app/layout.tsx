@@ -14,7 +14,7 @@ const quicksand = Quicksand({ variable: "--font-quicksand", subsets: ["latin"], 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Kerala and South Indian Groceries in Clacton-on-Sea`,
+    default: `${site.name} | Kerala Groceries, Kitchenware and Footwear`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3c9a35",
+  themeColor: "#0e4b3a",
   width: "device-width",
   initialScale: 1,
 };
@@ -54,7 +54,7 @@ const storeJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={quicksand.variable}>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={quicksand.variable}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="sr-only z-[100] rounded-lg bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
@@ -69,8 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFloat />
         <CartDrawer />
         <Toaster
-          position="bottom-right"
-          mobileOffset={{ bottom: 84 }}
+          position="top-center"
+          offset={{ top: 150 }}
+          mobileOffset={{ top: 140 }}
           toastOptions={{ classNames: { toast: "!rounded-xl !border-line !font-sans", actionButton: "!bg-brand-500 !rounded-lg" } }}
         />
       </body>
