@@ -221,6 +221,12 @@
       "alt": "",
       "wide": "/banners/backdrop-wide-a821cd07.webp",
       "phone": "/banners/backdrop-phone-5b747c6e.webp"
+    },
+    "home-promo": {
+      "href": "/category/spices-masalas",
+      "alt": "Bring Kerala flavour to every dish. Spices and masalas for curries, fries and rasam. Shop spices",
+      "wide": "/banners/home-promo-wide-32c2c167.webp",
+      "phone": "/banners/home-promo-phone-67a61695.webp"
     }
   }
 }

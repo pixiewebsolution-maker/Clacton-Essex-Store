@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { EnjoySoonSection } from "@/components/home/EnjoySoon";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PopularTabs, type Tab } from "@/components/home/PopularTabs";
+import { PromoBanner } from "@/components/home/PromoBanner";
 import { RecipeCard } from "@/components/home/RecipeCard";
 import {
   BrandSection,
@@ -58,6 +59,7 @@ export default async function HomePage() {
         <EnjoySoonSection />
       </Suspense>
       <CategorySection categories={categories} />
+      <PromoBanner />
       <ProductRailSection title="Current offers" href="/deals" linkLabel="See all offers" products={offers.items} />
       <WholesaleSection />
 

@@ -6,7 +6,7 @@
  *   npm run banners -- rice     build only the pictures whose name contains "rice"
  *   npm run banners -- rice --preview    save drafts in banners/preview without changing the website
  *
- * Banners ("home" and "page") are made twice: a wide one for computers and a taller one for phones.
+ * Banners ("home", "promo" and "page") are made twice: a wide one for computers and a taller one for phones.
  * Pictures ("tile" and "feature") have no text and one size. Chrome or Edge draws them using
  * banners/studio.js, so one of those browsers must be installed. The README explains the settings.
  */
@@ -30,6 +30,7 @@ const studio = fs.readFileSync(path.join(root, "banners", "studio.js"), "utf8");
 
 const SIZES = {
   home: { wide: [2400, 900], phone: [1080, 1350] },
+  promo: { wide: [2400, 760], phone: [1080, 1200] },
   page: { wide: [2400, 700], phone: [1080, 960] },
   tile: { square: [1000, 1000] },
   feature: { large: [1600, 1200] },
@@ -64,10 +65,10 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(
 function layout(kind, size, W, H, float) {
   if (kind === "tile") return { area: { x: 50, y: 0, w: W - 100, h: H * 0.76 }, floor: H * 0.14, wall: { x: 45, y: 45, w: W - 90, h: H - 90 } };
   if (kind === "feature") return { area: { x: 130, y: 0, w: W - 260, h: H * 0.72 }, floor: H * 0.15, wall: { x: 90, y: 90, w: W - 180, h: H - 180 } };
-  const home = kind === "home";
+  const home = kind !== "page"; // home and promo banners also have a button
   if (size === "phone") {
     const text = { x: 64, y: home ? 76 : 60, w: W - 128, h: H * (home ? 0.4 : 0.34) };
-    return { text, area: { x: 40, y: 0, w: W - 80, h: H * (home ? 0.44 : 0.47) }, floor: H * (home ? 0.09 : 0.1), wall: { x: 30, y: 20, w: W - 60, h: H * (home ? 0.52 : 0.56) } };
+    return { text, area: { x: 40, y: 0, w: W - 80, h: H * (kind === "promo" ? 0.4 : home ? 0.44 : 0.47) }, floor: H * (home ? 0.09 : 0.1), wall: { x: 30, y: 20, w: W - 60, h: H * (home ? 0.52 : 0.56) } };
   }
   const text = { x: 176, y: home ? 70 : 50, w: W * (float ? 0.345 : 0.365), h: H - (home ? 140 : 100) };
   return { text, area: { x: W * 0.46, y: 0, w: W * 0.49, h: H * (home ? 0.81 : 0.79) }, floor: H * (home ? 0.11 : 0.12), wall: { x: W * 0.45, y: H * 0.03, w: W * 0.51, h: H * 0.94 } };
@@ -94,7 +95,7 @@ function html(design, size, W, H) {
     curve: d.curve,
     floor: place.floor,
     area: d.scene === "stand" ? place.area : place.wall,
-    headline: phone ? (d.kind === "home" ? 120 : 108) : d.kind === "home" ? 148 : 128,
+    headline: phone ? (d.kind === "page" ? 108 : 120) : d.kind === "home" ? 148 : 128,
     products: d.products.map((p) => (typeof p === "string" ? { name: p } : p)).map((p) => ({ h: 1, ...p, src: productImage(p.name) })),
   };
   const ink = look.dark ? "#ffffff" : "#14231b";

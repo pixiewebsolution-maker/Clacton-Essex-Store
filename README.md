@@ -69,6 +69,7 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
 | Picture | Size |
 | --- | --- |
 | Home banner (`home-*`) | 2400 x 900px for tablets and computers, and 1080 x 1350px for phones |
+| Banner between home page sections (`home-promo`) | 2400 x 760px for tablets and computers, and 1080 x 1200px for phones |
 | Other banners (`page-*`, `category-*`, `brand-*`) | 2400 x 700px for tablets and computers, and 1080 x 960px for phones |
 | Category picture (`tile-*`) | 1000 x 1000px |
 | Large photo (`feature-*`) | 1600 x 1200px |
@@ -80,7 +81,7 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
 2. Save it in `public/banners/` with a **new filename**. Returning visitors may still see an old picture if you
    reuse its name.
 3. For a banner, change `wide`, `phone` and `alt` in `src/data/banners.json`. `alt` should match the words in the
-   picture. On home banners, `href` is the page it opens. For any other picture, change its filename in
+   picture. On all `home-*` banners, `href` is the page it opens. For any other picture, change its filename in
    `src/data/pictures.json`.
 4. Remove that picture from `banners/designs.json`. Otherwise, `npm run banners` will replace yours.
 
@@ -109,7 +110,9 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
 `banners/studio.js` draws the room and shadows in 3D. The product photos are placed on top, so their labels are
 never redrawn.
 
-The `home` list in `banners.json` sets the order of the home page slides. Pages without their own banner, such
+The `home` list in `banners.json` sets the order of the home page slides. `home-promo` is the single banner
+between Shop by category and Current offers. To hide it, remove it from `banners.json` and `designs.json`. Keep to
+one, so the page doesn't feel crowded. Pages without their own banner, such
 as search results, show their title over the `backdrop` banner. A category without its own banner uses its
 WordPress photo, if it has one.
 

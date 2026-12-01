@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 /** Banner sizes in pixels. New banners should be made at exactly these sizes. */
 const SIZES = {
   home: { wide: [2400, 900], phone: [1080, 1350], shape: "aspect-[1080/1350] sm:aspect-[2400/900]" },
+  promo: { wide: [2400, 760], phone: [1080, 1200], shape: "aspect-[1080/1200] sm:aspect-[2400/760]" },
   page: { wide: [2400, 700], phone: [1080, 960], shape: "aspect-[1080/960] sm:aspect-[2400/700]" },
 } as const;
 
