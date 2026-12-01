@@ -119,6 +119,64 @@ banners show products that qualified on 1 December 2026, so update those banners
 After the site goes live, changes to these pictures need a new deployment. They can't be changed in WordPress yet.
 A category photo added in WordPress is used on its category card instead of our picture.
 
+## Product dates
+
+Products can show a **manufactured** date and either a **use by** or **best before** date. Products without dates
+show nothing extra.
+
+- **Product page:** all the dates appear in a panel above **Add to basket**, with a short note explaining the label.
+- **Product cards:** only the use by or best before date appears, and only if it's in a standard format.
+- **Use by** is for food that could be unsafe after that date. **Best before** is about quality. Use the one printed
+  on the pack. If both are filled in, the site shows the use by date.
+- Enter dates as `2027-08-14`, or `2027-08` if the pack only shows a month. Older text, such as `DEC 26`, appears on
+  the product page exactly as it was entered, but not on cards.
+- Dates aren't saved in Favourites, because they could be from an older batch.
+
+`src/data/sample-dates.json` has **made-up dates** for previewing the design. They only appear with `npm run dev`,
+when WooCommerce isn't connected, and the product page marks them as "Sample dates". They never appear on the live
+site.
+
+**Still to do:** add the date fields in WordPress, then read them in `mapProduct` in `src/lib/woocommerce.ts`. At
+the moment, WooCommerce can only supply a "Best before" date from the short description. Before showing use by
+dates to customers:
+
+- **Stop showing products for sale when it's too late to order them.** Checkout blocks them (see below), but they can
+  still be seen and added to the basket.
+- Test the checkout rule again with real dates. It relies on the date in WordPress, so that date must be right.
+  Changing the collection or delivery day after someone orders needs its own check.
+- Decide how staff will update the dates when a new batch arrives, and what to show if the shop has several batches.
+- Remember that pages can show saved data for a while, so a changed date may not appear straight away.
+
+## Enjoy soon
+
+"Enjoy soon" helps sell products before their date, without making them look like old stock. It appears on the home
+page after Kitchen and Footwear, and as a filter on product lists (`?soon=1`). Both show the **soonest dates first**,
+and customers can choose a different order when using the filter. Both are hidden when no products qualify.
+
+Products must be in stock and have the right number of days left. Change the limits in `enjoySoon` in
+`src/lib/site.ts`, and **confirm them with the shop**:
+
+| Date | Included when it has |
+| --- | --- |
+| Use by | 2 to 5 days left |
+| Best before | 7 to 60 days left (a month-only date lasts until the end of that month) |
+
+- Products past their date, or too close to it, are left out. So are dates that can't be read, and use by dates
+  without a day.
+- The list uses today's date in the UK and is worked out again each day.
+- Prices don't change automatically. To offer a discount, set a sale price in WooCommerce.
+- Keep the wording positive but honest. Always show the date, and don't describe these products as "fresh", "new" or
+  "just in".
+
+**Checkout blocks unsafe orders.** The server stops an order if the chosen day is after a product's use by date, or
+if it's too late to deliver the product or have it ready to collect in time. Best before dates don't block orders,
+because they're about quality.
+
+**Still to do:** connect this to WooCommerce in `wooProducts` in `src/lib/woocommerce.ts`. Until then, the section
+and filter stay hidden when WooCommerce is connected.
+
+If the dev server doesn't pick up a product date change at checkout, restart it.
+
 ## Wholesale accounts
 
 Everyone can see the products and buy them at the normal price. Only **approved wholesale customers who are

@@ -4,7 +4,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product } from "@/lib/types";
 
-type SavedProduct = Pick<Product, "id" | "slug" | "name" | "price" | "regularPrice" | "image" | "size" | "categories" | "inStock" | "badges" | "stock" | "offerText" | "bestBefore" | "sizes" | "vatIncluded" | "featured" | "sku" | "brand" | "imageNote">;
+/** Dates aren't saved, because they could be from an older batch by the time the customer comes back. */
+type SavedProduct = Pick<Product, "id" | "slug" | "name" | "price" | "regularPrice" | "image" | "size" | "categories" | "inStock" | "badges" | "stock" | "offerText" | "sizes" | "vatIncluded" | "featured" | "sku" | "brand" | "imageNote">;
 
 interface WishlistState {
   items: SavedProduct[];
@@ -25,7 +26,7 @@ export const useWishlist = create<WishlistState>()(
                   {
                     id: p.id, sku: p.sku, slug: p.slug, name: p.name, price: p.price, regularPrice: p.regularPrice,
                     image: p.image, size: p.size, categories: p.categories, inStock: p.inStock, badges: p.badges,
-                    stock: p.stock, offerText: p.offerText, bestBefore: p.bestBefore, sizes: p.sizes,
+                    stock: p.stock, offerText: p.offerText, sizes: p.sizes,
                     vatIncluded: p.vatIncluded, featured: p.featured,
                     brand: p.brand, imageNote: p.imageNote,
                   },

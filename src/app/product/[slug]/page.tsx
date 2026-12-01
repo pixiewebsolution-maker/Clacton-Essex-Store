@@ -13,6 +13,7 @@ import { Rail } from "@/components/ui/Rail";
 import { Gallery } from "@/components/product/Gallery";
 import { Price } from "@/components/product/Price";
 import { ProductBadges } from "@/components/product/Badges";
+import { ProductDatesPanel } from "@/components/product/ProductDates";
 import { BuyBox } from "@/components/product/BuyBox";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -46,7 +47,6 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
     ["Brand", product.brand ? brandName(product.brand) : null],
     ["Pack size", product.size],
     ["Sizes", product.sizes?.join(", ")],
-    ["Best before", product.bestBefore],
     ["Category", category?.name],
     ["SKU", product.sku],
     ["VAT", product.vatIncluded ? "Price includes 20% VAT" : null],
@@ -122,6 +122,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
               {product.offerText && (
                 <p className="mt-3 rounded-xl bg-brand-50 px-3.5 py-2.5 text-sm font-bold text-brand-700">{product.offerText}</p>
               )}
+              <ProductDatesPanel dates={product.dates} />
               <BuyBox key={product.id} product={product} />
               <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-[15px] sm:grid-cols-2">
                 <li className="flex gap-2.5">
@@ -160,7 +161,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
                 <h2 className="flex items-center gap-2 text-lg font-bold">
                   <PackageCheck className="size-5 text-brand-600" /> Product details
                 </h2>
-                <dl className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+                <dl className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-card">
                   {details.map(([k, v]) => (
                     <div key={k} className="grid grid-cols-[130px_1fr] gap-4 px-4 py-3 text-sm">
                       <dt className="font-medium text-muted">{k}</dt>

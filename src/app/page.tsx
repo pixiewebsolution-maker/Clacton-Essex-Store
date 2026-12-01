@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { homeBanners } from "@/lib/banners";
 import { getBrands, getCategories, getPosts, getProducts } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { EnjoySoonSection } from "@/components/home/EnjoySoon";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PopularTabs, type Tab } from "@/components/home/PopularTabs";
 import { RecipeCard } from "@/components/home/RecipeCard";
@@ -52,13 +54,18 @@ export default async function HomePage() {
       <HeroCarousel banners={homeBanners} />
       <KitchenShowcase products={kitchen.items} />
       <FootwearShowcase all={footwear.items} women={women.items} men={men.items} from={cheapestShoe.items[0]?.price ?? null} />
+      <Suspense>
+        <EnjoySoonSection />
+      </Suspense>
       <CategorySection categories={categories} />
       <ProductRailSection title="Current offers" href="/deals" linkLabel="See all offers" products={offers.items} />
       <WholesaleSection />
 
       {tabs.length > 0 && (
         <section className="container-x pt-20 sm:pt-28">
-          <PopularTabs title="Popular products" tabs={tabs} />
+          <Reveal>
+            <PopularTabs title="Popular products" tabs={tabs} />
+          </Reveal>
         </section>
       )}
 
@@ -67,15 +74,15 @@ export default async function HomePage() {
       {posts.length > 0 && (
         <section className="container-x pt-20 sm:pt-28">
           <SectionHeading title="Recipes" href="/recipes" linkLabel="See all recipes" />
-          <div className="grid gap-5 md:grid-cols-3">
+          <Reveal stagger className="grid gap-5 md:grid-cols-3">
             {posts.map((p) => (
               <RecipeCard key={p.slug} post={p} />
             ))}
-          </div>
+          </Reveal>
         </section>
       )}
 
-      <Reveal><TrustTiles /></Reveal>
+      <TrustTiles />
       <HelpBanner />
     </>
   );

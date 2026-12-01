@@ -3,6 +3,7 @@ import type { Product } from "@/lib/types";
 import { brandName } from "@/lib/brand-names";
 import { cn } from "@/lib/utils";
 import { BulkNote } from "./BulkNote";
+import { CardDate } from "./ProductDates";
 import { ProductImage } from "./ProductImage";
 import { Price } from "./Price";
 import { ProductBadges } from "./Badges";
@@ -35,6 +36,7 @@ export function ProductCard({ product, priority, className }: { product: Product
             {product.name}
           </Link>
         </h3>
+        <CardDate dates={product.dates} />
         <div className="mt-auto pt-3">
           <Price price={product.price} regularPrice={product.regularPrice} />
           <p className="mt-0.5 min-h-[1.25rem] text-xs font-semibold">

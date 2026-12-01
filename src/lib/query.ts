@@ -15,7 +15,9 @@ export const selectedBrands = (sp: SearchParams) =>
     .filter((b) => /^[a-z0-9-]{1,60}$/.test(b))
     .slice(0, 20);
 
-export function parseQuery(sp: SearchParams, base: ProductQuery = {}): ProductQuery {
+/** `today` is needed for the "Enjoy soon" filter (?soon=1), which shows the soonest dates first unless another order is chosen. */
+export function parseQuery(sp: SearchParams, base: ProductQuery, today: string): ProductQuery {
+  const soon = one(sp.soon) === "1";
   const sort = one(sp.sort) as SortKey | undefined;
   const badge = one(sp.badge) as Badge | undefined;
   const page = Math.max(1, Math.min(500, parseInt(one(sp.page) ?? "1", 10) || 1));
@@ -23,10 +25,11 @@ export function parseQuery(sp: SearchParams, base: ProductQuery = {}): ProductQu
   return {
     ...base,
     search: one(sp.q)?.trim().slice(0, 80) || base.search,
-    sort: sort && SORTS.includes(sort) ? sort : (base.sort ?? "popular"),
+    sort: sort && SORTS.includes(sort) ? sort : soon ? "soonest" : (base.sort ?? "popular"),
     badge: badge && BADGES.includes(badge) ? badge : base.badge,
     brands: base.brands ?? (selectedBrands(sp).length ? selectedBrands(sp) : undefined),
     department: one(sp.for) === "women" || one(sp.for) === "men" ? (one(sp.for) as "women" | "men") : base.department,
+    soonFrom: soon ? today : undefined,
     inStock: one(sp.stock) === "1" || base.inStock,
     deals: one(sp.deals) === "1" || base.deals,
     min: num(one(sp.min)),
@@ -52,7 +55,12 @@ export function hrefWith(path: string, sp: SearchParams, overrides: Record<strin
   return qs ? `${path}?${qs}` : path;
 }
 
-export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+export interface SortOption {
+  value: SortKey;
+  label: string;
+}
+
+export const SORT_OPTIONS: SortOption[] = [
   { value: "popular", label: "Most popular" },
   { value: "discount", label: "Biggest savings" },
   { value: "price-asc", label: "Price: low to high" },
@@ -60,3 +68,6 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "name", label: "Name A to Z" },
   { value: "newest", label: "Newest" },
 ];
+
+/** Only offered with the "Enjoy soon" filter */
+export const SOONEST_OPTION: SortOption = { value: "soonest", label: "Soonest date" };

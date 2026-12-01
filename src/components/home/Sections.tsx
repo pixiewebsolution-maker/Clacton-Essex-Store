@@ -4,6 +4,7 @@ import { BadgePoundSterling, MessageCircle, Phone, ShieldCheck, Store, Truck } f
 import type { Brand, Category, Product } from "@/lib/types";
 import { categoryPhoto, mainFirst } from "@/lib/category-meta";
 import { delivery, site } from "@/lib/site";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Rail } from "@/components/ui/Rail";
 import { BrandTile } from "@/components/brand/BrandTile";
@@ -14,10 +15,10 @@ export function CategorySection({ categories }: { categories: Category[] }) {
   return (
     <section className="container-x pt-20 sm:pt-28">
       <SectionHeading title="Shop by category" href="/shop" linkLabel="See all products" />
-      <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+      <Reveal as="ul" stagger className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
         {mainFirst(categories).map((c) => (
           <li key={c.slug}>
-            <Link href={`/category/${c.slug}`} className="lift group flex h-full flex-col overflow-hidden rounded-2xl bg-surface">
+            <Link href={`/category/${c.slug}`} className="lift group flex h-full flex-col overflow-hidden rounded-2xl bg-white">
               <span className="relative block aspect-square overflow-hidden">
                 <Image
                   src={c.image ?? categoryPhoto(c.slug, 640, 640)}
@@ -33,7 +34,7 @@ export function CategorySection({ categories }: { categories: Category[] }) {
             </Link>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </section>
   );
 }
@@ -63,11 +64,11 @@ export function BrandSection({ brands }: { brands: Brand[] }) {
   return (
     <section className="container-x pt-20 sm:pt-28">
       <SectionHeading title="Shop by brand" href="/brands" linkLabel="See all brands" />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6">
+      <Reveal stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6">
         {list.map((b) => (
           <BrandTile key={b.slug} brand={b} />
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -80,17 +81,19 @@ export function ProductRailSection({ title, href, linkLabel, products }: { title
       <SectionHeading title={title} href={href} linkLabel={linkLabel} />
       {/* A few products fill the row. More than that scroll sideways. */}
       {products.length <= 4 ? (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <Reveal stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
-        </div>
+        </Reveal>
       ) : (
-        <Rail>
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </Rail>
+        <Reveal>
+          <Rail>
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </Rail>
+        </Reveal>
       )}
     </section>
   );
@@ -101,7 +104,7 @@ export function WholesaleSection() {
   const steps = ["Fill in a short form", "We review your application", "Log in for bulk discounts"];
   return (
     <section className="mt-20 bg-brand-700 py-20 text-white sm:mt-28 sm:py-28">
-      <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+      <Reveal stagger className="container-x grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <h2 className="text-[34px] leading-[1.08] text-balance sm:text-[52px]">Buying for your business?</h2>
           <p className="mt-5 max-w-lg text-lg text-white/80">
@@ -124,7 +127,7 @@ export function WholesaleSection() {
             </li>
           ))}
         </ol>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -139,7 +142,7 @@ export function TrustTiles() {
   ];
   return (
     <section className="container-x pt-20 sm:pt-28">
-      <ul className="grid gap-x-10 gap-y-10 border-y border-line py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-4">
+      <Reveal as="ul" stagger className="grid gap-x-10 gap-y-10 border-y border-line py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-4">
         {items.map((f) => (
           <li key={f.title}>
             <f.icon className="size-8 text-brand-500" strokeWidth={1.75} />
@@ -147,7 +150,7 @@ export function TrustTiles() {
             <p className="mt-1.5 text-base text-muted">{f.text}</p>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </section>
   );
 }
@@ -157,7 +160,7 @@ export function HelpBanner() {
   const text = encodeURIComponent("Hello, I am looking for a product.");
   return (
     <section className="container-x pt-20 sm:pt-28">
-      <div className="rounded-2xl bg-brand-50 px-6 py-14 text-center sm:px-10 sm:py-20">
+      <Reveal className="rounded-2xl bg-brand-50 px-6 py-14 text-center sm:px-10 sm:py-20">
         <h2 className="mx-auto max-w-2xl text-[32px] leading-[1.1] text-balance sm:text-[48px]">Can&apos;t find what you&apos;re looking for?</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-balance text-muted">
           Send us the product name or a photo of the pack on WhatsApp and we&apos;ll let you know whether we can supply it.
@@ -170,7 +173,7 @@ export function HelpBanner() {
             <Phone className="size-5" /> Call {site.phone}
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, HandHeart, Mail, MapPin, MessageCircle, Phone, RotateCcw, Store, Truck } from "lucide-react";
 import { delivery, site } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
@@ -27,14 +28,14 @@ export default function ContactPage() {
     <>
       <PageHeader crumbs={[{ label: "Contact" }]} title="Contact and delivery" description="Have a question about a product, delivery or an order? Call, message or email us." banner="page-contact" />
 
-      <section className="container-x grid gap-5 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal as="section" stagger className="container-x grid gap-5 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: Phone, title: "Call us", value: site.phone, href: site.phoneHref },
           { icon: MessageCircle, title: "WhatsApp", value: "Message the shop", href: `https://wa.me/${site.whatsapp}` },
           { icon: Mail, title: "Email", value: site.email, href: `mailto:${site.email}` },
           { icon: MapPin, title: "Visit", value: `${site.address.line1}, ${site.address.city}`, href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}` },
         ].map((c) => (
-          <a key={c.title} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group rounded-2xl border border-line bg-white p-6 transition hover:border-brand-300">
+          <a key={c.title} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="lift group rounded-2xl border border-line bg-white p-6 hover:border-brand-300">
             <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-500 group-hover:text-white">
               <c.icon className="size-6" />
             </span>
@@ -42,10 +43,10 @@ export default function ContactPage() {
             <p className="mt-0.5 font-bold break-words">{c.value}</p>
           </a>
         ))}
-      </section>
+      </Reveal>
 
-      <section className="container-x grid gap-6 pt-14 lg:grid-cols-3">
-        <div id="delivery" className="scroll-mt-40 rounded-2xl border border-line bg-white p-7 lg:col-span-2">
+      <Reveal as="section" stagger className="container-x grid gap-6 pt-14 lg:grid-cols-3">
+        <div id="delivery" className="scroll-mt-40 rounded-2xl border border-line bg-white p-7 shadow-card lg:col-span-2">
           <h2 className="flex items-center gap-2.5 text-2xl font-bold">
             <Truck className="size-6 text-brand-600" /> Delivery and collection
           </h2>
@@ -82,7 +83,7 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
-        <div className="rounded-2xl bg-brand-700 p-7 text-white">
+        <div className="rounded-2xl bg-brand-700 p-7 text-white shadow-card">
           <h2 className="flex items-center gap-2.5 text-2xl font-bold">
             <Clock className="size-6 text-brand-300" /> Opening hours
           </h2>
@@ -116,10 +117,10 @@ export default function ContactPage() {
             </div>
           </dl>
         </div>
-      </section>
+      </Reveal>
 
       <section id="food-bank" aria-labelledby="food-bank-heading" className="mt-20 scroll-mt-28 bg-brand-50 py-16 sm:py-24">
-        <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+        <Reveal stagger className="container-x grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
           <div>
             <HandHeart className="size-12 text-brand-500" strokeWidth={1.75} />
             <h2 id="food-bank-heading" className="mt-4 text-[34px] leading-[1.1] text-balance sm:text-[48px]">
@@ -138,7 +139,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 sm:p-8">
+          <div className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
             <h3 className="text-xl">How to donate</h3>
             <ol className="mt-4 space-y-3">
               {FOOD_BANK.steps.map((step, i) => (
@@ -168,7 +169,7 @@ export default function ContactPage() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

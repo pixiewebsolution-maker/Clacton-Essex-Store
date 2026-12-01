@@ -42,6 +42,15 @@ export const delivery = {
   leadDays: 1,
 } as const;
 
+/**
+ * Which products appear in "Enjoy soon", by the number of days left before their date.
+ * `from` leaves out products that are too close to their date. TODO: confirm these with the shop.
+ */
+export const enjoySoon = {
+  useBy: { from: 2, to: 5 },
+  bestBefore: { from: 7, to: 60 },
+} as const;
+
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },

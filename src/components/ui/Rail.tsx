@@ -29,7 +29,7 @@ export function Rail({ children, className, itemClassName }: { children: ReactNo
 
   return (
     <div className={cn("relative min-w-0", className)}>
-      <div ref={ref} className="-my-3 overflow-hidden py-3">
+      <div ref={ref} className="-mx-4 -mt-4 -mb-12 overflow-hidden px-4 pt-4 pb-12">
         <div className="-ml-4 flex touch-pan-y">
           {children.map((child, i) => (
             <div key={i} className={cn("min-w-0 shrink-0 grow-0 basis-[48%] pl-4 sm:basis-[33.333%] md:basis-1/4 lg:basis-1/5", itemClassName)}>

@@ -3,9 +3,11 @@ import { Check, ChevronLeft, ChevronRight, PackageSearch, X } from "lucide-react
 import { getBrands, getCategories, getProducts } from "@/lib/catalog";
 import { brandName } from "@/lib/brand-names";
 import { categoryMeta } from "@/lib/category-meta";
-import { hrefWith, parseQuery, selectedBrands, SORT_OPTIONS, type SearchParams } from "@/lib/query";
+import { hrefWith, parseQuery, selectedBrands, SOONEST_OPTION, SORT_OPTIONS, type SearchParams } from "@/lib/query";
+import { getToday } from "@/lib/today";
 import type { ProductQuery } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SortSelect } from "./SortSelect";
 import { FilterSheet } from "./FilterSheet";
@@ -18,13 +20,18 @@ interface Props {
 }
 
 export async function ProductListing({ path, searchParams, base = {}, activeCategory }: Props) {
-  const query = parseQuery(searchParams, base);
+  const today = await getToday();
+  const query = parseQuery(searchParams, base, today);
+  const soon = Boolean(query.soonFrom);
   const picked = base.brands ? [] : selectedBrands(searchParams);
-  const [result, categories, allBrands] = await Promise.all([
+  const [result, categories, allBrands, soonResult] = await Promise.all([
     getProducts(query),
     getCategories(),
-    base.brands ? [] : getBrands({ ...base, search: query.search, inStock: query.inStock, deals: query.deals, badge: query.badge, department: query.department }),
+    base.brands ? [] : getBrands({ ...base, search: query.search, inStock: query.inStock, deals: query.deals, badge: query.badge, department: query.department, soonFrom: query.soonFrom }),
+    // Only offer "Enjoy soon" when it would find something
+    soon ? null : getProducts({ ...query, soonFrom: today, sort: "soonest", page: 1, perPage: 1 }),
   ]);
+  const showSoon = soon || Boolean(soonResult?.total);
   const brands = allBrands
     .filter((b) => b.count > 0 || picked.includes(b.slug))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -34,11 +41,16 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
   };
   const { items, total, page, totalPages } = result;
 
-  const sortHrefs = Object.fromEntries(SORT_OPTIONS.map((o) => [o.value, hrefWith(path, searchParams, { sort: o.value === "popular" ? null : o.value })]));
+  const sortOptions = soon ? [SOONEST_OPTION, ...SORT_OPTIONS] : SORT_OPTIONS;
+  const defaultSort = soon ? "soonest" : "popular";
+  const sortHrefs = Object.fromEntries(sortOptions.map((o) => [o.value, hrefWith(path, searchParams, { sort: o.value === defaultSort ? null : o.value })]));
+  // Turning the filter on starts with the soonest dates. Turning it off goes back to the usual order.
+  const soonHref = hrefWith(path, searchParams, { soon: soon ? null : "1", sort: null });
   const activeFilters = [
     ...picked.map((slug) => ({ label: brandName(slug), href: brandHref(slug) })),
     query.search && !base.search && { label: `"${query.search}"`, href: hrefWith(path, searchParams, { q: null }) },
     query.department && !base.department && { label: query.department === "women" ? "Women's" : "Men's", href: hrefWith(path, searchParams, { for: null }) },
+    soon && { label: "Enjoy soon", href: soonHref },
     searchParams.stock === "1" && { label: "In stock", href: hrefWith(path, searchParams, { stock: null }) },
     searchParams.deals === "1" && !base.deals && { label: "On offer", href: hrefWith(path, searchParams, { deals: null }) },
   ].filter(Boolean) as { label: string; href: string }[];
@@ -76,6 +88,11 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
       <div>
         <p className="mb-3 text-sm font-bold">Availability and offers</p>
         <div className="space-y-2">
+          {showSoon && (
+            <FilterOption href={soonHref} on={soon}>
+              Enjoy soon
+            </FilterOption>
+          )}
           {[
             { key: "stock", label: "In stock only" },
             ...(base.deals ? [] : [{ key: "deals", label: "On offer" }]),
@@ -142,7 +159,7 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
             <span className="font-bold text-ink">{total}</span> {total === 1 ? "product" : "products"}
           </p>
           <FilterSheet activeCount={activeFilters.length}>{sidebar}</FilterSheet>
-          <SortSelect value={query.sort ?? "popular"} hrefs={sortHrefs} />
+          <SortSelect value={query.sort ?? "popular"} options={sortOptions} hrefs={sortHrefs} />
         </div>
 
         {activeFilters.length > 0 && (
@@ -153,6 +170,12 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
               </Link>
             ))}
           </div>
+        )}
+
+        {soon && items.length > 0 && (
+          <p className="mb-5 rounded-xl bg-brand-50 px-5 py-4 text-base">
+            Great picks for your next few meals. Each one shows its date{query.sort === "soonest" && ", with the soonest first"}.
+          </p>
         )}
 
         {items.length === 0 ? (
@@ -169,11 +192,12 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+          // The key changes with the filters, so new results fade in
+          <Reveal key={hrefWith(path, searchParams, { page: String(page) })} stagger className="grid animate-fade grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
             {items.map((p, i) => (
               <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}
-          </div>
+          </Reveal>
         )}
 
         {totalPages > 1 && (

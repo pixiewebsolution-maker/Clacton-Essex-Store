@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { ArrowDownUp } from "lucide-react";
 import { useTransition } from "react";
-import { SORT_OPTIONS } from "@/lib/query";
+import type { SortOption } from "@/lib/query";
 import type { SortKey } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function SortSelect({ value, hrefs }: { value: SortKey; hrefs: Record<string, string> }) {
+export function SortSelect({ value, options, hrefs }: { value: SortKey; options: SortOption[]; hrefs: Record<string, string> }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   return (
@@ -19,7 +19,7 @@ export function SortSelect({ value, hrefs }: { value: SortKey; hrefs: Record<str
         onChange={(e) => start(() => router.push(hrefs[e.target.value], { scroll: false }))}
         className="h-10 appearance-none rounded-lg border border-line bg-white pr-9 pl-10 text-sm font-semibold text-ink transition hover:border-brand-300 focus:border-brand-400 focus:outline-none"
       >
-        {SORT_OPTIONS.map((o) => (
+        {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>

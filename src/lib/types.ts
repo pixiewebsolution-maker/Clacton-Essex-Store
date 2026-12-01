@@ -3,6 +3,18 @@ export type Department = "women" | "men";
 
 export type Badge = "wallet-saver" | "price-cutter" | "special-offer";
 
+/** Dates from the pack, as "2027-08-14", or "2027-08" if it only shows a month. Leave out any that don't apply. */
+export interface ProductDates {
+  /** When it was manufactured */
+  made?: string;
+  /** Safety date, for food that goes off quickly */
+  useBy?: string;
+  /** Quality date, for most other food */
+  bestBefore?: string;
+  /** True for made-up dates used to preview the design */
+  sample?: boolean;
+}
+
 export interface Product {
   id: number;
   sku: string;
@@ -24,7 +36,7 @@ export interface Product {
   inStock: boolean;
   badges: Badge[];
   offerText: string | null;
-  bestBefore: string | null;
+  dates?: ProductDates;
   sizes: string[] | null;
   vatIncluded: boolean;
   featured: boolean;
@@ -53,7 +65,7 @@ export interface Category {
   image?: string | null;
 }
 
-export type SortKey = "popular" | "price-asc" | "price-desc" | "name" | "newest" | "discount";
+export type SortKey = "popular" | "price-asc" | "price-desc" | "name" | "newest" | "discount" | "soonest";
 
 export interface ProductQuery {
   category?: string;
@@ -67,6 +79,8 @@ export interface ProductQuery {
   ids?: number[];
   department?: Department;
   inStock?: boolean;
+  /** Today's date. Only includes "Enjoy soon" products, and stops yesterday's saved list being reused. */
+  soonFrom?: string;
   featured?: boolean;
   min?: number;
   max?: number;

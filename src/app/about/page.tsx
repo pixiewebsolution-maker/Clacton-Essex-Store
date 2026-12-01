@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CookingPot, Footprints, MapPin, Wheat } from "lucide-react";
 import { site } from "@/lib/site";
 import { getPicture } from "@/lib/pictures";
+import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             {picture && (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card">
                 <Image src={picture} alt="Periyar rice, a Preethi mixer grinder and Brahmins appam powder" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
               </div>
             )}
@@ -49,15 +50,15 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="container-x pt-20">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <div key={v.title} className="rounded-2xl bg-surface p-7">
+            <div key={v.title} className="rounded-2xl border border-line bg-white p-7 shadow-card">
               <v.icon className="size-8 text-brand-500" strokeWidth={1.75} />
               <p className="mt-5 text-lg font-bold">{v.title}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{v.text}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
     </>
   );

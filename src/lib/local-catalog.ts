@@ -1,8 +1,10 @@
 import "server-only";
 import data from "@/data/catalog.json";
 import brandData from "@/data/brands.json";
+import sampleDates from "@/data/sample-dates.json";
 import showcaseData from "@/data/showcase.json";
-import type { Brand, Category, Product, ProductPage, ProductQuery } from "./types";
+import type { Brand, Category, Product, ProductDates, ProductPage, ProductQuery } from "./types";
+import { enjoySoonDays } from "./product-dates";
 import { discountPercent, unsplash } from "./utils";
 
 /**
@@ -30,7 +32,17 @@ const SHOW_ALL = process.env.LOCAL_CATALOG === "full";
 const order = new Map((showcaseData as Curated[]).map((c, i) => [c.slug, i]));
 const curated = new Map((showcaseData as Curated[]).map((c) => [c.slug, c]));
 
-const products: Product[] = (data.products as Product[]).flatMap((p) => {
+/**
+ * Made-up dates for previewing the design while developing. They're never used on the live site,
+ * because a wrong use by date could be dangerous. The checkout uses them too, so its date check can be tested.
+ */
+const samples: Record<string, ProductDates | undefined> = process.env.NODE_ENV === "development" ? sampleDates : {};
+
+type SheetProduct = Omit<Product, "dates"> & { bestBefore: string | null };
+
+const products: Product[] = (data.products as SheetProduct[]).flatMap(({ bestBefore, ...sheet }) => {
+  const sample = samples[sheet.slug];
+  const p: Product = { ...sheet, dates: sample ? { ...sample, sample: true } : bestBefore ? { bestBefore } : undefined };
   const c = curated.get(p.slug);
   if (!c) return SHOW_ALL ? [p] : [];
   const image = c.image.startsWith("unsplash:") ? unsplash(c.image.slice(9), 900, 900) : c.image;
@@ -92,6 +104,7 @@ function filterProducts(q: ProductQuery) {
   if (q.ids) list = list.filter((p) => q.ids!.includes(p.id));
   if (q.department) list = list.filter((p) => p.department === q.department);
   if (q.inStock) list = list.filter((p) => p.inStock);
+  if (q.soonFrom) list = list.filter((p) => p.inStock && enjoySoonDays(p.dates, q.soonFrom!) !== null);
   if (q.featured) list = list.filter((p) => p.featured);
   if (q.min !== undefined) list = list.filter((p) => p.price >= q.min!);
   if (q.max !== undefined) list = list.filter((p) => p.price <= q.max!);
@@ -126,6 +139,11 @@ export function localProducts(q: ProductQuery): ProductPage {
     case "newest":
       list.sort((a, b) => b.id - a.id);
       break;
+    case "soonest": {
+      const days = (p: Product) => (q.soonFrom ? enjoySoonDays(p.dates, q.soonFrom) : null) ?? Infinity;
+      list.sort((a, b) => (days(a) === days(b) ? popularity(b) - popularity(a) : days(a) - days(b)));
+      break;
+    }
     case "discount":
       list.sort(
         (a, b) => discountPercent(b.price, b.regularPrice) - discountPercent(a.price, a.regularPrice) || popularity(b) - popularity(a),

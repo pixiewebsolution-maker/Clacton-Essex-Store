@@ -112,7 +112,8 @@ function mapProduct(p: StoreProduct): Product {
     inStock: p.is_in_stock && p.is_purchasable,
     badges: p.tags.map((t) => t.slug).filter((s): s is Badge => BADGES.includes(s as Badge)),
     offerText,
-    bestBefore,
+    // TODO: add the manufactured, use by and best before dates here once they're set up in WordPress
+    dates: bestBefore ? { bestBefore } : undefined,
     sizes: sizes.length ? sizes : null,
     vatIncluded: false,
     featured: false,
@@ -185,6 +186,8 @@ export async function wooProducts(q: ProductQuery): Promise<ProductPage> {
     if (!match) return { items: [], total: 0, page, totalPages: 0 };
     category = String(match.id);
   }
+  // TODO: filter and sort by date here once the dates are set up in WordPress. Until then, "Enjoy soon" stays hidden.
+  if (q.soonFrom) return { items: [], total: 0, page, totalPages: 0 };
   if (q.ids && !q.ids.length) return { items: [], total: 0, page, totalPages: 0 };
   const tagSlug = q.department ? { women: "womens", men: "mens" }[q.department] : q.badge;
   const tag = tagSlug ? await tagId(tagSlug) : undefined;

@@ -6,6 +6,7 @@ import { getPicture } from "@/lib/pictures";
 import { formatPrice, stripHtml } from "@/lib/utils";
 import { AddToCart } from "@/components/product/AddToCart";
 import { ProductCard } from "@/components/product/ProductCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PopularTabs, type Tab } from "./PopularTabs";
 
@@ -14,7 +15,7 @@ function FeaturePhoto({ name, href, label }: { name: string; href: string; label
   const src = getPicture(name);
   if (!src) return null;
   return (
-    <Link href={href} aria-label={label} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
+    <Link href={href} aria-label={label} className="group relative lift block aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
       <Image
         src={src}
         alt=""
@@ -34,7 +35,7 @@ export function KitchenShowcase({ products }: { products: Product[] }) {
     <section className="container-x pt-20 sm:pt-28">
       <SectionHeading title="Kitchen and appliances" href="/category/kitchenware" linkLabel="See all kitchen" />
 
-      <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <Reveal stagger className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <FeaturePhoto name="feature-kitchen" href="/category/kitchenware" label="Shop kitchen and appliances" />
         <div>
           {lead.brand && <p className="text-base font-semibold text-muted">{brandName(lead.brand)}</p>}
@@ -49,14 +50,14 @@ export function KitchenShowcase({ products }: { products: Product[] }) {
             <AddToCart product={lead} />
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {rest.length > 0 && (
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+        <Reveal stagger className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
           {rest.slice(0, 5).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
-        </div>
+        </Reveal>
       )}
     </section>
   );
@@ -74,7 +75,7 @@ export function FootwearShowcase({ all, women, men, from }: { all: Product[]; wo
   return (
     <section aria-labelledby="footwear-heading" className="mt-20 bg-surface py-20 sm:mt-28 sm:py-28">
       <div className="container-x">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+        <Reveal stagger className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="max-lg:order-2">
             <h2 id="footwear-heading" className="text-[34px] leading-[1.08] text-balance sm:text-[52px]">
               Comfortable footwear for every day
@@ -95,16 +96,16 @@ export function FootwearShowcase({ all, women, men, from }: { all: Product[]; wo
             </div>
           </div>
           <FeaturePhoto name="feature-footwear" href="/category/footwear" label="Shop footwear" />
-        </div>
+        </Reveal>
 
-        <div className="mt-16 sm:mt-20">
+        <Reveal className="mt-16 sm:mt-20">
           <PopularTabs title="Find your pair" tabs={tabs} />
           <div className="mt-10 text-center">
             <Link href="/category/footwear" className="btn-outline">
               See all footwear
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

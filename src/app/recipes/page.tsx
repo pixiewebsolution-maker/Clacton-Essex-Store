@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { getPosts } from "@/lib/catalog";
 import { RecipeCard } from "@/components/home/RecipeCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
@@ -17,11 +18,11 @@ export default async function RecipesPage() {
       <PageHeader crumbs={[{ label: "Recipes" }]} title="Recipes" description="Kerala and South Indian dishes to make at home." banner="page-recipes" />
       <section className="container-x pt-10">
         {posts.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
               <RecipeCard key={p.slug} post={p} />
             ))}
-          </div>
+          </Reveal>
         ) : (
           <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white px-6 py-16 text-center">
             <BookOpen className="size-10 text-brand-500" strokeWidth={1.5} />

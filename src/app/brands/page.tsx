@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getBrands } from "@/lib/catalog";
 import type { BrandGroup } from "@/lib/types";
 import { BrandTile } from "@/components/brand/BrandTile";
+import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { HelpBanner } from "@/components/home/Sections";
 
@@ -47,11 +48,11 @@ export default async function BrandsPage() {
           <section key={g.group} id={g.group} className="container-x scroll-mt-28 pt-16">
             <h2 className="text-[28px] leading-[1.1] sm:text-[38px]">{g.title}</h2>
             <p className="mt-1 text-muted">{g.text}</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
+            <Reveal stagger className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
               {list.map((b) => (
                 <BrandTile key={b.slug} brand={b} />
               ))}
-            </div>
+            </Reveal>
           </section>
         );
       })}

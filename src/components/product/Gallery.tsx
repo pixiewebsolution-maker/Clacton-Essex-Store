@@ -12,7 +12,7 @@ export function Gallery({ images, name, category, size }: { images: string[]; na
   }
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-white shadow-card">
         <Image src={images[active]} alt={name} fill priority sizes="(min-width:1024px) 600px, 100vw" className={fillsTile(images[active]) ? "object-cover" : "object-contain p-8"} />
       </div>
       {images.length > 1 && (

@@ -1,9 +1,11 @@
 import type { NextRequest } from "next/server";
 import { checkoutSchema, PAYMENT_LABELS, totals } from "@/lib/checkout";
 import { getProductsForCheckout } from "@/lib/catalog";
+import { addDays, checkUseBy } from "@/lib/product-dates";
 import { delivery, site } from "@/lib/site";
 import { stripe, stripeEnabled } from "@/lib/stripe";
 import { wooCreateOrder, wooOrdersEnabled, wooEnabled } from "@/lib/woocommerce";
+import { ukDate } from "@/lib/today";
 import { formatPrice, round2 } from "@/lib/utils";
 import { lineTotal, unitPrice, wholesaleTier } from "@/lib/wholesale";
 import { getWholesaleSession } from "@/lib/wholesale-server";
@@ -30,6 +32,8 @@ export async function POST(request: NextRequest) {
   // Re-price & stock-check from the source of truth
   const products = await getProductsForCheckout(data.items.map((i) => i.id));
   const problems: string[] = [];
+  // Food must arrive or be collected by its use by date
+  const earliest = addDays(ukDate(), delivery.leadDays);
   const lines = data.items.flatMap((item) => {
     const p = products.find((x) => x.id === item.id);
     if (!p) {
@@ -37,6 +41,8 @@ export async function POST(request: NextRequest) {
       return [];
     }
     if (!p.inStock) problems.push(`${p.name} is out of stock.`);
+    const useBy = checkUseBy(p.name, p.dates, data.date, earliest);
+    if (useBy) problems.push(useBy);
     // Sized products (footwear) must be ordered in a size we actually list
     if (p.sizes?.length && !p.sizes.includes(item.option ?? "")) problems.push(`Please choose a size for ${p.name}.`);
     return [{ product: p, quantity: item.quantity, option: p.sizes?.length ? (item.option ?? null) : null }];
