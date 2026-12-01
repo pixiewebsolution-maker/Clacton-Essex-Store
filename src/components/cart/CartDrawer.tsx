@@ -6,6 +6,7 @@ import { ArrowRight, ShoppingBasket, X } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
+import { useBulkPricing } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { delivery } from "@/lib/site";
 import { cn, formatPrice } from "@/lib/utils";
@@ -14,9 +15,10 @@ import { CartLineItem } from "./CartLineItem";
 
 export function CartDrawer() {
   const mounted = useMounted();
+  const pricing = useBulkPricing();
   const { lines, isOpen, close } = useCart();
   const pathname = usePathname();
-  const subtotal = cartSubtotal(lines);
+  const subtotal = cartSubtotal(lines, pricing);
   const count = cartCount(lines);
   const belowMinimum = subtotal < delivery.minimumOrder;
 
@@ -85,9 +87,9 @@ export function CartDrawer() {
                 <span className="text-sm text-muted">Subtotal</span>
                 <span className="text-2xl font-bold tabular-nums">{formatPrice(subtotal)}</span>
               </div>
-              <p className="mt-0.5 text-xs text-muted">Bulk savings are included. Delivery is added at checkout.</p>
+              <p className="mt-0.5 text-xs text-muted">{pricing ? "Your bulk savings are included. " : ""}Delivery is added at checkout.</p>
               {belowMinimum && (
-                <p className="mt-3 rounded-xl bg-sun-100 px-3 py-2 text-xs font-medium text-sale">
+                <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs font-medium text-sale">
                   Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Click and collect has no minimum.
                 </p>
               )}

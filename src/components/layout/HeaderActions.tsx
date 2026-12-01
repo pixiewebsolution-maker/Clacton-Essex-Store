@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
 import { useWishlist } from "@/store/wishlist";
+import { useBulkPricing } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { formatPrice } from "@/lib/utils";
 
 function Dot({ n }: { n: number }) {
   if (!n) return null;
   return (
-    <span key={n} className="absolute -top-1 -right-1 grid min-w-[18px] animate-pop place-items-center rounded-full bg-sun-400 px-1 text-[12px] font-bold text-ink">
+    <span key={n} className="absolute -top-1 -right-1 grid min-w-[18px] animate-pop place-items-center rounded-full bg-brand-100 px-1 text-[12px] font-bold text-brand-800 ring-2 ring-white">
       {n}
     </span>
   );
@@ -18,11 +19,12 @@ function Dot({ n }: { n: number }) {
 
 export function HeaderActions() {
   const mounted = useMounted();
+  const pricing = useBulkPricing();
   const lines = useCart((s) => s.lines);
   const open = useCart((s) => s.open);
   const saved = useWishlist((s) => s.items.length);
   const count = mounted ? cartCount(lines) : 0;
-  const total = mounted ? cartSubtotal(lines) : 0;
+  const total = mounted ? cartSubtotal(lines, pricing) : 0;
 
   return (
     <div className="flex items-center justify-end gap-2 lg:gap-3">

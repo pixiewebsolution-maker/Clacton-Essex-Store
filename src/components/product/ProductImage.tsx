@@ -31,11 +31,10 @@ export function ProductImage({ src, alt, category, size, sizes = "(min-width:102
       </div>
     );
   }
-  const meta = categoryMeta(category);
-  const Icon = meta.icon;
+  const Icon = categoryMeta(category).icon;
   return (
     <div className={cn("relative flex flex-col items-center justify-center bg-surface", className)} role="img" aria-label={alt}>
-      <span className={cn("grid place-items-center rounded-full", large ? "size-40" : "size-20")} style={{ backgroundColor: meta.tint, color: meta.ink }}>
+      <span className={cn("grid place-items-center rounded-full bg-brand-100 text-brand-500", large ? "size-40" : "size-20")}>
         <Icon strokeWidth={1.5} className={large ? "size-20" : "size-10"} />
       </span>
       {size && <span className={cn("mt-3 font-bold text-muted", large ? "text-base" : "text-xs")}>{size}</span>}

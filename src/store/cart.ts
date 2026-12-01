@@ -3,7 +3,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { CartLine, Product } from "@/lib/types";
-import { lineTotal } from "@/lib/wholesale";
+import { lineTotal, type BulkPricing } from "@/lib/wholesale";
 import { round2 } from "@/lib/utils";
 
 interface CartState {
@@ -12,6 +12,8 @@ interface CartState {
   add: (product: Product, quantity?: number, option?: string | null) => void;
   setQuantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
+  /** Updates saved prices after the server reports a change */
+  reprice: (prices: { id: number; price: number; regularPrice: number | null }[]) => void;
   clear: () => void;
   open: () => void;
   close: () => void;
@@ -42,7 +44,6 @@ export const useCart = create<CartState>()(
             id: product.id,
             option,
             regularPrice: product.regularPrice,
-            wholesale: Boolean(product.wholesale),
             slug: product.slug,
             name: product.name,
             price: product.price,
@@ -61,6 +62,13 @@ export const useCart = create<CartState>()(
             .filter((l) => l.quantity > 0),
         })),
       remove: (key) => set((s) => ({ lines: s.lines.filter((l) => l.key !== key) })),
+      reprice: (prices) =>
+        set((s) => ({
+          lines: s.lines.map((l) => {
+            const p = prices.find((x) => x.id === l.id);
+            return p ? { ...l, price: p.price, regularPrice: p.regularPrice } : l;
+          }),
+        })),
       clear: () => set({ lines: [] }),
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
@@ -77,4 +85,5 @@ export const useCart = create<CartState>()(
 );
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.quantity, 0);
-export const cartSubtotal = (lines: CartLine[]) => round2(lines.reduce((n, l) => n + lineTotal(l, l.quantity), 0));
+export const cartSubtotal = (lines: CartLine[], pricing: BulkPricing | null) =>
+  round2(lines.reduce((n, l) => n + lineTotal(l, l.quantity, pricing), 0));

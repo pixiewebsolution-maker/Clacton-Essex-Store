@@ -28,8 +28,6 @@ export interface Product {
   sizes: string[] | null;
   vatIncluded: boolean;
   featured: boolean;
-  /** Eligible for bulk-buy pricing (see src/lib/wholesale.ts) */
-  wholesale?: boolean;
   department?: Department;
   description?: string;
 }
@@ -65,7 +63,8 @@ export interface ProductQuery {
   badge?: Badge;
   /** One or more brand slugs */
   brands?: string[];
-  wholesale?: boolean;
+  /** Only these products */
+  ids?: number[];
   department?: Department;
   inStock?: boolean;
   featured?: boolean;
@@ -98,7 +97,6 @@ export interface CartLine {
   id: number;
   option: string | null;
   regularPrice: number | null;
-  wholesale: boolean;
   slug: string;
   name: string;
   price: number;

@@ -6,10 +6,12 @@ import { stripe, stripeEnabled } from "@/lib/stripe";
 import { wooCreateOrder, wooOrdersEnabled, wooEnabled } from "@/lib/woocommerce";
 import { formatPrice, round2 } from "@/lib/utils";
 import { lineTotal, unitPrice, wholesaleTier } from "@/lib/wholesale";
+import { getWholesaleSession } from "@/lib/wholesale-server";
 
 /**
  * Creates the order. Prices are always recalculated here from the catalogue:
  * the browser only sends product IDs and quantities.
+ * Bulk discounts also need an approved wholesale customer, checked with WordPress for every order.
  */
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -46,11 +48,22 @@ export async function POST(request: NextRequest) {
   }
   if (problems.length) return Response.json({ error: problems.join(" "), problems }, { status: 409 });
 
-  const subtotal = round2(lines.reduce((n, l) => n + lineTotal(l.product, l.quantity), 0));
+  const wholesale = await getWholesaleSession();
+  const pricing = wholesale?.pricing ?? null;
+  const subtotal = round2(lines.reduce((n, l) => n + lineTotal(l.product, l.quantity, pricing), 0));
   if (data.method === "delivery" && subtotal < delivery.minimumOrder) {
     return Response.json({ error: `Minimum order for delivery is ${formatPrice(delivery.minimumOrder)}.` }, { status: 422 });
   }
   const { shipping, total } = totals(data.method, subtotal);
+  if (Math.abs(total - data.expectedTotal) >= 0.005) {
+    return Response.json(
+      {
+        error: `Your total is now ${formatPrice(total)}. Please check your order, then place it again.`,
+        prices: products.map(({ id, price, regularPrice }) => ({ id, price, regularPrice })),
+      },
+      { status: 409, headers: { "Cache-Control": "private, no-store" } },
+    );
+  }
 
   if (data.payment === "card" && !stripeEnabled && wooEnabled) {
     return Response.json({ error: "Card payments are not available yet. Please choose another payment method." }, { status: 422 });
@@ -76,6 +89,7 @@ export async function POST(request: NextRequest) {
     };
     try {
       const order = await wooCreateOrder({
+        ...(wholesale ? { customer_id: wholesale.customer.id } : {}),
         payment_method: data.payment === "card" ? "stripe" : data.payment === "cod" ? "cod" : "pay_in_store",
         payment_method_title: PAYMENT_LABELS[data.payment],
         set_paid: false,
@@ -85,10 +99,10 @@ export async function POST(request: NextRequest) {
         line_items: lines.map((l) => ({
           product_id: l.product.id,
           quantity: l.quantity,
-          ...(wholesaleTier(l.product, l.quantity)
+          ...(wholesaleTier(l.product, l.quantity, pricing)
             ? {
                 subtotal: round2(l.product.price * l.quantity).toFixed(2),
-                total: lineTotal(l.product, l.quantity).toFixed(2),
+                total: lineTotal(l.product, l.quantity, pricing).toFixed(2),
               }
             : {}),
           ...(l.option ? { meta_data: [{ key: "Size", value: l.option }] } : {}),
@@ -106,6 +120,7 @@ export async function POST(request: NextRequest) {
           { key: "_fulfilment_date", value: data.date },
           { key: "_fulfilment_slot", value: data.slot },
           { key: "_created_via_storefront", value: "nextjs" },
+          ...(wholesale ? [{ key: "_ces_wholesale_order", value: "yes" }] : []),
         ],
       });
       orderId = order.id;
@@ -132,7 +147,7 @@ export async function POST(request: NextRequest) {
             quantity: l.quantity,
             price_data: {
               currency: "gbp",
-              unit_amount: Math.round(unitPrice(l.product, l.quantity) * 100),
+              unit_amount: Math.round(unitPrice(l.product, l.quantity, pricing) * 100),
               product_data: {
                 name: l.option ? `${l.product.name} (${l.option})` : l.product.name,
                 // Stripe needs absolute image URLs

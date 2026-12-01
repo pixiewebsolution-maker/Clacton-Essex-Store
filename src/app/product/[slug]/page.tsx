@@ -120,7 +120,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
                 <p className="mt-1 text-sm font-semibold text-brand-700">You save {formatPrice(product.regularPrice - product.price)}</p>
               )}
               {product.offerText && (
-                <p className="mt-3 rounded-xl bg-sun-100 px-3.5 py-2.5 text-sm font-bold text-sale">{product.offerText}</p>
+                <p className="mt-3 rounded-xl bg-brand-50 px-3.5 py-2.5 text-sm font-bold text-brand-700">{product.offerText}</p>
               )}
               <BuyBox key={product.id} product={product} />
               <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-[15px] sm:grid-cols-2">
@@ -179,7 +179,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
             )}
 
             {!NON_FOOD.includes(product.categories[0]) && (
-              <p className="mt-8 flex gap-2 rounded-2xl bg-brand-50 p-4 text-[14.5px] text-ink">
+              <p className="mt-8 flex gap-2 rounded-2xl bg-brand-50 p-4 text-[15px] text-ink">
                 <Info className="mt-0.5 size-4 shrink-0" />
                 If you have a food allergy or intolerance, contact us for ingredient information before you order. Always check the label before use.
               </p>

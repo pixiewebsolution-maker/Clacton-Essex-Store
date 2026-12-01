@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { brandName } from "@/lib/brand-names";
-import { isWholesale, unitPrice, WHOLESALE_TIERS } from "@/lib/wholesale";
-import { cn, formatPrice } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { BulkNote } from "./BulkNote";
 import { ProductImage } from "./ProductImage";
 import { Price } from "./Price";
 import { ProductBadges } from "./Badges";
@@ -11,7 +11,6 @@ import { WishlistButton } from "./WishlistButton";
 
 export function ProductCard({ product, priority, className }: { product: Product; priority?: boolean; className?: string }) {
   const lowStock = product.inStock && product.stock !== null && product.stock > 0 && product.stock <= 5;
-  const bulk = isWholesale(product) ? WHOLESALE_TIERS.find((t) => product.stock === null || product.stock >= t.min) : undefined;
   const note = product.offerText ?? (lowStock ? `Only ${product.stock} left` : null);
 
   return (
@@ -31,7 +30,7 @@ export function ProductCard({ product, priority, className }: { product: Product
 
       <div className="flex flex-1 flex-col border-t border-line p-3.5 sm:p-4">
         {product.brand && <p className="text-xs font-semibold text-muted">{brandName(product.brand)}</p>}
-        <h3 className="mt-0.5 line-clamp-3 text-[16.5px] leading-[1.3] font-bold text-ink">
+        <h3 className="mt-0.5 line-clamp-3 text-[17px] leading-[1.3] font-bold text-ink">
           <Link href={`/product/${product.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-brand-600">
             {product.name}
           </Link>
@@ -39,13 +38,9 @@ export function ProductCard({ product, priority, className }: { product: Product
         <div className="mt-auto pt-3">
           <Price price={product.price} regularPrice={product.regularPrice} />
           <p className="mt-0.5 min-h-[1.25rem] text-xs font-semibold">
-            {bulk ? (
-              <span className="text-brand-600">
-                {formatPrice(unitPrice(product, bulk.min))} each when you buy {bulk.min}
-              </span>
-            ) : (
-              note && <span className="text-sale">{note}</span>
-            )}
+            <BulkNote id={product.id} price={product.price} regularPrice={product.regularPrice} stock={product.stock}>
+              {note && <span className="text-brand-500">{note}</span>}
+            </BulkNote>
           </p>
           <div className="relative z-10 mt-2.5">
             <AddToCart product={product} />

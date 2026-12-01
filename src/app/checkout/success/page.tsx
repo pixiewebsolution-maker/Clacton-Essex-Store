@@ -24,7 +24,7 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
           Order reference <b className="text-ink">#{order}</b>
         </p>
       )}
-      <p className="mt-4 text-[16.5px] leading-relaxed text-muted">
+      <p className="mt-4 text-[17px] leading-relaxed text-muted">
         {collection
           ? "Bring your order number when you collect, at the day and time you chose."
           : "Please keep your order number in case you need to contact us about your delivery."}

@@ -11,19 +11,11 @@ import { checkoutSchema, totals, upcomingDays, type CheckoutData, type CheckoutI
 import { delivery, site } from "@/lib/site";
 import { lineTotal, wholesaleTier } from "@/lib/wholesale";
 import { cartSubtotal, useCart } from "@/store/cart";
+import { useBulkPricing, useWholesale } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { cn, formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product/ProductImage";
-
-function Field({ label, error, children, className }: { label: string; error?: string; children: React.ReactNode; className?: string }) {
-  return (
-    <label className={cn("block", className)}>
-      <span className="mb-1.5 block text-[14.5px] font-semibold text-ink">{label}</span>
-      {children}
-      {error && <span className="mt-1 block text-xs font-medium text-sale">{error}</span>}
-    </label>
-  );
-}
+import { Field } from "@/components/ui/Field";
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
@@ -39,10 +31,13 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
   const mounted = useMounted();
+  const pricing = useBulkPricing();
   const router = useRouter();
   const params = useSearchParams();
   const lines = useCart((s) => s.lines);
   const clear = useCart((s) => s.clear);
+  const reprice = useCart((s) => s.reprice);
+  const refreshWholesale = useWholesale((s) => s.refresh);
   const [submitting, setSubmitting] = useState(false);
   const days = useMemo(() => (mounted ? upcomingDays(6) : []), [mounted]);
 
@@ -55,7 +50,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
     formState: { errors },
   } = useForm<CheckoutInput, unknown, CheckoutData>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: { method: "delivery", payment: cardEnabled ? "card" : "cod", slot: "", date: "", items: [] },
+    defaultValues: { method: "delivery", payment: cardEnabled ? "card" : "cod", slot: "", date: "", items: [], expectedTotal: 0 },
   });
 
   const method = useWatch({ control, name: "method" });
@@ -97,16 +92,20 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
     );
   }
 
-  const subtotal = cartSubtotal(lines);
+  const subtotal = cartSubtotal(lines, pricing);
   const t = totals(method, subtotal);
   const belowMinimum = method === "delivery" && subtotal < delivery.minimumOrder;
 
   const onSubmit = async (data: CheckoutData) => {
     setSubmitting(true);
     try {
-      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, expectedTotal: t.total }) });
       const json = await res.json();
       if (!res.ok) {
+        if (json.prices) {
+          reprice(json.prices);
+          await refreshWholesale();
+        }
         if (json.issues) {
           for (const issue of json.issues) if (issue.path?.[0]) setError(issue.path[0], { message: issue.message });
         }
@@ -168,7 +167,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 </span>
                 <span>
                   <span className="block font-bold">{o.label}</span>
-                  <span className="text-[14.5px] text-muted">{o.sub}</span>
+                  <span className="text-[15px] text-muted">{o.sub}</span>
                 </span>
               </label>
             ))}
@@ -203,7 +202,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
           )}
 
           <div className="mt-6">
-            <p className="text-[14.5px] font-semibold">{method === "delivery" ? "Delivery day" : "Collection day"}</p>
+            <p className="text-[15px] font-semibold">{method === "delivery" ? "Delivery day" : "Collection day"}</p>
             <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
               {days.map((d) => (
                 <button
@@ -220,7 +219,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-[14.5px] font-semibold">Time slot</p>
+            <p className="mt-4 text-[15px] font-semibold">Time slot</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {delivery.slots.map((s) => (
                 <button
@@ -258,7 +257,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 <p.icon className="size-5 text-brand-600" />
                 <span className="flex-1">
                   <span className="block font-bold">{p.label}</span>
-                  <span className="text-[14.5px] text-muted">{p.sub}</span>
+                  <span className="text-[15px] text-muted">{p.sub}</span>
                 </span>
               </label>
             ))}
@@ -280,16 +279,16 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                   <ProductImage src={l.image} alt="" category={l.category} sizes="56px" className="size-14 rounded-xl [&_svg]:size-6" />
                   <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand-500 text-[12px] font-bold text-white">{l.quantity}</span>
                 </div>
-                <span className="min-w-0 flex-1 text-[14.5px] font-semibold">
+                <span className="min-w-0 flex-1 text-[15px] font-semibold">
                   <span className="line-clamp-2">{l.name}</span>
                   {l.option && <span className="block text-xs text-muted">{l.option}</span>}
-                  {wholesaleTier(l, l.quantity) && <span className="block text-xs text-brand-600">Bulk saving applied</span>}
+                  {wholesaleTier(l, l.quantity, pricing) && <span className="block text-xs text-brand-600">Bulk saving applied</span>}
                 </span>
-                <span className="text-sm font-bold tabular-nums">{formatPrice(lineTotal(l, l.quantity))}</span>
+                <span className="text-sm font-bold tabular-nums">{formatPrice(lineTotal(l, l.quantity, pricing))}</span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-[16.5px]">
+          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-[17px]">
             <div className="flex justify-between">
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(t.subtotal)}</dd>
@@ -304,7 +303,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
             </div>
           </dl>
           {belowMinimum && (
-            <p className="mt-4 rounded-xl bg-sun-100 px-3 py-2 text-xs font-medium text-sale">
+            <p className="mt-4 rounded-xl bg-brand-50 px-3 py-2 text-xs font-medium text-sale">
               Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Add a little more or choose click and collect.
             </p>
           )}

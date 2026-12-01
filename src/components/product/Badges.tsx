@@ -9,12 +9,12 @@ export function ProductBadges({ product, className }: { product: Pick<Product, "
   if (pct > 0) label = `${pct}% OFF`;
   else if (product.badges.includes("wallet-saver")) {
     label = "Wallet Saver";
-    tone = "bg-sun-300 text-ink";
+    tone = "bg-brand-100 text-brand-700";
   } else if (product.badges.includes("price-cutter")) label = "Price Cutter";
   else if (product.badges.includes("special-offer")) {
     label = "Offer";
     tone = "bg-brand-500 text-white";
   }
   if (!label) return null;
-  return <span className={cn("inline-block rounded-md px-2 py-1 text-[12.5px] leading-none font-bold", tone, className)}>{label}</span>;
+  return <span className={cn("inline-block rounded-md px-2 py-1 text-[13.5px] leading-none font-bold", tone, className)}>{label}</span>;
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { unsplash } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Shop all products",
@@ -17,7 +16,7 @@ async function Heading({ searchParams }: { searchParams: PageProps<"/shop">["sea
       title={q ? `Results for "${q}"` : "Shop all products"}
       crumbs={[{ label: "Shop", href: "/shop" }, ...(q ? [{ label: `Search: ${q}` }] : [])]}
       description={q ? undefined : "Kerala groceries, kitchen appliances and footwear, all in one place."}
-      image={unsplash("photo-1758745464235-ccb8c1253074", 2000, 700)}
+      banner={q ? undefined : "page-shop"}
     />
   );
 }

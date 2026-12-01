@@ -1,10 +1,9 @@
 import { z } from "zod";
 import { delivery } from "./site";
+import { UK_PHONE, UK_POSTCODE } from "./uk";
 import { round2 } from "./utils";
 
 /** Shared by the checkout form (client) and /api/checkout (server). */
-const UK_POSTCODE = /^([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})$/i;
-const UK_PHONE = /^(?:\+44\s?|0)(?:\d\s?){9,10}$/;
 
 export const checkoutSchema = z
   .object({
@@ -20,6 +19,8 @@ export const checkoutSchema = z
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a day"),
     slot: z.string().min(1, "Choose a time slot"),
     payment: z.enum(["card", "cod", "store"]),
+    /** The total the customer saw. If ours is different, they check the new one before ordering. */
+    expectedTotal: z.number().nonnegative(),
     notes: z.string().trim().max(500).optional().default(""),
     items: z
       .array(z.object({

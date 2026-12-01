@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Quicksand } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { site } from "@/lib/site";
@@ -8,8 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileNav";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { WholesaleLoader } from "@/components/wholesale/WholesaleLoader";
 
-const quicksand = Quicksand({ variable: "--font-quicksand", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e4b3a",
+  themeColor: "#0a4730",
   width: "device-width",
   initialScale: 1,
 };
@@ -54,7 +55,7 @@ const storeJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" className={quicksand.variable}>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={poppins.variable}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="sr-only z-[100] rounded-lg bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
@@ -68,10 +69,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileTabBar />
         <WhatsAppFloat />
         <CartDrawer />
+        <WholesaleLoader />
         <Toaster
           position="top-center"
-          offset={{ top: 150 }}
-          mobileOffset={{ top: 140 }}
+          offset={{ top: 124 }}
+          mobileOffset={{ top: 100 }}
           toastOptions={{ classNames: { toast: "!rounded-xl !border-line !font-sans", actionButton: "!bg-brand-500 !rounded-lg" } }}
         />
       </body>

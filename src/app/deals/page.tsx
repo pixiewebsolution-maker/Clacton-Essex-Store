@@ -5,7 +5,7 @@ import { Gift, Scissors, Wallet } from "lucide-react";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { hrefWith } from "@/lib/query";
-import { unsplash, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Offers",
@@ -43,9 +43,9 @@ export default function DealsPage(props: PageProps<"/deals">) {
     <>
       <PageHeader
         crumbs={[{ label: "Offers" }]}
-        title="Offers"
+        title="Current offers"
         description="Current price cuts, Wallet Savers and multi-buys, while stocks last."
-        image={unsplash("photo-1682490301133-db17d61a5324", 2000, 700)}
+        banner="page-offers"
       />
       <section className="container-x pt-10">
         <Suspense fallback={<ListingSkeleton />}>

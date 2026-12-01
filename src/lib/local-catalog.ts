@@ -22,7 +22,6 @@ interface Curated {
   note?: string;
   size?: string;
   badges?: Product["badges"];
-  wholesale?: boolean;
   department?: Product["department"];
   featured?: boolean;
 }
@@ -45,7 +44,6 @@ const products: Product[] = (data.products as Product[]).flatMap((p) => {
       imageNote: c.note,
       size: c.size ?? p.size,
       badges: c.badges ?? p.badges,
-      wholesale: Boolean(c.wholesale),
       department: c.department,
       featured: Boolean(c.featured),
     },
@@ -91,7 +89,7 @@ function filterProducts(q: ProductQuery) {
   if (q.deals) list = list.filter((p) => p.regularPrice || p.badges.length);
   if (q.badge) list = list.filter((p) => p.badges.includes(q.badge!));
   if (q.brands?.length) list = list.filter((p) => p.brand && q.brands!.includes(p.brand));
-  if (q.wholesale) list = list.filter((p) => p.wholesale);
+  if (q.ids) list = list.filter((p) => q.ids!.includes(p.id));
   if (q.department) list = list.filter((p) => p.department === q.department);
   if (q.inStock) list = list.filter((p) => p.inStock);
   if (q.featured) list = list.filter((p) => p.featured);

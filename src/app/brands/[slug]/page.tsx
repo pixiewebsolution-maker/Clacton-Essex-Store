@@ -2,18 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getBrand, getBrands } from "@/lib/catalog";
-import { categoryBanner, categoryMeta } from "@/lib/category-meta";
-import type { BrandGroup } from "@/lib/types";
-import { unsplash } from "@/lib/utils";
+import { getBanner } from "@/lib/banners";
 import { BrandMark } from "@/components/brand/BrandTile";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
-
-const BANNERS: Record<BrandGroup, string> = {
-  food: unsplash("photo-1758745464235-ccb8c1253074", 2000, 700),
-  kitchen: categoryBanner("kitchenware"),
-  footwear: categoryBanner("footwear"),
-};
 
 export async function generateStaticParams() {
   const brands = (await getBrands()).filter((b) => b.count > 0);
@@ -35,15 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/brands/[slug]">):
 async function Header({ params }: { params: PageProps<"/brands/[slug]">["params"] }) {
   const brand = await getBrand((await params).slug);
   if (!brand?.count) notFound();
+  const banner = `brand-${brand.slug}`;
   return (
     <PageHeader
       crumbs={[{ label: "Brands", href: "/brands" }, { label: brand.name }]}
       title={brand.name}
       description={brand.blurb}
-      image={BANNERS[brand.group]}
-      light={brand.group === "food" ? undefined : categoryMeta(brand.group === "kitchen" ? "kitchenware" : "footwear").banner}
+      banner={banner}
     >
-      {brand.logo && <BrandMark brand={brand} className="mt-6 h-20 w-44 rounded-xl p-4" />}
+      {!getBanner(banner) && brand.logo && <BrandMark brand={brand} className="mt-6 h-20 w-44 rounded-xl p-4" />}
     </PageHeader>
   );
 }

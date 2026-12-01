@@ -17,7 +17,7 @@ export default function CheckoutPage() {
         </p>
       </div>
       {!wooOrdersEnabled && (
-        <p className="mt-4 rounded-2xl border border-sun-300 bg-sun-100 px-4 py-3 text-sm text-sale">
+        <p className="mt-4 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-sale">
           <b>Demo mode:</b> WordPress isn&apos;t connected yet, so orders are not saved and nobody is charged.
         </p>
       )}

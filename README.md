@@ -60,18 +60,134 @@ Recipes / blog posts come from normal WordPress **Posts** and show at `/recipes`
   or add the `Womens` or `Mens` tag in WooCommerce. **The WooCommerce filter hasn't been tested on a live store.**
 - Stylo 2006 and Nexo 2999 only appear under All styles until the shop confirms who they're for.
 
-## Wholesale prices
+## Banners and pictures
 
-- The quantities and discounts are set once in `src/lib/wholesale.ts`. **The current rates are placeholders.**
-- The basket and `/api/checkout` use the same calculation, and the API always works out the price again.
-- Discounts apply to each product separately, never on top of a sale price.
-- To include a product, set `"wholesale": true` in `showcase.json`, or add the `Wholesale` tag in WooCommerce.
-- The current wholesale products are staple foods treated as zero-rated for VAT. Ask the shop's accountant to
-  confirm this, and check how WooCommerce calculates VAT on discounted items before going live.
+Each hero banner is one finished picture. Its products, text and button are part of the image.
+`src/data/banners.json` controls which banners the site uses. Category pictures and the large photos on the home
+and About pages have no text, and are listed in `src/data/pictures.json`.
+
+| Picture | Size |
+| --- | --- |
+| Home banner (`home-*`) | 2400 x 900px for tablets and computers, and 1080 x 1350px for phones |
+| Other banners (`page-*`, `category-*`, `brand-*`) | 2400 x 700px for tablets and computers, and 1080 x 960px for phones |
+| Category picture (`tile-*`) | 1000 x 1000px |
+| Large photo (`feature-*`) | 1600 x 1200px |
+
+**Use your own picture** (from Canva or Photoshop, for example)
+
+1. Make it exactly the size shown above. Banners need both sizes. On home banners, keep text and products away
+   from the side arrows and the dots at the bottom.
+2. Save it in `public/banners/` with a **new filename**. Returning visitors may still see an old picture if you
+   reuse its name.
+3. For a banner, change `wide`, `phone` and `alt` in `src/data/banners.json`. `alt` should match the words in the
+   picture. On home banners, `href` is the page it opens. For any other picture, change its filename in
+   `src/data/pictures.json`.
+4. Remove that picture from `banners/designs.json`. Otherwise, `npm run banners` will replace yours.
+
+**Change one of our designs**
+
+1. Edit its text, backdrop or products in `banners/designs.json`.
+
+   | Setting | What it does |
+   | --- | --- |
+   | `backdrop` | One of the colours at the top of the file: `sage`, `mist`, `stone` or `forest` |
+   | `scene` | Leave it out to stand products in the studio. `float` puts shoes in front of the wall, and `plates` shows round photos. |
+   | `name` | The product's image filename without `.webp` |
+   | `h` | How tall the product is compared with the others |
+   | `up` | The height of the stone block underneath |
+   | `gap` | The space before the product. Use a minus number to overlap the one before it. |
+   | `z` | Moves the product closer to the front |
+   | `at` | Where a `float` or `plates` item sits, from `[0, 0]` (top left) to `[1, 1]` (bottom right) |
+   | `phone` | A different set of products for the phone version |
+
+2. Run `npm run banners -- rice --preview` to save drafts in `banners/preview/` without changing the site. Replace
+   `rice` with part of the picture's name.
+3. Run `npm run banners -- rice` to make the final pictures and update both lists. Chrome or Edge must be
+   installed, and you need to be online so the font can load. Each changed picture gets a new filename. Old files
+   aren't deleted, so remove them once the site no longer uses them.
+
+`banners/studio.js` draws the room and shadows in 3D. The product photos are placed on top, so their labels are
+never redrawn.
+
+The `home` list in `banners.json` sets the order of the home page slides. Pages without their own banner, such
+as search results, show their title over the `backdrop` banner. A category without its own banner uses its
+WordPress photo, if it has one.
+
+**Prices aren't included in the banners, so price changes won't make them wrong.** The Offers and Wholesale
+banners show products that qualified on 1 December 2026, so update those banners when the products change.
+
+After the site goes live, changes to these pictures need a new deployment. They can't be changed in WordPress yet.
+A category photo added in WordPress is used on its category card instead of our picture.
+
+## Wholesale accounts
+
+Everyone can see the products and buy them at the normal price. Only **approved wholesale customers who are
+logged in** can see bulk rates and get bulk discounts.
+
+**Set up**
+
+1. Copy `wordpress/clacton-wholesale.php` to `wp-content/mu-plugins/`.
+2. Create a secret. It must be at least 32 characters:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+3. Add the secret to `wp-config.php` as `CES_WHOLESALE_SECRET`, and to the storefront's settings as
+   `WHOLESALE_API_SECRET`. Set `HEADLESS_FRONTEND_URL` in `wp-config.php` too, because the email links use it.
+   Both sites must use HTTPS. Never commit the secret.
+4. In WooCommerce > **Wholesale discounts**, set the real rates and the email address for new applications.
+   **The default rates (5%, 8% and 12%) are placeholders.**
+5. Set up email sending in WordPress, for example with an SMTP plugin, and send a test. Customers need the
+   approval email to set their password.
+6. The import file marks the current wholesale products. To change this later, edit a product and use
+   **Bulk discount available** in the General tab. The old public "Wholesale" tag is no longer used, so remove it
+   from any products that were imported earlier.
+
+**How it works**
+
+- Applications are in WooCommerce > **Wholesale applications**, where staff can approve or reject them, or
+  remove access. Anyone who can manage WooCommerce can see them.
+- When staff approve an application, the customer is emailed a link that works once, for 24 hours, to set a
+  password. If someone has already registered with that email, their old password stops working unless the
+  address was already confirmed through one of these links.
+- Logins last 14 days. Logging out ends that login. Changing the password or removing access ends all of them.
+- Rates are never included in the public website files. The server asks WordPress for them on every visit and
+  order. If it can't confirm that a customer is approved, they pay the normal price.
+- Checkout compares its total with the one the customer saw. If they're different, the customer sees the new
+  total before they can order.
+- Each discount applies to one basket line, and never on top of a sale price. Orders from wholesale customers are
+  linked to their account in WooCommerce.
+- If WordPress isn't connected, nobody gets a discount. In development, the form shows its success message but
+  saves nothing. On the live site, it asks people to call or message instead.
+
+**Security and privacy**
+
+- If a security plugin blocks repeated failed logins by IP address, allow the storefront server's address.
+  Otherwise, one person guessing passwords could block every customer. The plugin has its own attempt limits.
+- Those limits use the visitor's address from `x-real-ip` or the last `x-forwarded-for` entry. Check that your
+  host sets one of these and that visitors can't reach the Next.js server directly.
+- Make sure your host and any caching service don't cache `/wp-json/ces-wholesale/`.
+- The form doesn't ask for bank details, ID, directors' home addresses or supplier references. Before launch, add
+  a privacy notice and decide how long to keep applications. **They aren't deleted automatically.** Deleting an
+  application doesn't delete the customer's account or orders.
+- The form doesn't include trade terms. If the shop has its own, add them and record which version each
+  customer accepts.
+
+Tested with WooCommerce on a temporary local site: applications, approval, passwords, login, removing access,
+prices and orders. **Emails, Stripe payments and the live server still need testing.** Ask the shop's accountant to
+check the VAT on discounted orders.
 
 ## Before launch (TODO)
 
-- Confirm the wholesale rates, minimum quantities and eligible products
+- Set the real wholesale rates, quantities and eligible products in WordPress, then test a full application and order
+- **Confirm the food bank details** on the Contact page (`FOOD_BANK` in `src/app/contact/page.tsx`): who receives
+  the donations, what they accept, and how donations are arranged. Don't name a food bank without its permission.
+- **Fix category links before importing products.** WooCommerce creates different links from the ones this site
+  uses for five categories: Kitchen & Appliances (`kitchen-appliances`, not `kitchenware`), Breakfast & Ready Mixes,
+  Pantry Staples, Frozen Foods, and Household & Personal Care. The Kitchen menu link and home page section won't
+  work until this is fixed. The `category-*` banners and `tile-*` pictures use these links in their names too, so
+  update them at the same time.
 - Confirm shoe sizes, especially Kasilas 303 and Stylo 2006, where the sheet and flyers disagree.
   Stock is currently held for each style, not each size.
 - Confirm the Preethi mixer's exact model, voltage, plug and UK compliance
@@ -93,7 +209,8 @@ src/app/                 routes (home, shop, category, brands, wholesale, produc
 src/app/api/             checkout, search, revalidate, stripe/webhook
 src/lib/catalog.ts       cached data facade (WooCommerce or local JSON)
 src/lib/woocommerce.ts   Store API + REST API + WP posts client
-src/lib/wholesale.ts     wholesale rates and price calculation
+src/lib/wholesale.ts     bulk price calculation (contains no rates)
+src/lib/wholesale-server.ts  wholesale login and the private connection to WordPress
 src/lib/checkout.ts      shared Zod schema, totals, delivery rules
 src/components/          layout, product, cart, shop, home sections
 scripts/import-csv.mjs   raw CSV to catalog.json + WooCommerce import CSV

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Lock, ShoppingBasket, Store, Truck } from "lucide-react";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
+import { useBulkPricing } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { delivery } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
@@ -11,6 +12,7 @@ import { FreeDeliveryMeter } from "@/components/cart/FreeDeliveryMeter";
 
 export function CartView() {
   const mounted = useMounted();
+  const pricing = useBulkPricing();
   const lines = useCart((s) => s.lines);
   const clear = useCart((s) => s.clear);
 
@@ -31,7 +33,7 @@ export function CartView() {
     );
   }
 
-  const subtotal = cartSubtotal(lines);
+  const subtotal = cartSubtotal(lines, pricing);
   const shipping = subtotal >= delivery.freeThreshold ? 0 : delivery.fee;
 
   return (
@@ -54,7 +56,7 @@ export function CartView() {
         <div className="rounded-2xl bg-white p-6 shadow-card">
           <h2 className="text-lg font-bold">Order summary</h2>
           <FreeDeliveryMeter subtotal={subtotal} className="mt-4" />
-          <dl className="mt-5 space-y-2.5 text-[16.5px]">
+          <dl className="mt-5 space-y-2.5 text-[17px]">
             <div className="flex justify-between">
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>

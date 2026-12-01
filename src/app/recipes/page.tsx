@@ -4,7 +4,6 @@ import { BookOpen } from "lucide-react";
 import { getPosts } from "@/lib/catalog";
 import { RecipeCard } from "@/components/home/RecipeCard";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { unsplash } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Recipes",
@@ -15,7 +14,7 @@ export default async function RecipesPage() {
   const posts = await getPosts(24);
   return (
     <>
-      <PageHeader crumbs={[{ label: "Recipes" }]} title="Recipes" description="Kerala and South Indian dishes to make at home." image={unsplash("photo-1767114915989-c6ab3c8fc42e", 2000, 700)} />
+      <PageHeader crumbs={[{ label: "Recipes" }]} title="Recipes" description="Kerala and South Indian dishes to make at home." banner="page-recipes" />
       <section className="container-x pt-10">
         {posts.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

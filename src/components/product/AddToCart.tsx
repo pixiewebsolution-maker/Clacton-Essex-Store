@@ -32,7 +32,7 @@ export function AddToCart({
 
   if (!product.inStock) {
     return (
-      <button disabled className={cn("btn w-full bg-surface text-muted", big ? "h-12" : "h-10 text-[14.5px]", className)}>
+      <button disabled className={cn("btn w-full bg-surface text-muted", big ? "h-12" : "h-10 text-[15px]", className)}>
         Out of stock
       </button>
     );
@@ -40,11 +40,11 @@ export function AddToCart({
 
   if (needsSize) {
     return big ? (
-      <button disabled className={cn("btn-primary h-12 w-full text-[16.5px]", className)}>
+      <button disabled className={cn("btn-primary h-12 w-full text-[17px]", className)}>
         Choose a size first
       </button>
     ) : (
-      <Link href={`/product/${product.slug}`} className={cn("btn-outline h-10 w-full px-3 text-[14.5px]", className)}>
+      <Link href={`/product/${product.slug}`} className={cn("btn-outline h-10 w-full px-3 text-[15px]", className)}>
         Choose size
       </Link>
     );
@@ -84,7 +84,7 @@ export function AddToCart({
           action: { label: "View basket", onClick: () => useCart.getState().open() },
         });
       }}
-      className={cn("btn-primary w-full", big ? "h-12 text-[16.5px]" : "h-10 px-3 text-[14.5px]", className)}
+      className={cn("btn-primary w-full", big ? "h-12 text-[17px]" : "h-10 px-3 text-[15px]", className)}
     >
       <ShoppingBag className={cn("size-4 shrink-0", !big && "hidden sm:block")} />
       Add to basket

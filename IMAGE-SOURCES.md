@@ -10,7 +10,7 @@ listing, not the brand. Brand images should only be used for genuine products th
 | --- | --- |
 | `public/products/footwear-*.webp` (18 styles) | The shop's footwear flyers, with the backgrounds, prices and size marks removed. Each was matched to the sheet by brand, style number and colour. |
 | `public/brands/nexo.webp`, `kasilas.webp`, `helixo.webp`, `ebaxo.webp` | Logos cropped from the same flyers (backgrounds removed from Nexo and Helixo) |
-| `public/brand/*` | The shop's logo |
+| `public/brand/*` | The shop's logo. `clacton-logo.png` is the full logo with its background removed. `clacton-horse.png` is the whole horse from the same artwork. The browser icon uses it too. |
 
 ## Pack and product photos (`public/products/`)
 
@@ -49,26 +49,31 @@ Sreeram, TRS and Mallu's Choice are shown as text because no official logo was f
 
 | Use | Source | Licence |
 | --- | --- | --- |
-| Hero, category and fish section | [Mike Bergmann, Unsplash](https://unsplash.com/photos/fresh-seafood-on-crushed-ice-tHjXXy1kk_Q) | Unsplash License |
 | `public/photos/mackerel.webp` | [Fumikas Sagisavas, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frozen_fresh_mackerel.jpg) | CC0 |
 | `public/photos/sardines.webp` (Indian oil sardine) | [Sannidhishetty, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Indian_oil_sardine_(Sardinella_longiceps).jpg) | CC0 |
 | `public/photos/tuna.webp` | [Unsplash](https://unsplash.com/photos/chef-preparing-fresh-tuna-steaks-on-a-wooden-board-WF4NYEkN8HQ) | Unsplash License |
 | `public/photos/prawns.webp` | Unsplash, `photo-1578069744397-2f3942a02a7b` | Check the licence on its Unsplash page |
 
-The hero photo also includes seafood the shop may not sell, such as lobster and clams.
+## Older category images (`public/categories/`)
 
-## Category images (`public/categories/`)
+The site now uses the `tile-*` pictures described below. The `cutout-*` files are still used to make the banners
+and pictures. They come from the same product photos.
 
-Category images combine product photos already listed above. Pulses and snacks also use an Unsplash photo behind
-the packs. The kitchen and footwear banners, hero slides and `cutout-*` files use the same product photos. The
-wide banners for the other categories are Unsplash photos.
+## Banners and pictures (`public/banners/`)
 
-If the products change, update these images too. They're saved files and don't update automatically. Use a new
-filename each time so returning customers don't see an old cached image.
+The banners, category pictures and large photos were made for this project using `banners/designs.json` and
+`banners/studio.js`. No AI image generator was used, so the product labels haven't been redrawn.
+
+- **Products:** the product, fish and brand images listed above. The files in `banners/products/` are versions of
+  those images with the background removed, and some have been enlarged. In the Sreeram Micro photo, the pale
+  shadow around the base was removed too. The two Ajmi pickles and the Ajmi chilli powder use larger versions of
+  the same ajmifoods.com photos. **The permission checks above apply to these pictures too, including the Flipkart
+  and Pride Agencies photos.**
+- **Rooms, stone blocks, light and shadows:** drawn in 3D for this project, without any stock photos.
 
 ## Other photos
 
-The remaining banner photos come from Unsplash. Check each photo's licence before
+The remaining photos come from Unsplash. Check each photo's licence before
 launch. TRS lentils, Pavizham banana chips and Mallu's Choice coconut oil still use stock photos because no
 official pack photo was found. Their product pages say the photo doesn't show the pack.
 

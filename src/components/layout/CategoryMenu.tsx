@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, LayoutGrid } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Category } from "@/lib/types";
 import { categoryPhoto } from "@/lib/category-meta";
 import { cn } from "@/lib/utils";
+import { navLinkClass } from "./NavLink";
 
-/** Category dropdown on the left of the main navigation. */
+/** Shop menu in the main links, with every category. */
 export function CategoryMenu({ categories }: { categories: Category[] }) {
   const [open, setOpen] = useState(false);
+  const active = usePathname() === "/shop";
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -37,15 +40,14 @@ export function CategoryMenu({ categories }: { categories: Category[] }) {
         timer.current = setTimeout(() => setOpen(false), 150);
       }}
     >
-      <button onClick={() => setOpen(true)} aria-expanded={open} className="btn h-10 bg-brand-800 px-4 text-white hover:bg-brand-700">
-        <LayoutGrid className="size-4 text-sun-400" />
-        Browse categories
+      <button onClick={() => setOpen(true)} aria-expanded={open} className={cn(navLinkClass(active), "flex items-center gap-1")}>
+        Shop
         <ChevronDown className={cn("size-4 transition", open && "rotate-180")} />
       </button>
 
       {open && (
         <div
-          className="absolute top-[calc(100%+8px)] left-0 z-50 w-[620px] animate-fade rounded-xl border border-line bg-white p-3 shadow-pop [animation-duration:0.2s]"
+          className="absolute top-[calc(100%+8px)] left-0 z-50 w-[620px] animate-fade rounded-2xl border border-line bg-white p-4 shadow-pop [animation-duration:0.2s]"
         >
           <ul className="grid grid-cols-2 gap-1">
             {categories.map((c) => (
@@ -62,6 +64,9 @@ export function CategoryMenu({ categories }: { categories: Category[] }) {
               </li>
             ))}
           </ul>
+          <Link href="/shop" onClick={() => setOpen(false)} className="btn-soft mt-3 w-full">
+            See all products
+          </Link>
         </div>
       )}
     </div>

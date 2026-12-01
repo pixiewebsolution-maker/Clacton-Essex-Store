@@ -44,3 +44,6 @@ next-env.d.ts
 
 # graphify knowledge graph
 graphify-out/
+
+# banner drafts
+/banners/preview/

@@ -354,7 +354,7 @@ const wooRows = products.map((p) => ({ ...p, ...(CURATED[p.slug] ?? {}) })).map(
   "Sale price": p.regularPrice ? p.price.toFixed(2) : "",
   Categories: catName[p.categories[0]],
   Brands: p.brand ? brandName[p.brand] : "",
-  Tags: [...p.badges.map((b) => BADGE_TAG[b]), ...(p.wholesale ? ["Wholesale"] : []), ...(p.department ? [{ women: "Womens", men: "Mens" }[p.department]] : [])].join(", "),
+  Tags: [...p.badges.map((b) => BADGE_TAG[b]), ...(p.department ? [{ women: "Womens", men: "Mens" }[p.department]] : [])].join(", "),
   // Photos stored under /products/ need uploading to the WordPress media library by hand.
   Images: CURATED[p.slug] ? curatedImage(p.image) : (p.image ?? ""),
   "Attribute 1 name": p.size ? "Pack size" : p.sizes ? "Size" : "",
@@ -362,6 +362,7 @@ const wooRows = products.map((p) => ({ ...p, ...(CURATED[p.slug] ?? {}) })).map(
   "Attribute 1 visible": p.size || p.sizes ? 1 : "",
   "Attribute 1 global": p.size || p.sizes ? 0 : "",
   "Meta: best_before": p.bestBefore ?? "",
+  "Meta: _ces_bulk": p.wholesale ? "yes" : "",
 }));
 fs.mkdirSync(path.join(ROOT, "wordpress"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "wordpress", "woocommerce-products.csv"), Papa.unparse(wooRows));

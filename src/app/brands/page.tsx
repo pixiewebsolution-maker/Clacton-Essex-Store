@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getBrands } from "@/lib/catalog";
 import type { BrandGroup } from "@/lib/types";
-import { unsplash } from "@/lib/utils";
 import { BrandTile } from "@/components/brand/BrandTile";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { HelpBanner } from "@/components/home/Sections";
@@ -26,7 +25,7 @@ export default async function BrandsPage() {
         crumbs={[{ label: "Brands" }]}
         title="Shop by brand"
         description="Find the food, kitchen and footwear brands you know."
-        image={unsplash("photo-1682490301133-db17d61a5324", 2000, 700)}
+        banner="page-brands"
       />
 
       <div className="container-x pt-8">
@@ -45,8 +44,8 @@ export default async function BrandsPage() {
           .sort((a, b) => Number(b.main) - Number(a.main));
         if (!list.length) return null;
         return (
-          <section key={g.group} id={g.group} className="container-x scroll-mt-36 pt-12">
-            <h2 className="text-2xl font-bold sm:text-[31px]">{g.title}</h2>
+          <section key={g.group} id={g.group} className="container-x scroll-mt-28 pt-16">
+            <h2 className="text-[28px] leading-[1.1] sm:text-[38px]">{g.title}</h2>
             <p className="mt-1 text-muted">{g.text}</p>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
               {list.map((b) => (

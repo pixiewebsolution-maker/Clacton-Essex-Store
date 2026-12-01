@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CookingPot, Footprints, MapPin, Wheat } from "lucide-react";
 import { site } from "@/lib/site";
-import { unsplash } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/ui/PageHeader";
+import { getPicture } from "@/lib/pictures";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -19,18 +19,19 @@ const values = [
 ];
 
 export default function AboutPage() {
+  const picture = getPicture("feature-about");
   return (
     <>
-      <section className="container-x pt-8">
-        <Breadcrumbs items={[{ label: "About" }]} />
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <PageHeader crumbs={[{ label: "About" }]} title="Kerala groceries and more in Clacton" banner="page-about" />
+      <section className="container-x pt-14">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h1 className="text-[38px] leading-[1.08] font-bold sm:text-[52px]">Kerala groceries and more, here in Clacton</h1>
-            <p className="mt-6 text-[18.5px] leading-relaxed text-muted">
+            <h2 className="text-[36px] leading-[1.05] text-balance sm:text-[48px]">Your local Kerala and South Indian store</h2>
+            <p className="mt-6 text-[20px] leading-relaxed text-muted">
               {site.legalName} sells Kerala and South Indian groceries, kitchen appliances, cookware and footwear. Our range includes
               matta rice, breakfast flours, spices, pickles, snacks and fish.
             </p>
-            <p className="mt-4 text-[18.5px] leading-relaxed text-muted">
+            <p className="mt-4 text-[20px] leading-relaxed text-muted">
               Order online for local delivery or free click and collect. If you can&apos;t find a product, send us a message and
               we&apos;ll let you know whether we can supply it.
             </p>
@@ -39,22 +40,19 @@ export default function AboutPage() {
             </Link>
           </div>
           <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-pop">
-              <Image src={unsplash("photo-1758745464235-ccb8c1253074", 900, 1125)} alt="Colourful spices and dry goods" fill priority sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-8 -left-4 rounded-2xl bg-white p-4 shadow-pop sm:-left-10">
-              <Image src="/brand/logo.png" alt={site.legalName} width={150} height={176} className="h-36 w-auto" />
-            </div>
+            {picture && (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <Image src={picture} alt="Periyar rice, a Preethi mixer grinder and Brahmins appam powder" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
+              </div>
+            )}
           </div>
         </div>
       </section>
-      <section className="container-x pt-24">
+      <section className="container-x pt-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <div key={v.title} className="rounded-2xl bg-white p-6 shadow-card">
-              <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                <v.icon className="size-6" />
-              </span>
+            <div key={v.title} className="rounded-2xl bg-surface p-7">
+              <v.icon className="size-8 text-brand-500" strokeWidth={1.75} />
               <p className="mt-5 text-lg font-bold">{v.title}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{v.text}</p>
             </div>

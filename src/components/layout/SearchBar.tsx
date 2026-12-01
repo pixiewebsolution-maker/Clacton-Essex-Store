@@ -121,7 +121,7 @@ export function SearchBar({ className, autoFocus, onNavigate }: { className?: st
               <p className="mb-2.5 text-sm font-bold text-ink">Popular searches</p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} onClick={() => submit(s)} className="chip h-9 text-[14.5px]">
+                  <button key={s} onClick={() => submit(s)} className="chip h-9 text-[15px]">
                     <Search className="size-3 text-muted" /> {s}
                   </button>
                 ))}

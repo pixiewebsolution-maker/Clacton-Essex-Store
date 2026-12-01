@@ -97,7 +97,7 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
               <Link
                 href={carry("/shop")}
                 className={cn(
-                  "flex items-center justify-between rounded-xl px-3 py-2 text-[15.5px] font-medium transition",
+                  "flex items-center justify-between rounded-xl px-3 py-2 text-[16px] font-medium transition",
                   !activeCategory && path === "/shop" ? "bg-brand-500 text-white" : "hover:bg-brand-50",
                 )}
               >
@@ -113,11 +113,11 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
                   <Link
                     href={carry(`/category/${c.slug}`)}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[15.5px] font-medium transition",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[16px] font-medium transition",
                       active ? "bg-brand-500 text-white" : "text-ink/85 hover:bg-brand-50",
                     )}
                   >
-                    <Icon className="size-4 shrink-0" style={{ color: active ? undefined : meta.ink }} />
+                    <Icon className="size-4 shrink-0" />
                     <span className="flex-1">{c.name}</span>
                     <span className={cn("text-xs", active ? "text-brand-100" : "text-muted")}>{c.count}</span>
                   </Link>
@@ -208,7 +208,7 @@ function FilterOption({ href, on, children }: { href: string; on: boolean; child
       scroll={false}
       data-keep-open
       aria-current={on ? "true" : undefined}
-      className="flex items-center gap-3 rounded-lg px-3 py-2 text-[15.5px] font-medium hover:bg-brand-50"
+      className="flex items-center gap-3 rounded-lg px-3 py-2 text-[16px] font-medium hover:bg-brand-50"
     >
       <span className={cn("grid size-5 shrink-0 place-items-center rounded border-2 transition", on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white")}>
         {on && <Check className="size-3.5" strokeWidth={3} />}

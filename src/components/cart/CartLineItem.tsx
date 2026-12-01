@@ -5,16 +5,18 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import type { CartLine } from "@/lib/types";
 import { lineTotal, nextWholesaleTier, unitPrice, wholesaleTier } from "@/lib/wholesale";
 import { MAX_PER_LINE, useCart } from "@/store/cart";
+import { useBulkPricing } from "@/store/wholesale";
 import { cn, formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product/ProductImage";
 
 export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; compact?: boolean; onNavigate?: () => void }) {
   const setQuantity = useCart((s) => s.setQuantity);
   const remove = useCart((s) => s.remove);
-  const tier = wholesaleTier(line, line.quantity);
-  const next = nextWholesaleTier(line, line.quantity);
+  const pricing = useBulkPricing();
+  const tier = wholesaleTier(line, line.quantity, pricing);
+  const next = nextWholesaleTier(line, line.quantity, pricing);
   const max = line.maxQuantity ?? MAX_PER_LINE;
-  const unit = unitPrice(line, line.quantity);
+  const unit = unitPrice(line, line.quantity, pricing);
 
   return (
     <li className="flex gap-3.5 py-4">
@@ -29,7 +31,7 @@ export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; co
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex gap-2">
-          <Link href={`/product/${line.slug}`} onClick={onNavigate} className="line-clamp-2 flex-1 text-[15.5px] leading-snug font-bold hover:text-brand-600">
+          <Link href={`/product/${line.slug}`} onClick={onNavigate} className="line-clamp-2 flex-1 text-[16px] leading-snug font-bold hover:text-brand-600">
             {line.name}
           </Link>
           <button
@@ -66,7 +68,7 @@ export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; co
               <Plus className="size-3.5" />
             </button>
           </div>
-          <span className="text-[16.5px] font-bold tabular-nums">{formatPrice(lineTotal(line, line.quantity))}</span>
+          <span className="text-[17px] font-bold tabular-nums">{formatPrice(lineTotal(line, line.quantity, pricing))}</span>
         </div>
       </div>
     </li>

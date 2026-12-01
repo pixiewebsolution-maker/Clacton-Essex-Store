@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { Product } from "@/lib/types";
-import { isWholesale, unitPrice, WHOLESALE_TIERS } from "@/lib/wholesale";
+import { isWholesale, unitPrice, type BulkPricing } from "@/lib/wholesale";
+import { useBulkPricing } from "@/store/wholesale";
 import { lineKey, useCart } from "@/store/cart";
 import { useMounted } from "@/lib/use-mounted";
 import { cn, formatPrice } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { WishlistButton } from "./WishlistButton";
 /** Product page controls: size choice, bulk-buy prices, add to basket and save. */
 export function BuyBox({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
+  const pricing = useBulkPricing();
   return (
     <div className="mt-5">
       {product.sizes?.length ? (
@@ -34,7 +36,7 @@ export function BuyBox({ product }: { product: Product }) {
         </fieldset>
       ) : null}
 
-      {isWholesale(product) && product.inStock && <BulkPrices product={product} />}
+      {pricing && isWholesale(product, pricing) && product.inStock && <BulkPrices product={product} pricing={pricing} />}
 
       <div className="flex gap-3">
         <AddToCart product={product} option={size} variant="page" className="flex-1" />
@@ -44,18 +46,18 @@ export function BuyBox({ product }: { product: Product }) {
   );
 }
 
-function BulkPrices({ product }: { product: Product }) {
+function BulkPrices({ product, pricing }: { product: Product; pricing: BulkPricing }) {
   const mounted = useMounted();
   const key = lineKey(product.id);
   const qty = useCart((s) => s.lines.find((l) => l.key === key)?.quantity ?? 0);
   const { add, setQuantity } = useCart.getState();
   const current = mounted ? qty : 0;
-  const tiers = WHOLESALE_TIERS.filter((t) => product.stock === null || product.stock >= t.min);
+  const tiers = pricing.tiers.filter((t) => product.stock === null || product.stock >= t.min);
   if (!tiers.length) return null;
 
   return (
     <div className="mb-5">
-      <p className="text-sm font-bold">Buy more, pay less</p>
+      <p className="text-sm font-bold">Your wholesale prices</p>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {tiers.map((t, i) => {
           const next = tiers[i + 1];
@@ -72,7 +74,7 @@ function BulkPrices({ product }: { product: Product }) {
               )}
             >
               <span className="block text-xs font-semibold text-muted">{t.min} or more</span>
-              <span className="block text-base font-bold tabular-nums">{formatPrice(unitPrice(product, t.min))} each</span>
+              <span className="block text-base font-bold tabular-nums">{formatPrice(unitPrice(product, t.min, pricing))} each</span>
               <span className="block text-xs font-bold text-brand-600">Save {t.off}%</span>
             </button>
           );

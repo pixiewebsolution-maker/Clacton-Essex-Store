@@ -104,7 +104,6 @@ function mapProduct(p: StoreProduct): Product {
     regularPrice: p.on_sale && regular > price ? regular : null,
     categories: p.categories.map((c) => c.slug),
     brand: p.brands?.[0]?.slug ?? null,
-    wholesale: p.tags.some((t) => t.slug === "wholesale"),
     department: p.tags.some((t) => t.slug === "womens") ? "women" : p.tags.some((t) => t.slug === "mens") ? "men" : undefined,
     image: p.images[0]?.src ?? null,
     images: p.images.map((i) => i.src),
@@ -186,7 +185,8 @@ export async function wooProducts(q: ProductQuery): Promise<ProductPage> {
     if (!match) return { items: [], total: 0, page, totalPages: 0 };
     category = String(match.id);
   }
-  const tagSlug = q.wholesale ? "wholesale" : q.department ? { women: "womens", men: "mens" }[q.department] : q.badge;
+  if (q.ids && !q.ids.length) return { items: [], total: 0, page, totalPages: 0 };
+  const tagSlug = q.department ? { women: "womens", men: "mens" }[q.department] : q.badge;
   const tag = tagSlug ? await tagId(tagSlug) : undefined;
   if (tagSlug && !tag) return { items: [], total: 0, page, totalPages: 0 };
   const sort = SORTS[q.sort ?? "popular"];
@@ -203,6 +203,7 @@ export async function wooProducts(q: ProductQuery): Promise<ProductPage> {
     stock_status: q.inStock ? ["instock"] : undefined,
     min_price: q.min !== undefined ? Math.round(q.min * 100) : undefined,
     max_price: q.max !== undefined ? Math.round(q.max * 100) : undefined,
+    include: q.ids?.map(String),
     exclude: q.exclude?.map(String),
     orderby: sort.orderby,
     order: sort.order,
@@ -232,6 +233,8 @@ function restHeaders() {
 }
 
 export interface WooOrderInput {
+  /** Links the order to a logged-in wholesale customer */
+  customer_id?: number;
   payment_method: string;
   payment_method_title: string;
   set_paid: boolean;

@@ -27,6 +27,8 @@ const quickLinks = [
 const help = [
   { label: "Delivery information", href: "/contact#delivery" },
   { label: "Returns and refunds", href: "/contact#returns" },
+  { label: "Food bank donations", href: "/contact#food-bank" },
+  { label: "Wholesale login", href: "/wholesale/login" },
   { label: "My basket", href: "/cart" },
   { label: "Favourites", href: "/wishlist" },
   { label: "Checkout", href: "/checkout" },
@@ -38,7 +40,7 @@ const cardEnabled = Boolean(process.env.STRIPE_SECRET_KEY);
 function Social({ label, href, path }: { label: string; href: string; path: string }) {
   if (href === "#") return null; // no profile link yet
   return (
-    <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-brand-500">
+    <a href={href} aria-label={label} className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-500 transition hover:bg-brand-500 hover:text-white">
       <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden>
         <path d={path} />
       </svg>
@@ -49,13 +51,11 @@ function Social({ label, href, path }: { label: string; href: string; path: stri
 export async function Footer() {
   const categories = await getCategories();
   return (
-    <footer className="mt-20 pb-20 lg:pb-0">
-      <div className="border-t-4 border-sun-400 bg-brand-900 text-white/80">
-        <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr]">
+    <footer className="mt-20 pb-20 sm:mt-28 lg:pb-0">
+      <div className="bg-surface text-muted">
+        <div className="container-x grid gap-10 py-16 sm:py-20 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr]">
           <div>
-            <div className="inline-flex rounded-xl bg-white p-2.5">
-              <Logo />
-            </div>
+            <Logo className="h-36" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
               Kerala and South Indian groceries, kitchen appliances and footwear in {site.address.city}.
             </p>
@@ -80,11 +80,11 @@ export async function Footer() {
             { title: "Categories", links: mainFirst(categories).slice(0, 8).map((c) => ({ label: c.name, href: `/category/${c.slug}` })) },
           ].map((col) => (
             <div key={col.title}>
-              <h3 className="text-base font-bold text-white">{col.title}</h3>
+              <h3 className="text-base font-semibold text-ink">{col.title}</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="transition hover:text-brand-200">
+                    <Link href={l.href} className="transition hover:text-brand-500">
                       {l.label}
                     </Link>
                   </li>
@@ -94,22 +94,22 @@ export async function Footer() {
           ))}
 
           <div>
-            <h3 className="text-base font-bold text-white">Contact us</h3>
+            <h3 className="text-base font-semibold text-ink">Contact us</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-300" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-500" />
                 {site.address.line1}, {site.address.city}, {site.address.postcode}
               </li>
               <li className="flex gap-2.5">
-                <Phone className="mt-0.5 size-4 shrink-0 text-brand-300" />
-                <a href={site.phoneHref} className="hover:text-white">{site.phone}</a>
+                <Phone className="mt-0.5 size-4 shrink-0 text-brand-500" />
+                <a href={site.phoneHref} className="hover:text-brand-500">{site.phone}</a>
               </li>
               <li className="flex gap-2.5">
-                <Mail className="mt-0.5 size-4 shrink-0 text-brand-300" />
-                <a href={`mailto:${site.email}`} className="break-all hover:text-white">{site.email}</a>
+                <Mail className="mt-0.5 size-4 shrink-0 text-brand-500" />
+                <a href={`mailto:${site.email}`} className="break-all hover:text-brand-500">{site.email}</a>
               </li>
               <li className="flex gap-2.5">
-                <Clock className="mt-0.5 size-4 shrink-0 text-brand-300" />
+                <Clock className="mt-0.5 size-4 shrink-0 text-brand-500" />
                 <span>
                   {site.hours.map((h) => (
                     <span key={h.days} className="block">
@@ -121,7 +121,7 @@ export async function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10">
+        <div className="border-t border-line">
           <div className="container-x flex flex-col items-center justify-between gap-4 py-5 text-xs sm:flex-row">
             <p className="text-center sm:text-left">
               © <Year /> {site.legalName}. Registered in England and Wales, company no. {site.company.number}. VAT no. {site.company.vat}.

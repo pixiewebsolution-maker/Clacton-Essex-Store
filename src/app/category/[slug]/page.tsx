@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getCategories, getCategory } from "@/lib/catalog";
-import { categoryBanner, categoryMeta } from "@/lib/category-meta";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -32,8 +31,8 @@ async function Header({ params }: { params: PageProps<"/category/[slug]">["param
       title={cat.name}
       meta={`${cat.count} ${cat.count === 1 ? "product" : "products"}`}
       description={cat.description}
-      image={cat.image ?? categoryBanner(cat.slug)}
-      light={cat.image ? undefined : categoryMeta(cat.slug).banner}
+      banner={`category-${cat.slug}`}
+      image={cat.image ?? undefined}
     />
   );
 }
