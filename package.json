@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "import:csv": "node scripts/import-csv.mjs",
+    "photos": "node scripts/fetch-photos.mjs",
     "banners": "node scripts/build-banners.mjs"
   },
   "dependencies": {

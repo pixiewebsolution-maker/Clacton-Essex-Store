@@ -18,7 +18,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3", className)}>
-      <h2 className="text-[32px] leading-[1.1] text-balance text-ink sm:text-[46px]">{title}</h2>
+      <h2 className="section-title text-[32px] leading-[1.1] text-balance text-ink sm:text-[46px]">{title}</h2>
       {children}
       {href && (
         <Link href={href} className="group inline-flex items-center gap-1.5 pb-1.5 text-base font-semibold text-brand-500 hover:text-brand-700">

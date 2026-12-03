@@ -10,6 +10,9 @@ export interface Banner {
   phone: string;
   /** Where a home page banner goes when someone chooses it */
   href?: string;
+  /** For seasonal banners: the first and last day it's shown, such as "2026-12-25" */
+  from?: string;
+  until?: string;
 }
 
 export interface HomeBanner extends Banner {
@@ -18,12 +21,6 @@ export interface HomeBanner extends Banner {
 }
 
 const banners: Record<string, Banner | undefined> = data.banners;
-
-/** Home page banners, in the order they're shown. */
-export const homeBanners: HomeBanner[] = data.home.flatMap((name) => {
-  const banner = banners[name];
-  return banner?.href ? [{ ...banner, href: banner.href, name }] : [];
-});
 
 /** A page's banner, such as "page-shop", "category-rice" or "brand-ajmi", if it has one. */
 export const getBanner = (name?: string) => (name ? banners[name] : undefined);

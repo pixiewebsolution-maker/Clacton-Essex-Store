@@ -7,7 +7,7 @@ export const site = {
   tagline: "Friend & Partner",
   established: 2023,
   description:
-    "Shop Kerala and South Indian groceries, kitchen appliances and footwear in Clacton-on-Sea. Choose local delivery or free click and collect.",
+    "Asian groceries, cookware, kitchen appliances and footwear from our shop in Clacton-on-Sea. Order online for local delivery or free click and collect.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   phone: "+44 7442 322362",

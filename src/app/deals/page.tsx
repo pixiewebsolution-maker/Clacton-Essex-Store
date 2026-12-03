@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Offers",
-  description: "See current price cuts, Wallet Savers and multi-buy offers on Kerala and South Indian groceries.",
+  description: "Price cuts, Wallet Savers and multi-buys from across the shop, updated regularly.",
 };
 
 const FILTERS = [

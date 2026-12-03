@@ -9,16 +9,17 @@ import { CategoryMenu } from "./CategoryMenu";
 import { MobileMenuButton } from "./MobileNav";
 import { NavLink } from "./NavLink";
 import { StickyHeader } from "./StickyHeader";
+import { FairyLights } from "@/components/season/ChristmasDecor";
 
 // The logo links home, and the Shop menu links to all products
 const LINKS = nav.filter((item) => item.href !== "/" && item.href !== "/shop");
 
 /** One row: the full logo, main links, then search and basket. On phones, the logo is in the centre. */
-export async function Header() {
+export async function Header({ christmas = false }: { christmas?: boolean }) {
   const categories = mainFirst(await getCategories());
   return (
     <>
-      <AnnouncementBar />
+      <AnnouncementBar christmas={christmas} />
       <StickyHeader>
         <div className="container-x flex h-[84px] items-center justify-between gap-3 lg:h-[108px] lg:gap-6">
           <div className="flex flex-1 lg:hidden">
@@ -40,6 +41,7 @@ export async function Header() {
             <HeaderActions />
           </div>
         </div>
+        {christmas && <FairyLights />}
       </StickyHeader>
     </>
   );

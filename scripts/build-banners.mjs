@@ -17,6 +17,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
+import * as christmas from "../banners/christmas.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -25,7 +26,7 @@ const only = args.find((a) => !a.startsWith("--"));
 const outDir = preview ? path.join(root, "banners", "preview") : path.join(root, "public", "banners");
 const read = (...file) => JSON.parse(fs.readFileSync(path.join(root, ...file), "utf8"));
 const save = (data, ...file) => fs.writeFileSync(path.join(root, ...file), `${JSON.stringify(data, null, 2)}\n`);
-const { backdrops, designs } = read("banners", "designs.json");
+const { backdrops, scenes, designs } = read("banners", "designs.json");
 const studio = fs.readFileSync(path.join(root, "banners", "studio.js"), "utf8");
 
 const SIZES = {
@@ -61,6 +62,9 @@ function productImage(name) {
 /** Makes text safe to use in the page, and keeps words like "slip-ons" on one line. */
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>');
 
+/** Rooms the studio can draw behind the products, instead of the plain curved backdrop. */
+const ROOMS = { kitchen: 1, pantry: 2, plaster: 2, counter: 3, festive: 4 };
+
 /** Where the text and products go in each kind of picture. */
 function layout(kind, size, W, H, float) {
   if (kind === "tile") return { area: { x: 50, y: 0, w: W - 100, h: H * 0.76 }, floor: H * 0.14, wall: { x: 45, y: 45, w: W - 90, h: H - 90 } };
@@ -74,12 +78,70 @@ function layout(kind, size, W, H, float) {
   return { text, area: { x: W * 0.46, y: 0, w: W * 0.49, h: H * (home ? 0.81 : 0.79) }, floor: H * (home ? 0.11 : 0.12), wall: { x: W * 0.45, y: H * 0.03, w: W * 0.51, h: H * 0.94 } };
 }
 
+/**
+ * Where the Christmas tree, Santa and presents go in a festive picture. Narrows the space for the products and
+ * text to make room, and returns the artwork to draw behind and in front of the products.
+ */
+function festive(place, size, W, H) {
+  const fy = H - place.floor; // where things stand on the counter
+  const box = (cls, x, bottom, w, h, svg) =>
+    `<div class="art ${cls}" style="left:${Math.round(x)}px;top:${Math.round(bottom - h)}px;width:${Math.round(w)}px;height:${Math.round(h)}px">${svg}</div>`;
+  const shadow = (x, w, y) => `<div class="contact" style="position:absolute;left:${Math.round(x)}px;top:${Math.round(y - w * 0.05)}px;width:${Math.round(w)}px;height:${Math.round(w * 0.1)}px"></div>`;
+  let tree, santa, gifts, back, front;
+
+  if (size === "wide") {
+    const th = fy * 0.94;
+    const tw = (th * 600) / 900;
+    const sh = fy * 0.68;
+    const sw = (sh * 520) / 820;
+    santa = { x: W - sw * 0.98, w: sw, h: sh };
+    tree = { x: santa.x - tw * 0.62, w: tw, h: th };
+    gifts = { h: th * 0.27, w: (th * 0.27 * 440) / 300 };
+    gifts.x = tree.x + tw * 0.5 - gifts.w * 0.62;
+    place.text.w = W * 0.33;
+    place.area = { ...place.area, x: W * 0.42, w: tree.x + tw * 0.06 - W * 0.42 };
+    back = shadow(tree.x + tw * 0.3, tw * 0.4, fy - 16) + box("tree", tree.x, fy - 16 + th * 0.022, tw, th, christmas.tree("t"));
+    front =
+      shadow(gifts.x + gifts.w * 0.05, gifts.w * 0.9, fy + 4) +
+      box("gifts", gifts.x, fy + 4 + gifts.h * 0.013, gifts.w, gifts.h, christmas.gifts()) +
+      shadow(santa.x + sw * 0.18, sw * 0.8, fy + 6) +
+      box("santa", santa.x, fy + 6 + sh * 0.01, sw, sh, christmas.santa("s"));
+  } else {
+    // Phones: Santa at the left edge (turned to face the products) and the tree at the right
+    const th = H * (place.area.h / H > 0.42 ? 0.47 : 0.45);
+    const tw = (th * 600) / 900;
+    const sh = H * (place.area.h / H > 0.42 ? 0.4 : 0.38);
+    const sw = (sh * 520) / 820;
+    santa = { x: -sw * 0.2, w: sw, h: sh };
+    tree = { x: W - tw * 0.72, w: tw, h: th };
+    gifts = { h: th * 0.27, w: (th * 0.27 * 440) / 300 };
+    gifts.x = tree.x + tw * 0.2;
+    const left = santa.x + sw * 0.93;
+    place.area = { ...place.area, x: left, w: tree.x + tw * 0.17 - left };
+    back = shadow(tree.x + tw * 0.3, tw * 0.4, fy - 12) + box("tree", tree.x, fy - 12 + th * 0.022, tw, th, christmas.tree("t"));
+    front =
+      shadow(gifts.x + gifts.w * 0.05, gifts.w * 0.9, fy + 4) +
+      box("gifts", gifts.x, fy + 4 + gifts.h * 0.013, gifts.w, gifts.h, christmas.gifts()) +
+      shadow(santa.x + sw * 0.02, sw * 0.8, fy + 6) +
+      box("santa flip", santa.x, fy + 6 + sh * 0.01, sw, sh, christmas.santa("s"));
+  }
+  back += `<div class="art" style="inset:0">${christmas.snow(W, H, place.text, W + H)}</div>`;
+  return { back, front };
+}
+
 function html(design, size, W, H) {
   const phone = size === "phone";
   const d = { scene: "stand", backdrop: "sage", ...design, ...(phone ? design.phone : {}) };
   const look = backdrops[d.backdrop];
   if (!look) throw new Error(`There's no backdrop called "${d.backdrop}"`);
+  const scene = d.photo ? scenes[d.photo] : null;
+  if (d.photo && !scene) throw new Error(`There's no scene called "${d.photo}"`);
+  const dark = scene ? Boolean(scene.dark) : Boolean(look.dark);
+  const room = d.room ? ROOMS[d.room] : 0;
+  if (d.room && !room) throw new Error(`There's no room called "${d.room}"`);
   const place = layout(d.kind, size, W, H, d.scene !== "stand");
+  // Festive pictures make room for a Christmas tree, Santa and presents beside the products
+  const xmas = d.room === "festive" && d.scene === "stand" && place.area ? festive(place, size, W, H) : null;
   const { text } = place;
   const data = {
     W,
@@ -88,17 +150,28 @@ function html(design, size, W, H) {
     scene: d.scene,
     colour: look.colour,
     stone: look.stone,
-    dark: Boolean(look.dark),
-    window: d.window ?? 1,
+    top: look.top,
+    line: look.line,
+    room,
+    baubles: false,
+    text: text && { x: text.x, y: text.y, w: text.w, h: text.h },
+    dark,
+    photo: scene && { src: embed(`banners/scenes/${scene.file}`), surface: scene.surface, focus: (phone && scene.phoneFocus) || scene.focus || [0.5, 0.5] },
+    window: d.window ?? (d.room === "festive" ? 0 : 1),
     glow: d.glow ?? (size === "wide" ? [0.74, 0.58] : phone ? [0.6, 0.5] : [0.56, 0.6]),
     depth: d.depth,
-    curve: d.curve,
+    curve: d.curve ?? (room ? 8 : undefined),
     floor: place.floor,
     area: d.scene === "stand" ? place.area : place.wall,
     headline: phone ? (d.kind === "page" ? 108 : 120) : d.kind === "home" ? 148 : 128,
     products: d.products.map((p) => (typeof p === "string" ? { name: p } : p)).map((p) => ({ h: 1, ...p, src: productImage(p.name) })),
   };
-  const ink = look.dark ? "#ffffff" : "#14231b";
+  const ink = dark ? "#ffffff" : "#14231b";
+  // A soft fade behind the text keeps it readable on a busy photo
+  const veil = scene?.veil ?? (dark ? "12 22 16" : "247 248 244");
+  const fade = phone
+    ? `linear-gradient(180deg,rgb(${veil}/.9) 0,rgb(${veil}/.72) 28%,rgb(${veil}/0) 52%)`
+    : `linear-gradient(90deg,rgb(${veil}/.9) 0,rgb(${veil}/.7) 30%,rgb(${veil}/0) 55%)`;
 
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=block">
@@ -107,7 +180,11 @@ function html(design, size, W, H) {
 html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{position:relative;background:${look.colour};font-family:Poppins,sans-serif;color:${ink}}
 #room{position:absolute;inset:0}
+#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#veil{position:absolute;inset:0}
 #stage>*{position:absolute}
+.art{position:absolute}.art>svg{display:block;width:100%;height:100%}
+.flip{transform:scaleX(-1)}
 .product{filter:drop-shadow(0 3px 5px rgb(10 25 15/.14))}
 .contact{border-radius:50%;background:rgb(12 24 16/.5);filter:blur(7px)}
 .plate{border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgb(0 0 0/.05)}
@@ -115,11 +192,14 @@ body{position:relative;background:${look.colour};font-family:Poppins,sans-serif;
 .text{position:absolute;display:flex;flex-direction:column;justify-content:${phone ? "flex-start" : "center"}}
 h1{font-weight:700;line-height:1.08;letter-spacing:-.03em;word-spacing:.05em;text-wrap:balance}
 p{font-weight:500;line-height:1.4;margin-top:.62em;text-wrap:balance;opacity:.86}
-.btn{display:inline-block;font-weight:600;font-size:${phone ? 44 : 42}px;line-height:1;margin-top:1.05em;padding:.72em 1.25em;border-radius:.42em;background:${look.dark ? "#ffffff" : "#0b5c3b"};color:${look.dark ? "#0b4a31" : "#ffffff"}}
+.btn{display:inline-block;font-weight:600;font-size:${phone ? 44 : 42}px;line-height:1;margin-top:1.05em;padding:.72em 1.25em;border-radius:.42em;background:${dark ? "#ffffff" : "#0b5c3b"};color:${dark ? "#0b4a31" : "#ffffff"}}
 .logo{display:block;height:${phone ? 108 : 124}px;margin-bottom:${phone ? 24 : 34}px;padding:20px 34px;border-radius:18px;background:${d.logoBack ?? "#ffffff"}}
 </style></head><body>
+${scene ? `<img id="photo" alt="">${d.title ? `<div id="veil" style="background:${fade}"></div>` : ""}` : ""}
 <canvas id="room" width="${W}" height="${H}"></canvas>
+${xmas ? xmas.back : ""}
 <div id="stage"></div>
+${xmas ? xmas.front : ""}
 ${
   d.title && text
     ? `<div class="text" style="left:${text.x}px;top:${text.y}px;width:${text.w}px;height:${text.h}px"><div id="copy">
@@ -223,7 +303,7 @@ try {
     for (const size of Object.keys(SIZES[design.kind])) files[size] = await shoot(chrome.send, name, size, design);
     if (files.wide) {
       const alt = [design.title, design.text, design.cta].filter(Boolean).join(". ");
-      list.banners[name] = { ...(design.href && { href: design.href }), alt, ...files };
+      list.banners[name] = { ...(design.href && { href: design.href }), ...(design.from && { from: design.from }), ...(design.until && { until: design.until }), alt, ...files };
     } else {
       pictures[name] = files.square ?? files.large;
     }

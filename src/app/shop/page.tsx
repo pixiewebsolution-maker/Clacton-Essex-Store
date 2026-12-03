@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Shop all products",
-  description: "Shop Kerala rice, breakfast mixes, spices, snacks, pickles, fish, kitchen appliances and footwear.",
+  description: "Shop Asian groceries, cookware, kitchen appliances and footwear online, with local delivery or free click and collect.",
 };
 
 async function Heading({ searchParams }: { searchParams: PageProps<"/shop">["searchParams"] }) {
@@ -15,7 +15,7 @@ async function Heading({ searchParams }: { searchParams: PageProps<"/shop">["sea
     <PageHeader
       title={q ? `Results for "${q}"` : "Shop all products"}
       crumbs={[{ label: "Shop", href: "/shop" }, ...(q ? [{ label: `Search: ${q}` }] : [])]}
-      description={q ? undefined : "Kerala groceries, kitchen appliances and footwear, all in one place."}
+      description={q ? undefined : "Groceries, kitchenware and footwear, all in one place."}
       banner={q ? undefined : "page-shop"}
     />
   );

@@ -49,7 +49,6 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
   const activeFilters = [
     ...picked.map((slug) => ({ label: brandName(slug), href: brandHref(slug) })),
     query.search && !base.search && { label: `"${query.search}"`, href: hrefWith(path, searchParams, { q: null }) },
-    query.department && !base.department && { label: query.department === "women" ? "Women's" : "Men's", href: hrefWith(path, searchParams, { for: null }) },
     soon && { label: "Enjoy soon", href: soonHref },
     searchParams.stock === "1" && { label: "In stock", href: hrefWith(path, searchParams, { stock: null }) },
     searchParams.deals === "1" && !base.deals && { label: "On offer", href: hrefWith(path, searchParams, { deals: null }) },
@@ -63,16 +62,6 @@ export async function ProductListing({ path, searchParams, base = {}, activeCate
   const showCategories = path === "/shop" || Boolean(activeCategory);
   const sidebar = (
     <div className="space-y-7">
-      {activeCategory === "footwear" && (
-        <div>
-          <p className="mb-3 text-sm font-bold">Shop for</p>
-          {(["women", "men"] as const).map((d) => (
-            <FilterOption key={d} href={hrefWith(path, searchParams, { for: query.department === d ? null : d })} on={query.department === d}>
-              {d === "women" ? "Women" : "Men"}
-            </FilterOption>
-          ))}
-        </div>
-      )}
       {brands.length > 0 && (
         <div>
           <p className="mb-3 text-sm font-bold">Brands</p>

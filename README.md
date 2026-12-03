@@ -1,6 +1,6 @@
 # Clacton Essex Store's: headless storefront
 
-A Next.js storefront for **Clacton Essex Store's Ltd** (Kerala and South Indian groceries, kitchen appliances and footwear), with
+A Next.js storefront for **Clacton Essex Store's Ltd** (Asian groceries, kitchenware and footwear), with
 **WordPress + WooCommerce as a headless CMS**.
 
 | Layer | Choice | Why |
@@ -23,8 +23,8 @@ npm run dev          # http://localhost:3000
 ```
 
 With no `.env.local`, the site runs in **demo mode** on the local catalogue generated from the
-store's CSV. It shows the 59 hand-checked products in `src/data/showcase.json`. Set `LOCAL_CATALOG=full` to show
-all 752 imported products. The importer leaves out the 36 vegetables in the sheet because the shop doesn't sell them. Checkout works end to end but nothing is saved or charged.
+shop's product list. It shows the hand-checked products in `src/data/showcase.json`, plus every other product that
+has the shop's own photo. Set `LOCAL_CATALOG=full` to show every imported product, photo or not. The importer leaves out the 36 vegetables in the sheet because the shop doesn't sell them. Checkout works end to end but nothing is saved or charged.
 
 ## Connect WordPress
 
@@ -44,6 +44,19 @@ all 752 imported products. The importer leaves out the 36 vegetables in the shee
 
 Recipes / blog posts come from normal WordPress **Posts** and show at `/recipes`.
 
+## Products and photos
+
+`npm run import:csv` reads `../ASSETS/Clacton Essex Store's - website products.csv` when it's there. That's the
+product list from the shop's previous store.link website (3 December 2026), with names, prices, offers and a photo
+link for each product. Otherwise it reads the older sheet export.
+
+`npm run photos` saves each product's photo from that website into `public/products/all/`, then run
+`npm run import:csv` again so the catalogue uses them. The WooCommerce import file includes the photo links too, so
+WooCommerce can fetch the photos while the old website is still online.
+
+**Daily Fresh** lists the fresh chapathis, batters and chilled fish trays. The importer puts products there from the
+sheet's "Fresh Chapathi" and "Chiller Fresh Fish" categories, and any product with "batter" in its name.
+
 ## Brands
 
 - Brands are listed in `src/data/brands.json`. `match` finds each brand's products by name during the import.
@@ -56,9 +69,7 @@ Recipes / blog posts come from normal WordPress **Posts** and show at `/recipes`
 
 - These are the shop's main sellers. `MAIN_CATEGORIES` in `src/lib/category-meta.ts` puts them first in the home
   category grid, the category strip and the footer. Their home page sections are in `src/components/home/Showcases.tsx`.
-- Customers can filter shoes by women's or men's styles. Set `"department": "women"` or `"men"` in `showcase.json`,
-  or add the `Womens` or `Mens` tag in WooCommerce. **The WooCommerce filter hasn't been tested on a live store.**
-- Stylo 2006 and Nexo 2999 only appear under All styles until the shop confirms who they're for.
+- Footwear is shown as one range, with no separate women's and men's sections.
 
 ## Banners and pictures
 
@@ -91,7 +102,8 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
 
    | Setting | What it does |
    | --- | --- |
-   | `backdrop` | One of the colours at the top of the file: `sage`, `mist`, `stone` or `forest` |
+   | `backdrop` | One of the colours at the top of the file: `sage`, `mist`, `stone`, `forest` or `pine` |
+   | `room` | The setting behind the products: `kitchen` (tiled wall and marble worktop), `pantry` (plaster wall and terrazzo counter), `plaster` (plaster wall only), `counter` (marble, for food shown on plates) or `festive` (fairy lights, a dark marble table, snow, a decorated Christmas tree, Santa and a pile of presents). Leave it out for the plain curved backdrop. The colours still come from `backdrop`. |
    | `scene` | Leave it out to stand products in the studio. `float` puts shoes in front of the wall, and `plates` shows round photos. |
    | `name` | The product's image filename without `.webp` |
    | `h` | How tall the product is compared with the others |
@@ -107,12 +119,35 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
    installed, and you need to be online so the font can load. Each changed picture gets a new filename. Old files
    aren't deleted, so remove them once the site no longer uses them.
 
-`banners/studio.js` draws the room and shadows in 3D. The product photos are placed on top, so their labels are
-never redrawn.
+`banners/studio.js` draws the room, tiles, worktop, lights and shadows in 3D. The product photos are
+placed on top, so their labels are never redrawn. The room's pattern fades behind the text so the words stay easy
+to read. The Christmas tree, Santa, presents and snow are vector drawings in `banners/christmas.mjs`, and
+`festive()` in `scripts/build-banners.mjs` decides where they go: Santa and the tree on the right of wide banners,
+and on either side of the products on phone banners.
 
-The `home` list in `banners.json` sets the order of the home page slides. `home-promo` is the single banner
-between Shop by category and Current offers. To hide it, remove it from `banners.json` and `designs.json`. Keep to
-one, so the page doesn't feel crowded. Pages without their own banner, such
+The `home` list in `banners.json` sets the order of the home page slides. The `promo` list chooses the single
+banner between Shop by category and Current offers: the first one in the list that's showing now is used. Keep to
+one, so the page doesn't feel crowded.
+
+**Seasonal banners.** Give a design `from` and `until` dates, such as `"from": "2026-11-24", "until": "2026-12-25"`.
+The banner only appears between those days (UK time, both days included). It turns on or off within an hour. The
+Christmas banners (`home-christmas-cakes`, `home-christmas-offers`, `home-christmas-gifts` and `home-promo-christmas`)
+work like this.
+The Christmas offers banner shows products that were on offer on 2 December 2026, so check it if the offers change.
+For next year, change the dates in `banners/designs.json` and run `npm run banners -- christmas`.
+
+**Christmas theme.** Staff switch it on or off in wp-admin under **Settings > Storefront** (added by
+`wordpress/headless-revalidate.php`). While it's on, the site shows fairy lights under the header, light snow, a
+festive announcement bar and footer, the Christmas banners and the "Christmas treats" section. Untick it and the site
+goes back to normal within a few seconds. If WordPress can't be reached, the normal theme is used. In demo mode,
+`"theme"` in `src/data/christmas.json` switches it. The code is in `src/lib/season.ts` and
+`src/components/season/ChristmasDecor.tsx`. The Christmas banners and section still keep to their dates.
+
+**Christmas treats.** The `/christmas` page and the home page's "Christmas treats" section list the plum cakes and
+other treats in `src/data/christmas.json`, in that order. Products that are out of stock are left out. The home page
+section only appears between the `from` and `until` dates in that file. The page itself always works.
+
+Pages without their own banner, such
 as search results, show their title over the `backdrop` banner. A category without its own banner uses its
 WordPress photo, if it has one.
 

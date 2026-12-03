@@ -12,8 +12,9 @@ import { discountPercent, unsplash } from "./utils";
  * Used automatically while WOOCOMMERCE_URL is not configured, so the storefront
  * can be designed, demoed and tested before WordPress is live.
  *
- * By default only the curated products in src/data/showcase.json are listed, with checked names,
- * descriptions and photos. Set LOCAL_CATALOG=full to list everything in the sheet.
+ * The curated products in src/data/showcase.json are listed with checked names, descriptions and photos. Every
+ * other product is listed once it has the shop's own photo (npm run photos). Set LOCAL_CATALOG=full to list
+ * everything in the sheet, photo or not.
  */
 interface Curated {
   slug: string;
@@ -44,7 +45,8 @@ const products: Product[] = (data.products as SheetProduct[]).flatMap(({ bestBef
   const sample = samples[sheet.slug];
   const p: Product = { ...sheet, dates: sample ? { ...sample, sample: true } : bestBefore ? { bestBefore } : undefined };
   const c = curated.get(p.slug);
-  if (!c) return SHOW_ALL ? [p] : [];
+  // Products without hand-checked details are listed when they have the shop's own photo.
+  if (!c) return SHOW_ALL || p.image ? [{ ...p, images: p.image ? [p.image] : [] }] : [];
   const image = c.image.startsWith("unsplash:") ? unsplash(c.image.slice(9), 900, 900) : c.image;
   return [
     {

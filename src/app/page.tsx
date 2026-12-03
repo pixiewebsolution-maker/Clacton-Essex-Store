@@ -1,7 +1,9 @@
 import { Suspense } from "react";
-import { homeBanners } from "@/lib/banners";
+import { getHomeBanners } from "@/lib/home-banners";
 import { getBrands, getCategories, getPosts, getProducts } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { ChristmasShop } from "@/components/home/ChristmasShop";
+import { ChristmasTreatsSection } from "@/components/home/ChristmasTreats";
 import { EnjoySoonSection } from "@/components/home/EnjoySoon";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { PopularTabs, type Tab } from "@/components/home/PopularTabs";
@@ -24,20 +26,20 @@ const TABS = [
   { slug: "breakfast", label: "Breakfast" },
   { slug: "spices-masalas", label: "Spices" },
   { slug: "snacks-sweets", label: "Snacks" },
-  { slug: "fish-seafood", label: "Fish" },
+  { slug: "fish-meat", label: "Fish & meat" },
 ];
 
 export default async function HomePage() {
-  const [categories, brands, offers, popular, kitchen, footwear, women, men, cheapestShoe, posts, ...tabResults] = await Promise.all([
+  const [banners, categories, brands, offers, popular, kitchen, footwear, cheapestShoe, fresh, posts, ...tabResults] = await Promise.all([
+    getHomeBanners(),
     getCategories(),
     getBrands(),
     getProducts({ deals: true, inStock: true, sort: "discount", perPage: 10 }),
     getProducts({ inStock: true, sort: "popular", perPage: 10 }),
     getProducts({ category: "kitchenware", inStock: true, perPage: 6 }),
     getProducts({ category: "footwear", inStock: true, perPage: 10 }),
-    getProducts({ category: "footwear", department: "women", inStock: true, perPage: 10 }),
-    getProducts({ category: "footwear", department: "men", inStock: true, perPage: 10 }),
     getProducts({ category: "footwear", inStock: true, sort: "price-asc", perPage: 1 }),
+    getProducts({ category: "daily-fresh", inStock: true, perPage: 10 }),
     getPosts(3),
     ...TABS.map((t) => getProducts({ category: t.slug, inStock: true, perPage: 10 })),
   ]);
@@ -50,11 +52,16 @@ export default async function HomePage() {
   return (
     <>
       <h1 className="sr-only">
-        {site.name}: Kerala groceries, kitchen appliances and footwear in {site.address.city}
+        {site.name}: Asian groceries, kitchenware and footwear in {site.address.city}
       </h1>
-      <HeroCarousel banners={homeBanners} />
+      <HeroCarousel banners={banners} />
+      <ChristmasShop />
       <KitchenShowcase products={kitchen.items} />
-      <FootwearShowcase all={footwear.items} women={women.items} men={men.items} from={cheapestShoe.items[0]?.price ?? null} />
+      <FootwearShowcase products={footwear.items} from={cheapestShoe.items[0]?.price ?? null} />
+      <Suspense>
+        <ChristmasTreatsSection />
+      </Suspense>
+      <ProductRailSection title="Daily fresh" href="/category/daily-fresh" linkLabel="Shop daily fresh" products={fresh.items} />
       <Suspense>
         <EnjoySoonSection />
       </Suspense>

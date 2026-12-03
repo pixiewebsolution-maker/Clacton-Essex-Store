@@ -20,6 +20,7 @@ export function StickyHeader({ children }: { children: ReactNode }) {
       )}
     >
       {children}
+      <div aria-hidden className="scroll-progress" />
     </header>
   );
 }

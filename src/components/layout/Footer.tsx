@@ -6,6 +6,7 @@ import { mainFirst } from "@/lib/category-meta";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
+import { ChristmasTree, SnowEdge } from "@/components/season/ChristmasDecor";
 
 async function Year() {
   "use cache";
@@ -48,16 +49,40 @@ function Social({ label, href, path }: { label: string; href: string; path: stri
   );
 }
 
-export async function Footer() {
+/** A festive band above the footer while the Christmas theme is on. */
+function ChristmasBand() {
+  return (
+    <div className="relative overflow-hidden bg-brand-800 text-white">
+      <SnowEdge className="absolute inset-x-0 top-0 h-5 w-full sm:h-7" />
+      <ChristmasTree className="absolute bottom-0 left-[3%] hidden h-24 w-20 opacity-25 lg:block" lights={false} />
+      <ChristmasTree className="absolute right-[2%] bottom-0 hidden h-32 w-28 opacity-25 lg:block" lights={false} />
+      <div className="container-x flex flex-col items-center justify-between gap-5 pt-12 pb-9 text-center sm:flex-row sm:pt-14 sm:text-left">
+        <div className="flex items-center gap-4">
+          <ChristmasTree className="h-12 w-10 shrink-0" />
+          <div>
+            <p className="text-xl font-bold sm:text-2xl">Merry Christmas from all of us at the shop</p>
+            <p className="mt-1 text-white/75">Thank you for shopping with us this year.</p>
+          </div>
+        </div>
+        <Link href="/christmas" className="btn-primary !bg-white !text-brand-800 hover:!bg-brand-50">
+          Shop Christmas treats
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export async function Footer({ christmas = false }: { christmas?: boolean }) {
   const categories = await getCategories();
   return (
     <footer className="mt-20 pb-20 sm:mt-28 lg:pb-0">
+      {christmas && <ChristmasBand />}
       <div className="bg-surface text-muted">
         <div className="container-x grid gap-10 py-16 sm:py-20 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr]">
           <div>
             <Logo className="h-36" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
-              Kerala and South Indian groceries, kitchen appliances and footwear in {site.address.city}.
+              Asian groceries, kitchenware and footwear in {site.address.city}.
             </p>
             <div className="mt-5 flex gap-2">
               <Social label="Facebook" href={site.social.facebook} path="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z" />

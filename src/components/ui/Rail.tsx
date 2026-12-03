@@ -1,13 +1,19 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Horizontal product / category carousel (Embla). Drag or swipe, arrows on desktop. */
-export function Rail({ children, className, itemClassName }: { children: ReactNode[]; className?: string; itemClassName?: string }) {
-  const [ref, api] = useEmblaCarousel({ align: "start", dragFree: true, containScroll: "trimSnaps" });
+/**
+ * Horizontal product carousel (Embla). Drag or swipe, with arrows on computers.
+ * `autoplay` slides it along every few seconds. It pauses while someone points at it or uses it with the
+ * keyboard, and doesn't move at all for people who prefer reduced motion.
+ */
+export function Rail({ children, className, itemClassName, autoplay }: { children: ReactNode[]; className?: string; itemClassName?: string; autoplay?: boolean }) {
+  const [plugins] = useState(() => (autoplay ? [Autoplay({ delay: 3200, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true })] : []));
+  const [ref, api] = useEmblaCarousel({ align: "start", loop: Boolean(autoplay), dragFree: !autoplay, containScroll: autoplay ? false : "trimSnaps" }, plugins);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
 
@@ -19,6 +25,7 @@ export function Rail({ children, className, itemClassName }: { children: ReactNo
 
   useEffect(() => {
     if (!api) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) api.plugins().autoplay?.stop();
     const frame = requestAnimationFrame(update);
     api.on("select", update).on("reInit", update).on("scroll", update);
     return () => {
@@ -29,6 +36,7 @@ export function Rail({ children, className, itemClassName }: { children: ReactNo
 
   return (
     <div className={cn("relative min-w-0", className)}>
+      {/* The padding leaves room for card shadows, which would otherwise be cut off */}
       <div ref={ref} className="-mx-4 -mt-4 -mb-12 overflow-hidden px-4 pt-4 pb-12">
         <div className="-ml-4 flex touch-pan-y">
           {children.map((child, i) => (

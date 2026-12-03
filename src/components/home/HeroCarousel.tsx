@@ -44,14 +44,14 @@ export function HeroCarousel({ banners }: { banners: HomeBanner[] }) {
           {banners.map((b, i) => (
             <div
               key={b.name}
-              className="min-w-0 shrink-0 grow-0 basis-full"
+              className="min-w-0 shrink-0 grow-0 basis-full overflow-hidden"
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${banners.length}`}
               inert={i !== selected}
             >
               <Link href={b.href} draggable={false} className="block focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-brand-500">
-                <BannerImage banner={b} kind="home" alt={b.alt} first={i === 0} soon={mounted && isNext(i)} />
+                <BannerImage banner={b} kind="home" alt={b.alt} first={i === 0} soon={mounted && isNext(i)} className={cn(i === selected && "hero-zoom")} />
               </Link>
             </div>
           ))}

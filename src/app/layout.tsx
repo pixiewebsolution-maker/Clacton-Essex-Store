@@ -9,13 +9,15 @@ import { MobileTabBar } from "@/components/layout/MobileNav";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { WholesaleLoader } from "@/components/wholesale/WholesaleLoader";
+import { Snowfall } from "@/components/season/ChristmasDecor";
+import { christmasThemeOn } from "@/lib/season";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Kerala Groceries, Kitchenware and Footwear`,
+    default: `${site.name} | Asian Groceries, Kitchenware and Footwear`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -53,19 +55,21 @@ const storeJsonLd = {
   vatID: site.company.vat,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const christmas = await christmasThemeOn();
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" className={poppins.variable}>
+    <html lang="en-GB" data-scroll-behavior="smooth" data-season={christmas ? "christmas" : undefined} className={poppins.variable}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="sr-only z-[100] rounded-lg bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
-        <Header />
+        <Header christmas={christmas} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer christmas={christmas} />
+        {christmas && <Snowfall />}
         <MobileTabBar />
         <WhatsAppFloat />
         <CartDrawer />

@@ -192,7 +192,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
       {related.length > 0 && (
         <section className="container-x pt-20">
           <SectionHeading title="You may also like" href={category ? `/category/${category.slug}` : "/shop"} />
-          <Rail>
+          <Rail autoplay>
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

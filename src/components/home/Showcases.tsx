@@ -8,7 +8,6 @@ import { AddToCart } from "@/components/product/AddToCart";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PopularTabs, type Tab } from "./PopularTabs";
 
 /** Large studio photo that links to its category. */
 function FeaturePhoto({ name, href, label }: { name: string; href: string; label: string }) {
@@ -21,7 +20,7 @@ function FeaturePhoto({ name, href, label }: { name: string; href: string; label
         alt=""
         fill
         sizes="(min-width:1280px) 740px, (min-width:1024px) 58vw, 100vw"
-        className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.03]"
+        className="scroll-drift object-cover"
       />
     </Link>
   );
@@ -33,10 +32,10 @@ export function KitchenShowcase({ products }: { products: Product[] }) {
   if (!lead) return null;
   return (
     <section className="container-x pt-20 sm:pt-28">
-      <SectionHeading title="Kitchen and appliances" href="/category/kitchenware" linkLabel="See all kitchen" />
+      <SectionHeading title="Cookware and appliances" href="/category/kitchenware" linkLabel="Shop all kitchen" />
 
       <Reveal stagger className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <FeaturePhoto name="feature-kitchen" href="/category/kitchenware" label="Shop kitchen and appliances" />
+        <FeaturePhoto name="feature-kitchen" href="/category/kitchenware" label="Shop cookware and appliances" />
         <div>
           {lead.brand && <p className="text-base font-semibold text-muted">{brandName(lead.brand)}</p>}
           <h3 className="mt-1 text-[28px] leading-[1.15] font-bold text-balance sm:text-[38px]">
@@ -64,48 +63,33 @@ export function KitchenShowcase({ products }: { products: Product[] }) {
 }
 
 /* Footwear --------------------------------------------------------------------- */
-export function FootwearShowcase({ all, women, men, from }: { all: Product[]; women: Product[]; men: Product[]; from: number | null }) {
-  if (!all.length) return null;
-  const tabs: Tab[] = [
-    { slug: "all", label: "All styles", href: "/category/footwear", products: all },
-    { slug: "women", label: "Women's", href: "/category/footwear?for=women", products: women },
-    { slug: "men", label: "Men's", href: "/category/footwear?for=men", products: men },
-  ].filter((t) => t.products.length);
-
+export function FootwearShowcase({ products, from }: { products: Product[]; from: number | null }) {
+  if (!products.length) return null;
   return (
     <section aria-labelledby="footwear-heading" className="mt-20 bg-surface py-20 sm:mt-28 sm:py-28">
       <div className="container-x">
         <Reveal stagger className="grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="max-lg:order-2">
             <h2 id="footwear-heading" className="text-[34px] leading-[1.08] text-balance sm:text-[52px]">
-              Comfortable footwear for every day
+              Footwear for every day
             </h2>
-            <p className="mt-5 max-w-md text-lg text-muted">Sandals and slip-ons for women and men, from Nexo, Stylo, Kasilas, Helixo and Ebaxo.</p>
+            <p className="mt-5 max-w-md text-lg text-muted">Cushioned sandals and easy slip-ons, in styles to suit every step.</p>
             {from !== null && <p className="mt-5 text-2xl font-bold">From {formatPrice(from)}</p>}
-            <div className="mt-7 flex flex-wrap gap-3">
-              {women.length > 0 && (
-                <Link href="/category/footwear?for=women" className="btn-primary">
-                  Shop women&apos;s
-                </Link>
-              )}
-              {men.length > 0 && (
-                <Link href="/category/footwear?for=men" className="btn-outline">
-                  Shop men&apos;s
-                </Link>
-              )}
-            </div>
+            <Link href="/category/footwear" className="btn-primary mt-7">
+              Shop footwear
+            </Link>
           </div>
           <FeaturePhoto name="feature-footwear" href="/category/footwear" label="Shop footwear" />
         </Reveal>
 
-        <Reveal className="mt-16 sm:mt-20">
-          <PopularTabs title="Find your pair" tabs={tabs} />
-          <div className="mt-10 text-center">
-            <Link href="/category/footwear" className="btn-outline">
-              See all footwear
-            </Link>
-          </div>
-        </Reveal>
+        <div className="mt-16 sm:mt-20">
+          <SectionHeading title="Find your pair" href="/category/footwear" linkLabel="See all footwear" />
+          <Reveal stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+            {products.slice(0, 10).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

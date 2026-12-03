@@ -2,8 +2,9 @@
 /**
  * Plugin Name: Clacton Essex – Headless storefront bridge
  * Description: Tells the Next.js storefront to refresh its cache when products, categories or posts change,
+ *              adds Settings > Storefront (the Christmas theme switch),
  *              and sends wp-admin "View" links to the storefront.
- * Version:     1.0.0
+ * Version:     1.1.0
  *
  * Install: copy this file to wp-content/mu-plugins/ and add to wp-config.php:
  *   define( 'HEADLESS_FRONTEND_URL', 'https://www.your-storefront.co.uk' );
@@ -72,4 +73,81 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/* ------------------------------------------------------------------------
+ * Storefront settings: Settings > Storefront in wp-admin.
+ * The storefront reads them from /wp-json/clacton/v1/storefront.
+ * ---------------------------------------------------------------------- */
+
+add_action(
+	'admin_init',
+	function () {
+		register_setting(
+			'ces_storefront',
+			'ces_christmas_theme',
+			array(
+				'type'              => 'boolean',
+				'default'           => false,
+				'sanitize_callback' => fn( $value ) => (bool) $value,
+			)
+		);
+	}
+);
+
+add_action(
+	'admin_menu',
+	function () {
+		add_options_page(
+			'Storefront',
+			'Storefront',
+			'manage_woocommerce',
+			'ces-storefront',
+			function () {
+				?>
+				<div class="wrap">
+					<h1>Storefront</h1>
+					<form method="post" action="options.php">
+						<?php settings_fields( 'ces_storefront' ); ?>
+						<table class="form-table" role="presentation">
+							<tr>
+								<th scope="row">Christmas theme</th>
+								<td>
+									<label>
+										<input type="checkbox" name="ces_christmas_theme" value="1" <?php checked( get_option( 'ces_christmas_theme', false ) ); ?> />
+										Show the Christmas theme on the website
+									</label>
+									<p class="description">Adds fairy lights, snow, the Christmas banners and the Christmas treats section. Untick it to go back to the normal website. The change shows within a few seconds.</p>
+								</td>
+							</tr>
+						</table>
+						<?php submit_button(); ?>
+					</form>
+				</div>
+				<?php
+			}
+		);
+	}
+);
+
+// Staff with "manage_woocommerce" can save the setting (options.php normally needs "manage_options").
+add_filter( 'option_page_capability_ces_storefront', fn() => 'manage_woocommerce' );
+
+// Refresh the storefront when the setting changes.
+add_action( 'update_option_ces_christmas_theme', fn() => ces_headless_revalidate( array( 'settings' ) ) );
+add_action( 'add_option_ces_christmas_theme', fn() => ces_headless_revalidate( array( 'settings' ) ) );
+
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'clacton/v1',
+			'/storefront',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => fn() => array( 'christmas' => (bool) get_option( 'ces_christmas_theme', false ) ),
+			)
+		);
+	}
 );

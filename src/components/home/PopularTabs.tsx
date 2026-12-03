@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/components/product/ProductCard";
+import { Rail } from "@/components/ui/Rail";
 
 export interface Tab {
   slug: string;
@@ -12,7 +13,7 @@ export interface Tab {
   products: Product[];
 }
 
-/** Filter tabs over a product grid. All tabs are rendered on the server, switching is instant. */
+/** Filter tabs over a sliding row of products. All tabs are rendered on the server, so switching is instant. */
 export function PopularTabs({ title, tabs }: { title: string; tabs: Tab[] }) {
   const [active, setActive] = useState(tabs[0]?.slug);
   const tab = tabs.find((t) => t.slug === active) ?? tabs[0];
@@ -29,10 +30,12 @@ export function PopularTabs({ title, tabs }: { title: string; tabs: Tab[] }) {
         ))}
         </div>
       </div>
-      <div key={tab.slug} className="grid animate-fade grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
-        {tab.products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
+      <div key={tab.slug} className="animate-fade">
+        <Rail autoplay>
+          {tab.products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </Rail>
       </div>
     </div>
   );

@@ -15,8 +15,12 @@ import Papa from "papaparse";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// The product list from the shop's store.link website (with photo links) is used when it's there, otherwise the older
+// sheet export.
+const WEBSITE_LIST = path.join(ROOT, "..", "ASSETS", "Clacton Essex Store's - website products.csv");
 const input =
-  process.argv[2] ?? path.join(ROOT, "..", "ASSETS", "Clacton Essex Store's - store.link - Products.csv");
+  process.argv[2] ??
+  (fs.existsSync(WEBSITE_LIST) ? WEBSITE_LIST : path.join(ROOT, "..", "ASSETS", "Clacton Essex Store's - store.link - Products.csv"));
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "src", "data", f), "utf8"));
 const BRANDS = readJson("brands.json").map((b) => ({ ...b, re: new RegExp(b.match, "i") }));
@@ -30,21 +34,22 @@ const { data: rows } = Papa.parse(raw, { header: true, skipEmptyLines: true });
 /* Categories                                                          */
 /* ------------------------------------------------------------------ */
 export const CATEGORIES = [
-  { slug: "rice", name: "Rice", description: "Matta, basmati, jeerakasala and idli rice, from 1kg packs to family-size sacks." },
-  { slug: "atta-flours", name: "Atta & Flours", description: "Chapati atta, maida, gram flour, ragi and rava." },
-  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Puttu podi, appam and idli mixes, vermicelli and payasam mixes." },
-  { slug: "spices-masalas", name: "Spices & Masalas", description: "Whole spices, ground powders and ready-blended masalas." },
-  { slug: "pulses-dals", name: "Pulses & Dals", description: "Lentils, beans, chickpeas and dals for everyday cooking." },
-  { slug: "snacks-sweets", name: "Snacks & Sweets", description: "Banana chips, murukku, mixture, halwa, biscuits and pappad." },
-  { slug: "pickles", name: "Pickles", description: "Mango, lime, garlic, gooseberry, fish and prawn pickles." },
-  { slug: "oil-ghee", name: "Oil & Ghee", description: "Coconut, sunflower and gingelly oils, plus pure butter ghee." },
-  { slug: "pantry", name: "Pantry Staples", description: "Coconut, jaggery, tamarind, sugar, salt and other essentials." },
-  { slug: "fresh-vegetables", name: "Fresh Vegetables", description: "A small selection of vegetables. Ask us what is available." },
-  { slug: "fish-seafood", name: "Fish & Seafood", description: "Chilled and frozen fish, prawns and crab, plus dried fish." },
-  { slug: "frozen", name: "Frozen Foods", description: "Porotta, ready-made Kerala dishes, tapioca, coconut and meat." },
-  { slug: "kitchenware", name: "Kitchen & Appliances", description: "Mixer grinders, puttu makers, idli cookers and more for Kerala cooking." },
-  { slug: "household", name: "Household & Personal Care", description: "Toiletries, herbal care and everyday items for the home." },
-  { slug: "footwear", name: "Footwear", description: "Cushioned sandals and everyday shoes for women and men." },
+  { slug: "rice", name: "Rice", description: "Everyday grains and special-occasion rice, from family-size sacks to smaller packs." },
+  { slug: "atta-flours", name: "Atta & Flours", description: "Flours for breads, batters and baking, fine to coarse." },
+  { slug: "daily-fresh", name: "Daily Fresh", description: "Chapathis, batters and chilled fish for the week ahead." },
+  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Ready mixes and flours that make the morning easy." },
+  { slug: "spices-masalas", name: "Spices & Masalas", description: "Whole spices, ground powders and blends for every dish." },
+  { slug: "pulses-dals", name: "Pulses & Dals", description: "Lentils, beans and peas for hearty, everyday cooking." },
+  { slug: "snacks-sweets", name: "Snacks & Sweets", description: "Something for every craving, sweet or savoury." },
+  { slug: "pickles", name: "Pickles", description: "Tangy, spicy and full of flavour, ready to serve." },
+  { slug: "oil-ghee", name: "Oil & Ghee", description: "Oils and ghee for frying, tempering and finishing." },
+  { slug: "pantry", name: "Pantry Staples", description: "Store-cupboard essentials to keep the kitchen stocked." },
+  { slug: "fresh-vegetables", name: "Fresh Vegetables", description: "A small, changing selection. Ask us what's in today." },
+  { slug: "fish-meat", name: "Fish & Meat", description: "Chilled and frozen fish, seafood and meat for the week's cooking." },
+  { slug: "frozen", name: "Frozen Foods", description: "Freezer favourites, from flatbreads to ready meals." },
+  { slug: "kitchenware", name: "Kitchen & Appliances", description: "Cookers, pots, pans and appliances for everyday cooking." },
+  { slug: "household", name: "Household & Personal Care", description: "Personal care and everyday essentials for the home." },
+  { slug: "footwear", name: "Footwear", description: "Comfortable sandals and everyday shoes in styles to suit every step." },
 ];
 
 const DIRECT = {
@@ -60,10 +65,10 @@ const DIRECT = {
   "whole pulses": "pulses-dals", "pulses and dal": "pulses-dals", pulses: "pulses-dals",
   "dry fruits": "pantry", "milk powder": "pantry", water: "pantry", "soft drinks": "pantry", "dry food": "pantry",
   "fresh vegitables": "fresh-vegetables",
-  "chiller fresh fish": "fish-seafood", "fish fresh frozen": "fish-seafood", fish: "fish-seafood",
-  "sea food": "fish-seafood", "sea food dry": "fish-seafood",
+  "chiller fresh fish": "fish-meat", "fish fresh frozen": "fish-meat", fish: "fish-meat",
+  "sea food": "fish-meat", "sea food dry": "fish-meat", "fresh frozen meat": "fish-meat",
   "frozen food": "frozen", frozenfood: "frozen", "frozen curry": "frozen", "frozen vegitables": "frozen",
-  "vegitable curry": "frozen", "fresh frozen meat": "frozen",
+  "vegitable curry": "frozen",
   "kitchen vessels": "kitchenware", "kitchen vesesls": "kitchenware", cookware: "kitchenware",
   "pooja vessels": "kitchenware", "dispossible plates": "kitchenware", "paper leaf": "kitchenware",
   "kitchen essential": "kitchenware",
@@ -81,7 +86,7 @@ const VAGUE_FALLBACK = {
 
 const KEYWORDS = [
   ["footwear", /foot\s*wear/i],
-  ["fish-seafood", /\b(fish|prawns?|mackerel|mackrayil|sardine|pearlspot|karimeen|squid|crab|seer|ayala|mathi|nethili|anchov|tuna|pomfret)\b/i],
+  ["fish-meat", /\b(beef|mutton|wild bore|wild boar|buffalo boneless|fish|prawns?|mackerel|mackrayil|sardine|pearlspot|karimeen|squid|crab|seer|ayala|mathi|nethili|anchov|tuna|pomfret)\b/i],
   ["pickles", /pickle/i],
   ["frozen", /frozen|pulp/i],
   ["breakfast", /dosa|idl[iy]|puttu|appam|idiyappam|porotta|parotta|chapat|noodles|oats|corn ?flakes|rice flake|\baval\b|avil|chirava|semi[ay]|vermicelli|upma|payasam|kappa|cassava|tapp?ioca/i],
@@ -95,6 +100,26 @@ const KEYWORDS = [
   ["household", /soap|comb\b|shampoo|hair|murivenna|lamp|wick|thiri|lice|fly glue|detergent|clean|tissue|blanket|chandrika|agarbat|incense|camphor/i],
   ["kitchenware", /\bss\b|steel|plate|pot\b|kadai|knife|basin|spoon|mug|glass|\blid\b|chatt[yi]|uru(l|ly)i?|hundi|vati|tray|bowl|cups?\b|stra?ws|foil|cass?e?rol|\bpan\b|tawa|idikallu|stone|cooker|scissors|vessel|flask|container|nilavilakku|brass|chopper|peg+/i],
 ];
+
+const SHOE_COLOURS = { Pnk: "Pink", Wht: "White", Pch: "Peach", Grp: "Grape", Blk: "Black", Brn: "Brown", Gry: "Grey" };
+/** "Footwear Nexo 1819 Grape XL 10 x 12" becomes "Nexo 1819, Grape". */
+function tidyFootwear(name) {
+  const m = name.match(/^Footwear\s+([A-Za-z]+)\s+(\d+)\s*(.*)$/);
+  if (!m) return name;
+  const colour = m[3]
+    .replace(/\b(XL|XXL)\b/g, "")
+    .replace(/\b\d+\s*x\s*\d+\b/g, "")
+    .replace(/\b[A-Z][a-z]{2}\b/g, (w) => SHOE_COLOURS[w] ?? w)
+    .replace(/\s+/g, " ")
+    .trim();
+  return colour ? `${m[1]} ${m[2]}, ${colour}` : `${m[1]} ${m[2]}`;
+}
+
+/** Fresh chapathis, batters and chilled fish, also listed under Daily Fresh. */
+function isDailyFresh(rawCat, name) {
+  const key = rawCat.toLowerCase().replace(/\s+/g, " ").trim();
+  return key === "fresh chapathi" || key === "chiller fresh fish" || /\bbatter\b/i.test(name) || /fresh.*chapat/i.test(name);
+}
 
 function resolveCategory(rawCat, name) {
   const key = rawCat.toLowerCase().replace(/[^a-z& ]/g, " ").replace(/\s+/g, " ").trim();
@@ -285,6 +310,7 @@ rows.forEach((r, i) => {
   slugs.add(slug);
 
   const category = resolveCategory(r.Category ?? "", rawName);
+  const fresh = isDailyFresh(r.Category ?? "", rawName);
   if (NOT_SOLD.has(category)) return void skipped.notSold++;
   const badges = [];
   if (cleaned.flags.walletSaver) badges.push("wallet-saver");
@@ -292,17 +318,21 @@ rows.forEach((r, i) => {
   if (cleaned.flags.specialOffer || cleaned.flags.combo || cleaned.offerText) badges.push("special-offer");
 
   const thumb = String(r.thumbnail ?? "").trim();
+  // The shop's own photo, saved by `npm run photos` from the link in the sheet.
+  const photo = `/products/all/${slug}.webp`;
 
   products.push({
     id: i + 1,
     sku: `CES-${String(i + 1).padStart(4, "0")}`,
     slug,
-    name: cleaned.name.replace(/^(br|bramins|bhramins)\s+/i, "Brahmins "),
+    name: tidyFootwear(cleaned.name.replace(/^(br|bramins|bhramins)\s+/i, "Brahmins ")),
     price,
     regularPrice,
-    categories: [category],
+    // Chapathis and batters live under Daily Fresh. Chilled fish stays under Fish & Meat too.
+    categories: fresh ? (category === "fish-meat" ? ["fish-meat", "daily-fresh"] : ["daily-fresh"]) : [category],
     brand: BRANDS.find((b) => b.re.test(rawName))?.slug ?? null,
-    image: /^https?:\/\//.test(thumb) ? thumb : null,
+    image: fs.existsSync(path.join(ROOT, "public", photo)) ? photo : null,
+    sourceImage: /^https?:\/\//.test(thumb) ? thumb : null,
     size,
     stock,
     inStock,
@@ -329,7 +359,10 @@ const categories = CATEGORIES.map((c) => ({
 })).filter((c) => c.count > 0);
 
 fs.mkdirSync(path.join(ROOT, "src", "data"), { recursive: true });
-fs.writeFileSync(path.join(ROOT, "src", "data", "catalog.json"), JSON.stringify({ categories, products }, null, 1));
+// The photo links are only needed for `npm run photos` and the WooCommerce import, so they're kept out of the site's data.
+const sheetPhotos = Object.fromEntries(products.filter((p) => p.sourceImage).map((p) => [p.slug, p.sourceImage]));
+fs.writeFileSync(path.join(ROOT, "src", "data", "catalog.json"), JSON.stringify({ categories, products: products.map(({ sourceImage: _s, ...p }) => p) }, null, 1));
+fs.writeFileSync(path.join(ROOT, "scripts", "sheet-photos.json"), JSON.stringify(sheetPhotos, null, 1));
 
 /* WooCommerce importer CSV ------------------------------------------ */
 const BADGE_TAG = { "wallet-saver": "Wallet Saver", "price-cutter": "Price Cutter", "special-offer": "Special Offer" };
@@ -356,7 +389,7 @@ const wooRows = products.map((p) => ({ ...p, ...(CURATED[p.slug] ?? {}) })).map(
   Brands: p.brand ? brandName[p.brand] : "",
   Tags: [...p.badges.map((b) => BADGE_TAG[b]), ...(p.department ? [{ women: "Womens", men: "Mens" }[p.department]] : [])].join(", "),
   // Photos stored under /products/ need uploading to the WordPress media library by hand.
-  Images: CURATED[p.slug] ? curatedImage(p.image) : (p.image ?? ""),
+  Images: (CURATED[p.slug]?.image.startsWith("unsplash:") ? curatedImage(CURATED[p.slug].image) : p.sourceImage) ?? "",
   "Attribute 1 name": p.size ? "Pack size" : p.sizes ? "Size" : "",
   "Attribute 1 value(s)": p.size ?? (p.sizes ? p.sizes.join(", ") : ""),
   "Attribute 1 visible": p.size || p.sizes ? 1 : "",

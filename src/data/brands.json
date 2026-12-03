@@ -4,7 +4,7 @@
     "name": "Periyar",
     "group": "food",
     "match": "\\bperiyar\\b",
-    "blurb": "Kerala matta rice, including long-grain vadi and short-grain unda.",
+    "blurb": "Matta rice in long-grain and short-grain varieties.",
     "logo": "/brands/periyar.webp",
     "main": true
   },
@@ -13,7 +13,7 @@
     "name": "Pavizham",
     "group": "food",
     "match": "\\bpavizha(m|h)?\\b",
-    "blurb": "Kerala rice, breakfast flours, spices and crunchy snacks.",
+    "blurb": "Rice, flours, spices and crunchy snacks.",
     "logo": "/brands/pavizham.webp",
     "main": true
   },
@@ -40,7 +40,7 @@
     "name": "Melam",
     "group": "food",
     "match": "\\bmelam\\b",
-    "blurb": "Ground spices for everyday Kerala cooking.",
+    "blurb": "Ground spices for everyday cooking.",
     "logo": null,
     "main": true
   },
@@ -49,7 +49,7 @@
     "name": "Saras",
     "group": "food",
     "match": "\\bsaras\\b",
-    "blurb": "Kerala spices, masalas and rice.",
+    "blurb": "Spices, masalas and rice.",
     "logo": null,
     "main": true
   },
@@ -58,7 +58,7 @@
     "name": "Thekkans",
     "group": "food",
     "match": "\\bthekkans\\b",
-    "blurb": "Frozen Kerala favourites, sweets, snacks and store-cupboard basics.",
+    "blurb": "Frozen favourites, sweets, snacks and store-cupboard basics.",
     "logo": null,
     "main": true
   },
@@ -67,7 +67,7 @@
     "name": "Kayal",
     "group": "food",
     "match": "\\bkayal\\b",
-    "blurb": "Kerala snacks, flours, jaggery and earthenware.",
+    "blurb": "Snacks, flours, jaggery and earthenware.",
     "logo": null,
     "main": true
   },
@@ -76,7 +76,7 @@
     "name": "Maria's",
     "group": "food",
     "match": "\\b(marias|mariyas|mariysa)\\b",
-    "blurb": "Kerala pickles, masalas, squashes and preserves.",
+    "blurb": "Pickles, masalas, squashes and preserves.",
     "logo": null,
     "main": true
   },
@@ -103,7 +103,7 @@
     "name": "Mallu's Choice",
     "group": "food",
     "match": "\\bmallus choice\\b",
-    "blurb": "Coconut oil for Kerala cooking.",
+    "blurb": "Coconut oil for cooking.",
     "logo": null,
     "main": false
   },
@@ -121,7 +121,7 @@
     "name": "Saro",
     "group": "food",
     "match": "\\bsaro\\b",
-    "blurb": "Frozen porotta, tapioca and Kerala snacks.",
+    "blurb": "Frozen flatbreads, tapioca and snacks.",
     "logo": null,
     "main": false
   },

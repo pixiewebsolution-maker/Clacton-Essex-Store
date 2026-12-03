@@ -2,7 +2,8 @@
 
 On 30 November 2026, the project team said they have permission to use the brands' images. Keep each brand's
 written permission on file. **Check that it covers the Flipkart photo below**, which came from a marketplace
-listing, not the brand. Brand images should only be used for genuine products the shop sells.
+listing, not the brand. The Sreeram Micro product page now uses the shop's own photo, but the kitchen banners still
+use the Flipkart one. Brand images should only be used for genuine products the shop sells.
 
 ## Supplied by the shop
 
@@ -10,9 +11,16 @@ listing, not the brand. Brand images should only be used for genuine products th
 | --- | --- |
 | `public/products/footwear-*.webp` (18 styles) | The shop's footwear flyers, with the backgrounds, prices and size marks removed. Each was matched to the sheet by brand, style number and colour. |
 | `public/brands/nexo.webp`, `kasilas.webp`, `helixo.webp`, `ebaxo.webp` | Logos cropped from the same flyers (backgrounds removed from Nexo and Helixo) |
+| `public/products/cm-plum-cake`, `bakemill-plum-cake`, `thekkans-halwa-black`, `thekkans-laddu`, `haldirams-rasgulla`, `haldirams-gulab-jamun`, `trs-cashew`, `ginni-almonds` | The shop's own photos from its previous store.link site (December 2026). The two plum cakes were cut out of their backgrounds, and the cut-outs are in `banners/products/` too. **The Bakemill photo is cropped from a phone screenshot of another trader's page (angeltraders.store.link), so it's small. Replace it with a photo of the shop's own box.** The halwa and laddu packs have a "Special £2.69" sticker printed on them, so their product pages say the printed price may differ. |
+| `public/products/shop/*` (25 photos) | The shop's own photos from its previous store.link site (December 2026), used on the product pages for packs where they show the pack the shop sells. Each is resized and saved as WebP, and the sultana photo is cropped to remove a box in the background. The Aashirvaad photo shows the 10kg pack, the moong photo shows one pack and the idli cooker photo shows the 6-plate box, so those products say so. The Parle-G pack has a "Special price £1.99" sticker, which matches the shop's price. The Sreeram boxes show Indian MRP labels. |
+| `public/products/all/*` (about 660 photos) | The shop's own photos from its previous store.link website, saved by `npm run photos` on 3 December 2026 and named after each product. Every product without hand-checked details uses its photo from here. The footwear photos are the shop's studio shots. Two photos couldn't be downloaded (Kayal meenchatti and STL compartment plates). |
+| `banners/products/fw-*`, `preethi-prime`, `kitchen-essentials-cooker`, `nolta-biryani-pot`, `mothers-chapathi`, `kayal-unniyappam`, `mother-bird-mango`, `mallus-coconut-oil` | Cut out from the shop's photos above for the banners. The cooker and biryani pot are shown in their boxes. |
 | `public/brand/*` | The shop's logo. `clacton-logo.png` is the full logo with its background removed. `clacton-horse.png` is the whole horse from the same artwork. The browser icon uses it too. |
 
 ## Pack and product photos (`public/products/`)
+
+Many product pages now use the shop's own photos from `public/products/shop/` instead. The files below are still
+used for the other products, and for the banners and category pictures.
 
 | Files | Source | Check |
 | --- | --- | --- |
@@ -32,6 +40,10 @@ listing, not the brand. Brand images should only be used for genuine products th
 | `periyar-long`, `periyar-unda` | periyarrice.com | Shows 5kg. The products are 10kg. |
 | `brahmins-*` | brahminsfoods.com | Pack designs and sizes may differ. Its `/product/` page redirected to spam when checked, so don't link to it. |
 | `tilda-pure` | tilda.com (India site) | Shows 1kg. The product is 10kg. |
+| `tilda-easy-cook` | tilda.com (UK site) | Easy Cook Long Grain 10kg, which matches. White background removed. |
+| `ajmi-kaima` | ajmifoods.com | Kaima (Jeerakasala) Rice. Shows 2kg. The product is 20kg. |
+| `ajmi-matta` | ajmifoods.com | Matta Vadi Rice. Shows 5kg. The product is 10kg. |
+| `badshah-basmati` | veetee.com (Veetee Rice Ltd, Badshah's UK owner) | Basmati 10kg. The shop confirmed on 2 December 2026 that its Badshah rice is Veetee's. |
 | `parle-g` | parleproducts.com | Low resolution. Its site rules don't allow automated access to its image folders, so ask Parle for a larger file. |
 | `preethi-popular` | shop.preethi.in | Check the model and colour |
 | `sreeram-micro` | **Flipkart marketplace listing** | **Replace it with a photo from Sreeram or the shop.** Sreeram's website only shows a "Launching Soon" page. |
@@ -45,7 +57,7 @@ moment because none of its products are online.
 
 Sreeram, TRS and Mallu's Choice are shown as text because no official logo was found.
 
-## Fish and seafood
+## Fish and meat
 
 | Use | Source | Licence |
 | --- | --- | --- |
@@ -53,6 +65,24 @@ Sreeram, TRS and Mallu's Choice are shown as text because no official logo was f
 | `public/photos/sardines.webp` (Indian oil sardine) | [Sannidhishetty, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Indian_oil_sardine_(Sardinella_longiceps).jpg) | CC0 |
 | `public/photos/tuna.webp` | [Unsplash](https://unsplash.com/photos/chef-preparing-fresh-tuna-steaks-on-a-wooden-board-WF4NYEkN8HQ) | Unsplash License |
 | `public/photos/prawns.webp` | Unsplash, `photo-1578069744397-2f3942a02a7b` | Check the licence on its Unsplash page |
+| `public/photos/beef.webp` (diced beef, cropped) | ["Raw meat cutting board", rawpixel](https://www.rawpixel.com/image/6037435/photo-image-public-domain-food-free) | CC0 |
+
+No photo is used for buffalo, wild boar or mutton yet, because the free photos found showed a different meat.
+
+## Pulses and pantry
+
+These are loose-food photos, not pack photos. The Pulses & Dals and Pantry Staples pictures use them so they don't
+show only Heera packs. All are CC0 from Wikimedia Commons, so no credit is needed. Each file is cropped and resized.
+
+| Use | Source |
+| --- | --- |
+| `public/photos/red-lentils.webp` | [Red lentils (1).jpg, Fumikas Sagisavas](https://commons.wikimedia.org/wiki/File:Red_lentils_(1).jpg) |
+| `public/photos/chickpeas.webp` | [Chickpeas🫘.jpg, Fumikas Sagisavas](https://commons.wikimedia.org/wiki/File:Chickpeas%F0%9F%AB%98.jpg) |
+| `public/photos/toor-dal.webp` (split pigeon peas) | [Split pigeon peas.jpg, BaluBFA12](https://commons.wikimedia.org/wiki/File:Split_pigeon_peas.jpg) |
+| `public/photos/mung-beans.webp` | [Mung beans (dried marketed).jpg, David E Mead](https://commons.wikimedia.org/wiki/File:Mung_beans_(dried_marketed).jpg) |
+| `public/photos/cashews.webp` | [CASHEW NUTS.jpg, Ranjithkumar Murugesan](https://commons.wikimedia.org/wiki/File:CASHEW_NUTS.jpg) |
+| `public/photos/raisins.webp` | [Raisins 04.jpg, Shams948](https://commons.wikimedia.org/wiki/File:Raisins_04.jpg). These are dark raisins. The shop's sultanas are golden. |
+| `public/photos/cinnamon.webp` | [Cinnamon sticks (1).jpg, Fumikas Sagisavas](https://commons.wikimedia.org/wiki/File:Cinnamon_sticks_(1).jpg) |
 
 ## Older category images (`public/categories/`)
 
@@ -69,13 +99,16 @@ The banners, category pictures and large photos were made for this project using
   shadow around the base was removed too. The two Ajmi pickles and the Ajmi chilli powder use larger versions of
   the same ajmifoods.com photos. **The permission checks above apply to these pictures too, including the Flipkart
   and Pride Agencies photos.**
-- **Rooms, stone blocks, light and shadows:** drawn in 3D for this project, without any stock photos.
+- **Rooms, tiles, worktops, fairy lights, stone blocks, light and shadows:** drawn in 3D for this project, without
+  any stock photos or AI images.
+- **Christmas tree, Santa, presents and snow:** drawn as vector art for this project in `banners/christmas.mjs`.
+  No clip art, stock images or AI images were used.
 
 ## Other photos
 
-The remaining photos come from Unsplash. Check each photo's licence before
-launch. TRS lentils, Pavizham banana chips and Mallu's Choice coconut oil still use stock photos because no
-official pack photo was found. Their product pages say the photo doesn't show the pack.
+The remaining photos come from Unsplash. Check each photo's licence before launch. TRS lentils, Pavizham banana
+chips and Mallu's Choice coconut oil now use the shop's own photos, so no product page uses a stock photo instead
+of its pack.
 
 ## Not used
 

@@ -16,7 +16,7 @@ function safeEqual(a: string, b: string) {
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-const ALLOWED = /^(products|categories|brands|posts|product:[\w-]+|post:[\w-]+)$/;
+const ALLOWED = /^(products|categories|brands|posts|settings|product:[\w-]+|post:[\w-]+)$/;
 
 export async function POST(request: NextRequest) {
   const raw = await request.text();

@@ -111,6 +111,69 @@
   }
 }
 
+/* Brand logos slide across and loop. Pointing at them, or using the keyboard inside, pauses them. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  padding-block: 1rem 2.5rem; /* room for card shadows */
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* The main banner zooms in very slowly while it's showing */
+.hero-zoom {
+  animation: hero-zoom 7s ease-out forwards;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+/* Effects tied to scrolling, for browsers that support them. Others just show the page normally. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--color-brand-500);
+    transform-origin: left;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  /* Large photos drift slightly as they pass, so they feel deeper */
+  .scroll-drift {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+  @keyframes drift {
+    from { transform: scale(1.1) translateY(-3%); }
+    to { transform: scale(1.1) translateY(3%); }
+  }
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
@@ -218,6 +281,73 @@ h2 {
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * Christmas theme (src/lib/season.ts). Only used while <html data-season="christmas">.
+ * ------------------------------------------------------------------------- */
+[data-season="christmas"] {
+  --color-festive: #a3202b;
+  --color-festive-dark: #7d1620;
+  --color-gold: #e3b04b;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px currentColor); }
+  50% { opacity: 0.45; filter: none; }
+}
+.xmas-bulb {
+  color: inherit;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, -12vh, 0); }
+  to { transform: translate3d(var(--drift, 0), 110vh, 0); }
+}
+.xmas-snow span {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #dbe8f1 60%, rgb(190 212 228 / 0.6));
+  box-shadow: 0 0 4px rgb(150 180 200 / 0.45);
+  opacity: 0.85;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* A small tree after section headings */
+[data-season="christmas"] .section-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.72em;
+  margin-left: 0.3em;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'><rect x='17' y='39' width='6' height='7' rx='1' fill='%237a4a2a'/><path d='M20 6 31 20h-5l8 10h-6l8 10H4l8-10H6l8-10H9z' fill='%231f7a4c'/><path d='M20 6 31 20h-5l8 10h-6l8 10H20z' fill='%2317643d'/><circle cx='16' cy='19' r='1.8' fill='%23e8b54a'/><circle cx='24' cy='24' r='1.8' fill='%23d4313d'/><circle cx='13' cy='30' r='1.8' fill='%23e8b54a'/><circle cx='27' cy='33' r='1.8' fill='%23d4313d'/><circle cx='19' cy='36' r='1.8' fill='%23e8b54a'/><path d='m20 0 1.8 3.7 4 .5-3 2.8.8 4L20 9l-3.6 2 .8-4-3-2.8 4-.5z' fill='%23f0c24f'/></svg>") no-repeat center / contain;
+}
+
+/* Tiny flakes on the "Christmas starts here" tiles */
+.xmas-tile-snow {
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 0 1px, transparent 1.5px);
+  background-size: 46px 46px, 29px 29px;
+  background-position: 0 0, 13px 17px;
+}
+
+/* Festive announcement bar: deep berry red with a few slow flakes */
+.xmas-bar {
+  background:
+    radial-gradient(circle at 8% 30%, rgb(255 255 255 / 0.18) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 23% 70%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 41% 25%, rgb(255 255 255 / 0.16) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 63% 65%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 79% 35%, rgb(255 255 255 / 0.18) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 94% 70%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.5px),
+    linear-gradient(90deg, var(--color-festive-dark), var(--color-festive) 50%, var(--color-festive-dark));
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -227,6 +357,28 @@ h2 {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Stop everything that moves by itself */
+  .marquee-track,
+  .hero-zoom,
+  .scroll-drift,
+  .scroll-progress {
+    animation: none !important;
+    transform: none !important;
+  }
+  /* Keep the lights lit and the snow out of the way */
+  .xmas-bulb {
+    animation: none !important;
+  }
+  .xmas-snow {
+    display: none;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee-group:last-child {
+    display: none;
   }
   [data-reveal],
   .hero-copy-static > * {

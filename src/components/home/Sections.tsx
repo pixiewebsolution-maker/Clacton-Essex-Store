@@ -64,10 +64,19 @@ export function BrandSection({ brands }: { brands: Brand[] }) {
   return (
     <section className="container-x pt-20 sm:pt-28">
       <SectionHeading title="Shop by brand" href="/brands" linkLabel="See all brands" />
-      <Reveal stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6">
-        {list.map((b) => (
-          <BrandTile key={b.slug} brand={b} />
-        ))}
+      {/* The list is shown twice so it can loop without a gap. The copy is hidden from screen readers and keyboards. */}
+      <Reveal className="marquee -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="marquee-group" aria-hidden={copy === 1 || undefined} inert={copy === 1}>
+              {list.map((b) => (
+                <li key={b.slug} className="w-40 shrink-0 sm:w-48">
+                  <BrandTile brand={b} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </Reveal>
     </section>
   );
