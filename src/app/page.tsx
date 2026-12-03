@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getHomeBanners } from "@/lib/home-banners";
 import { getBrands, getCategories, getPosts, getProducts } from "@/lib/catalog";
+import { getDailyFreshProducts } from "@/lib/daily-fresh";
 import { site } from "@/lib/site";
 import { ChristmasShop } from "@/components/home/ChristmasShop";
 import { ChristmasTreatsSection } from "@/components/home/ChristmasTreats";
@@ -39,7 +40,7 @@ export default async function HomePage() {
     getProducts({ category: "kitchenware", inStock: true, perPage: 6 }),
     getProducts({ category: "footwear", inStock: true, perPage: 10 }),
     getProducts({ category: "footwear", inStock: true, sort: "price-asc", perPage: 1 }),
-    getProducts({ category: "daily-fresh", inStock: true, perPage: 10 }),
+    getDailyFreshProducts(),
     getPosts(3),
     ...TABS.map((t) => getProducts({ category: t.slug, inStock: true, perPage: 10 })),
   ]);
@@ -61,7 +62,7 @@ export default async function HomePage() {
       <Suspense>
         <ChristmasTreatsSection />
       </Suspense>
-      <ProductRailSection title="Daily fresh" href="/category/daily-fresh" linkLabel="Shop daily fresh" products={fresh.items} />
+      <ProductRailSection title="Daily fresh" href="/category/breakfast" linkLabel="Shop breakfast" products={fresh} />
       <Suspense>
         <EnjoySoonSection />
       </Suspense>

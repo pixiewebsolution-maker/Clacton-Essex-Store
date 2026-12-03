@@ -41,7 +41,11 @@ const samples: Record<string, ProductDates | undefined> = process.env.NODE_ENV =
 
 type SheetProduct = Omit<Product, "dates"> & { bestBefore: string | null };
 
+/** The categories shown on the site. Products in other sheet categories (frozen, household) aren't listed. */
+const SHOWN = new Set(["rice", "atta-flours", "breakfast", "spices-masalas", "pulses-dals", "snacks-sweets", "pickles", "oil-ghee", "pantry", "fish-meat", "kitchenware", "footwear"]);
+
 const products: Product[] = (data.products as SheetProduct[]).flatMap(({ bestBefore, ...sheet }) => {
+  if (!SHOWN.has(sheet.categories[0])) return [];
   const sample = samples[sheet.slug];
   const p: Product = { ...sheet, dates: sample ? { ...sample, sample: true } : bestBefore ? { bestBefore } : undefined };
   const c = curated.get(p.slug);

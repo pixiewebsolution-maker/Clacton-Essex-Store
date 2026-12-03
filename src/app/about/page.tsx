@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: Wheat, title: "Asian groceries", text: "Store-cupboard staples, snacks and sweets to stock the kitchen." },
-  { icon: CookingPot, title: "Cookware and appliances", text: "Pots, pans and appliances for everyday cooking." },
-  { icon: Footprints, title: "Everyday footwear", text: "Comfortable styles in a choice of colours and sizes." },
+  { icon: Wheat, title: "Asian groceries", text: "Everyday staples and favourite treats, all under one roof." },
+  { icon: CookingPot, title: "Cookware and appliances", text: "Practical kit for the way you cook at home." },
+  { icon: Footprints, title: "Everyday footwear", text: "Comfortable styles to see you through the week." },
   { icon: MapPin, title: "Based in Clacton", text: `Find us at ${site.address.line1}, ${site.address.city}, or order online.` },
 ];
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="container-x pt-14">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="text-[36px] leading-[1.05] text-balance sm:text-[48px]">Your local Asian store in Clacton</h2>
+            <h2 className="text-[36px] leading-[1.05] text-balance sm:text-[48px]">Your local Asian store in Clacton-on-Sea</h2>
             <p className="mt-6 text-[20px] leading-relaxed text-muted">
               {site.legalName} brings together Asian groceries, cookware, kitchen appliances and footwear under one roof. From
               everyday staples to treats for the weekend, there&apos;s something for every kitchen.

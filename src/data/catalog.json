@@ -13,16 +13,10 @@
    "count": 17
   },
   {
-   "slug": "daily-fresh",
-   "name": "Daily Fresh",
-   "description": "Chapathis, batters and chilled fish for the week ahead.",
-   "count": 5
-  },
-  {
    "slug": "breakfast",
    "name": "Breakfast & Ready Mixes",
    "description": "Ready mixes and flours that make the morning easy.",
-   "count": 74
+   "count": 78
   },
   {
    "slug": "spices-masalas",
@@ -7986,7 +7980,7 @@
    "price": 2.75,
    "regularPrice": null,
    "categories": [
-    "daily-fresh"
+    "breakfast"
    ],
    "brand": null,
    "image": "/products/all/dosa-batter-mix-anna-900g.webp",
@@ -8008,7 +8002,7 @@
    "price": 5.2,
    "regularPrice": null,
    "categories": [
-    "daily-fresh"
+    "breakfast"
    ],
    "brand": null,
    "image": "/products/all/dosa-batter-mix-anna-900g-x2.webp",
@@ -16741,8 +16735,7 @@
    "price": 14.99,
    "regularPrice": null,
    "categories": [
-    "fish-meat",
-    "daily-fresh"
+    "fish-meat"
    ],
    "brand": null,
    "image": null,
@@ -17006,7 +16999,7 @@
    "price": 2.75,
    "regularPrice": null,
    "categories": [
-    "daily-fresh"
+    "breakfast"
    ],
    "brand": null,
    "image": "/products/all/mothers-fresh-whole-wheat-atta-chapathi10-pcs.webp",
@@ -17028,7 +17021,7 @@
    "price": 5.5,
    "regularPrice": null,
    "categories": [
-    "daily-fresh"
+    "breakfast"
    ],
    "brand": null,
    "image": "/products/all/mothers-fresh-whole-wheat-atta-chapathi-2x-10-pcs.webp",

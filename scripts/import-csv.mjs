@@ -34,22 +34,21 @@ const { data: rows } = Papa.parse(raw, { header: true, skipEmptyLines: true });
 /* Categories                                                          */
 /* ------------------------------------------------------------------ */
 export const CATEGORIES = [
-  { slug: "rice", name: "Rice", description: "Everyday grains and special-occasion rice, from family-size sacks to smaller packs." },
-  { slug: "atta-flours", name: "Atta & Flours", description: "Flours for breads, batters and baking, fine to coarse." },
-  { slug: "daily-fresh", name: "Daily Fresh", description: "Chapathis, batters and chilled fish for the week ahead." },
-  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Ready mixes and flours that make the morning easy." },
-  { slug: "spices-masalas", name: "Spices & Masalas", description: "Whole spices, ground powders and blends for every dish." },
-  { slug: "pulses-dals", name: "Pulses & Dals", description: "Lentils, beans and peas for hearty, everyday cooking." },
+  { slug: "rice", name: "Rice", description: "From everyday staples to special occasions." },
+  { slug: "atta-flours", name: "Atta & Flours", description: "For breads, batters and baking." },
+  { slug: "breakfast", name: "Breakfast & Ready Mixes", description: "Quick, hearty starts to the day." },
+  { slug: "spices-masalas", name: "Spices & Masalas", description: "Everything for the spice tin." },
+  { slug: "pulses-dals", name: "Pulses & Dals", description: "Hearty staples for everyday cooking." },
   { slug: "snacks-sweets", name: "Snacks & Sweets", description: "Something for every craving, sweet or savoury." },
-  { slug: "pickles", name: "Pickles", description: "Tangy, spicy and full of flavour, ready to serve." },
-  { slug: "oil-ghee", name: "Oil & Ghee", description: "Oils and ghee for frying, tempering and finishing." },
-  { slug: "pantry", name: "Pantry Staples", description: "Store-cupboard essentials to keep the kitchen stocked." },
+  { slug: "pickles", name: "Pickles", description: "Tangy, spicy and full of flavour." },
+  { slug: "oil-ghee", name: "Oil & Ghee", description: "For frying, tempering and finishing." },
+  { slug: "pantry", name: "Pantry Staples", description: "Store-cupboard essentials to keep you stocked." },
   { slug: "fresh-vegetables", name: "Fresh Vegetables", description: "A small, changing selection. Ask us what's in today." },
-  { slug: "fish-meat", name: "Fish & Meat", description: "Chilled and frozen fish, seafood and meat for the week's cooking." },
+  { slug: "fish-meat", name: "Fish & Meat", description: "Chilled and frozen, ready for the week's cooking." },
   { slug: "frozen", name: "Frozen Foods", description: "Freezer favourites, from flatbreads to ready meals." },
-  { slug: "kitchenware", name: "Kitchen & Appliances", description: "Cookers, pots, pans and appliances for everyday cooking." },
+  { slug: "kitchenware", name: "Kitchen & Appliances", description: "Everything you need to cook with confidence." },
   { slug: "household", name: "Household & Personal Care", description: "Personal care and everyday essentials for the home." },
-  { slug: "footwear", name: "Footwear", description: "Comfortable sandals and everyday shoes in styles to suit every step." },
+  { slug: "footwear", name: "Footwear", description: "Comfortable styles for every day." },
 ];
 
 const DIRECT = {
@@ -115,7 +114,7 @@ function tidyFootwear(name) {
   return colour ? `${m[1]} ${m[2]}, ${colour}` : `${m[1]} ${m[2]}`;
 }
 
-/** Fresh chapathis, batters and chilled fish, also listed under Daily Fresh. */
+/** Fresh chapathis, batters and chilled fish. */
 function isDailyFresh(rawCat, name) {
   const key = rawCat.toLowerCase().replace(/\s+/g, " ").trim();
   return key === "fresh chapathi" || key === "chiller fresh fish" || /\bbatter\b/i.test(name) || /fresh.*chapat/i.test(name);
@@ -328,8 +327,8 @@ rows.forEach((r, i) => {
     name: tidyFootwear(cleaned.name.replace(/^(br|bramins|bhramins)\s+/i, "Brahmins ")),
     price,
     regularPrice,
-    // Chapathis and batters live under Daily Fresh. Chilled fish stays under Fish & Meat too.
-    categories: fresh ? (category === "fish-meat" ? ["fish-meat", "daily-fresh"] : ["daily-fresh"]) : [category],
+    // Chapathis and batters sit with breakfast. The home page's "Daily fresh" section picks them out.
+    categories: fresh && category !== "fish-meat" ? ["breakfast"] : [category],
     brand: BRANDS.find((b) => b.re.test(rawName))?.slug ?? null,
     image: fs.existsSync(path.join(ROOT, "public", photo)) ? photo : null,
     sourceImage: /^https?:\/\//.test(thumb) ? thumb : null,

@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const GROUPS: { group: BrandGroup; title: string; text: string }[] = [
-  { group: "food", title: "Food brands", text: "Rice, breakfast mixes, spices, snacks and everyday essentials." },
-  { group: "kitchen", title: "Kitchen and appliance brands", text: "Mixer grinders, steamers, pressure cookers and cookware." },
-  { group: "footwear", title: "Footwear brands", text: "Sandals and comfortable shoes for everyday wear." },
+  { group: "food", title: "Food brands", text: "The names you know for everyday cooking." },
+  { group: "kitchen", title: "Kitchen and appliance brands", text: "Familiar names for cooking at home." },
+  { group: "footwear", title: "Footwear brands", text: "Comfortable styles from the brands you know." },
 ];
 
 export default async function BrandsPage() {
@@ -25,7 +25,7 @@ export default async function BrandsPage() {
       <PageHeader
         crumbs={[{ label: "Brands" }]}
         title="Shop by brand"
-        description="Find the food, kitchen and footwear brands you know."
+        description="Your favourite names, all in one place."
         banner="page-brands"
       />
 

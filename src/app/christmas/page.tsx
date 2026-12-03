@@ -6,7 +6,7 @@ import { getChristmasProducts } from "@/lib/christmas";
 
 export const metadata: Metadata = {
   title: "Christmas treats",
-  description: "Plum cakes, sweets and nuts for the festive table, with gifts for family and friends.",
+  description: "Sweet things and festive favourites for the Christmas table.",
 };
 
 export default async function ChristmasPage() {
@@ -16,7 +16,7 @@ export default async function ChristmasPage() {
       <PageHeader
         crumbs={[{ label: "Christmas treats" }]}
         title="Christmas treats"
-        description="Treats for the festive table, from rich plum cakes to sweets and nuts."
+        description="Sweet things and festive favourites for the table."
         banner="page-christmas"
       />
       <section className="container-x pt-10">

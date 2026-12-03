@@ -54,8 +54,12 @@ link for each product. Otherwise it reads the older sheet export.
 `npm run import:csv` again so the catalogue uses them. The WooCommerce import file includes the photo links too, so
 WooCommerce can fetch the photos while the old website is still online.
 
-**Daily Fresh** lists the fresh chapathis, batters and chilled fish trays. The importer puts products there from the
-sheet's "Fresh Chapathi" and "Chiller Fresh Fish" categories, and any product with "batter" in its name.
+The site shows 12 categories: rice, atta and flours, breakfast, spices, pulses, snacks and sweets, pickles, oil and
+ghee, pantry, fish and meat, kitchen, and footwear. Products in the sheet's other categories (frozen and household)
+aren't listed. The list is `SHOWN` in `src/lib/local-catalog.ts`.
+
+The home page's **Daily fresh** section shows the products in `src/data/daily-fresh.json` (the fresh chapathis and
+batter), which are listed under Breakfast.
 
 ## Brands
 

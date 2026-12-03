@@ -9,7 +9,6 @@ import {
   Footprints,
   Carrot,
   Package,
-  Sandwich,
   ShoppingBasket,
   Snowflake,
   SprayCan,
@@ -30,7 +29,6 @@ interface CategoryMeta {
 const META: Record<string, CategoryMeta> = {
   rice: { icon: Wheat },
   "atta-flours": { icon: Wheat },
-  "daily-fresh": { icon: Sandwich },
   breakfast: { icon: Croissant },
   "spices-masalas": { icon: Flame },
   "pulses-dals": { icon: Bean },

@@ -107,7 +107,7 @@ export default function WholesalePage(props: PageProps<"/wholesale">) {
       <PageHeader
         crumbs={[{ label: "Wholesale" }]}
         title="Wholesale accounts"
-        description="Bulk discounts on selected products for approved business customers."
+        description="Bulk savings on selected products for approved businesses."
         banner="page-wholesale"
       />
 

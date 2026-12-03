@@ -44,7 +44,7 @@ export default function DealsPage(props: PageProps<"/deals">) {
       <PageHeader
         crumbs={[{ label: "Offers" }]}
         title="Current offers"
-        description="Current price cuts, Wallet Savers and multi-buys, while stocks last."
+        description="Savings across the shop, while stocks last."
         banner="page-offers"
       />
       <section className="container-x pt-10">

@@ -15,7 +15,7 @@ export default async function RecipesPage() {
   const posts = await getPosts(24);
   return (
     <>
-      <PageHeader crumbs={[{ label: "Recipes" }]} title="Recipes" description="Dishes to cook at home, with everything you need in one place." banner="page-recipes" />
+      <PageHeader crumbs={[{ label: "Recipes" }]} title="Recipes" description="Ideas and inspiration for your kitchen." banner="page-recipes" />
       <section className="container-x pt-10">
         {posts.length ? (
           <Reveal stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

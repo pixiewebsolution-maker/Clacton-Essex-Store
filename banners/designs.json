@@ -16,7 +16,7 @@
       "until": "2026-12-25",
       "href": "/christmas",
       "title": "Plum cakes for Christmas",
-      "text": "Rich, fruity cakes and sweet treats for the festive table",
+      "text": "Rich, fruity and made for sharing",
       "cta": "Shop Christmas treats",
       "products": [
         {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
@@ -34,7 +34,7 @@
       "backdrop": "pine",
       "room": "festive",
       "title": "Christmas treats",
-      "text": "Treats for the festive table, from plum cakes to sweets and nuts",
+      "text": "Sweet things for the festive table",
       "products": [
         {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
         {"name": "bakemill-plum-cake", "h": 0.7, "gap": 0.1}
@@ -54,7 +54,7 @@
       "until": "2026-12-25",
       "href": "/deals",
       "title": "Festive savings",
-      "text": "Price cuts and Wallet Savers across the shop, while stocks last",
+      "text": "Seasonal prices across the shop, while stocks last",
       "cta": "Shop offers",
       "products": [
         {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
@@ -77,7 +77,7 @@
       "until": "2026-12-25",
       "href": "/category/kitchenware",
       "title": "Gifts for the kitchen",
-      "text": "Cookers, pots and appliances for every kind of cook",
+      "text": "Thoughtful presents for keen cooks",
       "cta": "Shop kitchen gifts",
       "products": [
         {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
@@ -99,7 +99,7 @@
       "room": "kitchen",
       "href": "/category/kitchenware",
       "title": "Cooking made simple",
-      "text": "Pressure cookers, pots and appliances for every kitchen",
+      "text": "Everything you need to cook with confidence",
       "cta": "Shop kitchen",
       "products": [
         {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
@@ -122,7 +122,7 @@
       "href": "/category/footwear",
       "scene": "float",
       "title": "Footwear for every day",
-      "text": "Cushioned sandals and easy slip-ons in styles to suit every step",
+      "text": "Comfortable styles to see you through the week",
       "cta": "Shop footwear",
       "products": [
         {"name": "fw-nexo-6501-grey", "h": 0.56, "at": [0.2, 0.5]},
@@ -143,7 +143,7 @@
       "room": "pantry",
       "href": "/category/rice",
       "title": "Rice for every table",
-      "text": "Everyday grains and special-occasion rice, all in one place",
+      "text": "From everyday staples to special occasions",
       "cta": "Shop rice",
       "products": [
         {"name": "tilda-easy-cook", "h": 0.82, "up": 0.06},
@@ -166,7 +166,7 @@
       "room": "pantry",
       "href": "/category/breakfast",
       "title": "Breakfast made easy",
-      "text": "Ready mixes and flours for a quick, hearty start",
+      "text": "Quick, hearty starts to the day",
       "cta": "Shop breakfast",
       "products": [
         {"name": "ajmi-puttu", "h": 0.74},
@@ -188,7 +188,7 @@
       "href": "/category/fish-meat",
       "scene": "plates",
       "title": "Fish, seafood and meat",
-      "text": "Chilled and frozen, ready for the week's cooking",
+      "text": "Ready for the week's cooking",
       "cta": "Shop fish and meat",
       "products": [
         {"name": "prawns", "h": 0.68, "at": [0.25, 0.4]},
@@ -213,7 +213,7 @@
       "until": "2026-12-25",
       "href": "/category/breakfast",
       "title": "Make something sweet this Christmas",
-      "text": "Dessert mixes and pure butter ghee for festive treats",
+      "text": "Festive desserts start here",
       "cta": "Shop dessert mixes",
       "products": [
         {"name": "brahmins-palada", "h": 0.74},
@@ -232,7 +232,7 @@
       "room": "pantry",
       "href": "/category/spices-masalas",
       "title": "Spices for every dish",
-      "text": "Whole, ground and blended, everything for the spice tin",
+      "text": "Build flavour, one pinch at a time",
       "cta": "Shop spices",
       "products": [
         {"name": "brahmins-rasam", "h": 0.72},
@@ -270,7 +270,7 @@
       "backdrop": "forest",
       "room": "pantry",
       "title": "Current offers",
-      "text": "Price cuts, Wallet Savers and multi-buys, while stocks last",
+      "text": "Savings across the shop, while stocks last",
       "products": [
         {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
         {"name": "brahmins-puttu", "h": 0.8, "up": 0.12, "gap": 0.1},
@@ -289,7 +289,7 @@
       "backdrop": "stone",
       "room": "pantry",
       "title": "Shop by brand",
-      "text": "Food, kitchen and footwear brands, all in one place",
+      "text": "Your favourite names, all in one place",
       "products": [
         {"name": "periyar-unda", "h": 0.84},
         {"name": "preethi-popular", "h": 0.82, "up": 0.16, "gap": 0.04, "block": 1.02},
@@ -309,7 +309,7 @@
       "backdrop": "forest",
       "room": "pantry",
       "title": "Wholesale accounts",
-      "text": "Bulk discounts on selected products for approved businesses",
+      "text": "Bulk savings for approved businesses",
       "products": [
         {"name": "periyar-long", "h": 0.86, "up": 0.06},
         {"name": "tilda-easy-cook", "h": 0.8, "up": 0.14, "gap": 0.08},
@@ -329,7 +329,7 @@
       "backdrop": "sage",
       "room": "pantry",
       "title": "Contact and delivery",
-      "text": "Call, message or email us about a product or your order",
+      "text": "Here to help with products and orders",
       "products": [
         {"name": "cutout-puttu-kudam", "h": 0.9, "up": 0.06},
         {"name": "tilda-pure", "h": 0.74, "up": 0.14, "gap": 0.1},
@@ -349,7 +349,7 @@
       "backdrop": "mist",
       "room": "pantry",
       "title": "Recipes",
-      "text": "Dishes to cook at home, with everything you need in one place",
+      "text": "Ideas and inspiration for your kitchen",
       "products": [
         {"name": "ajmi-chilli", "h": 0.7},
         {"name": "palat-coconut-oil", "h": 0.82, "up": 0.14, "gap": 0.14},
@@ -369,7 +369,7 @@
       "backdrop": "sage",
       "room": "pantry",
       "title": "About our shop",
-      "text": "Asian groceries, kitchenware and footwear in Clacton",
+      "text": "Your local Asian store in Clacton-on-Sea",
       "products": [
         {"name": "periyar-unda", "h": 0.84},
         {"name": "preethi-popular", "h": 0.82, "up": 0.16, "gap": 0.04, "block": 1.02},
@@ -389,7 +389,7 @@
       "backdrop": "sage",
       "room": "kitchen",
       "title": "Kitchen & Appliances",
-      "text": "Cookers, pots, pans and appliances for everyday cooking",
+      "text": "Everything you need to cook with confidence",
       "products": [
         {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
         {"name": "kitchen-essentials-cooker", "h": 0.6, "up": 0.12, "gap": 0.05},
@@ -420,7 +420,7 @@
       "room": "counter",
       "scene": "plates",
       "title": "Fish & Meat",
-      "text": "Chilled and frozen fish, seafood and meat",
+      "text": "Chilled and frozen, ready for the week's cooking",
       "products": [
         {"name": "prawns", "h": 0.68, "at": [0.25, 0.4]},
         {"name": "beef", "h": 0.46, "at": [0.58, 0.27], "zoom": 120, "pos": "45% 45%"},
@@ -486,7 +486,7 @@
       "backdrop": "forest",
       "room": "pantry",
       "title": "Rice",
-      "text": "Everyday grains and special-occasion rice, all in one place",
+      "text": "From everyday staples to special occasions",
       "products": [
         {"name": "tilda-easy-cook", "h": 0.82, "up": 0.06},
         {"name": "badshah-basmati", "h": 0.8, "up": 0.14, "gap": 0.08},
@@ -517,7 +517,7 @@
       "backdrop": "stone",
       "room": "pantry",
       "title": "Atta & Flours",
-      "text": "Flours for breads, batters and baking",
+      "text": "For breads, batters and baking",
       "products": [
         {"name": "aashirvaad-atta", "h": 0.82, "up": 0.08},
         {"name": "ajmi-atta", "h": 0.8, "gap": 0.1}
@@ -537,7 +537,7 @@
       "backdrop": "mist",
       "room": "pantry",
       "title": "Breakfast & Ready Mixes",
-      "text": "Ready mixes and flours that make the morning easy",
+      "text": "Quick, hearty starts to the day",
       "products": [
         {"name": "ajmi-puttu", "h": 0.74},
         {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
@@ -566,7 +566,7 @@
       "backdrop": "sage",
       "room": "pantry",
       "title": "Spices & Masalas",
-      "text": "Whole, ground and blended spices for every dish",
+      "text": "Everything for the spice tin",
       "products": [
         {"name": "brahmins-rasam", "h": 0.72},
         {"name": "ajmi-chilli", "h": 0.84, "up": 0.16, "gap": 0.16}
@@ -593,7 +593,7 @@
       "room": "counter",
       "scene": "plates",
       "title": "Pulses & Dals",
-      "text": "Lentils, beans and peas for hearty cooking",
+      "text": "Hearty staples for everyday cooking",
       "products": [
         {"name": "red-lentils", "h": 0.68, "at": [0.25, 0.4]},
         {"name": "toor-dal", "h": 0.48, "at": [0.58, 0.27]},
@@ -706,7 +706,7 @@
       "room": "counter",
       "scene": "plates",
       "title": "Pantry Staples",
-      "text": "Store-cupboard essentials to keep the kitchen stocked",
+      "text": "Store-cupboard essentials to keep you stocked",
       "products": [
         {"name": "cashews", "h": 0.7, "at": [0.26, 0.45]},
         {"name": "cinnamon", "h": 0.52, "at": [0.62, 0.3]},
@@ -1037,46 +1037,6 @@
         {"name": "preethi-popular", "h": 0.8, "up": 0.16, "gap": 0.0, "block": 1.0},
         {"name": "brahmins-appam", "h": 0.56, "gap": 0.02}
       ]
-    },
-    "category-daily-fresh": {
-      "kind": "page",
-      "backdrop": "sage",
-      "room": "kitchen",
-      "title": "Daily Fresh",
-      "text": "Chapathis, batters and chilled fish for the week ahead",
-      "products": [
-        {"name": "mothers-chapathi", "h": 0.8, "up": 0.08}
-      ],
-      "phone": {
-        "products": [
-          {"name": "mothers-chapathi", "h": 0.78, "up": 0.06}
-        ]
-      }
-    },
-    "tile-daily-fresh": {
-      "kind": "tile",
-      "backdrop": "sage",
-      "room": "kitchen",
-      "products": [
-        {"name": "mothers-chapathi", "h": 0.78, "up": 0.06}
-      ]
-    },
-    "home-fresh": {
-      "kind": "home",
-      "backdrop": "sage",
-      "room": "kitchen",
-      "href": "/category/daily-fresh",
-      "title": "Daily fresh",
-      "text": "Soft chapathis, ready batters and chilled fish",
-      "cta": "Shop daily fresh",
-      "products": [
-        {"name": "mothers-chapathi", "h": 0.8, "up": 0.08}
-      ],
-      "phone": {
-        "products": [
-          {"name": "mothers-chapathi", "h": 0.78, "up": 0.06}
-        ]
-      }
     }
   }
 }

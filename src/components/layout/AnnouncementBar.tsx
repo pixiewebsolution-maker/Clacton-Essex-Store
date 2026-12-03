@@ -15,7 +15,7 @@ export function AnnouncementBar({ christmas = false }: { christmas?: boolean }) 
         {christmas ? (
           <Link href="/christmas" className="hidden items-center gap-2 hover:underline md:flex">
             <ChristmasTree className="h-5 w-4" />
-            Christmas treats are in. Shop plum cakes, sweets and gifts
+            Christmas treats are here. Shop the festive range
           </Link>
         ) : (
           <span className="hidden items-center gap-2 md:flex">

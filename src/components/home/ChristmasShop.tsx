@@ -8,14 +8,14 @@ import { Reveal } from "@/components/ui/Reveal";
 const TILES = [
   {
     title: "Christmas treats",
-    text: "Plum cakes, sweets and nuts",
+    text: "Sweet things for the festive table",
     href: "/christmas",
     image: "/products/cm-plum-cake.webp",
     tone: "bg-[#8e1b26]",
   },
   {
     title: "Gifts for the kitchen",
-    text: "Cookers, pots and appliances",
+    text: "Thoughtful presents for keen cooks",
     href: "/category/kitchenware",
     image: "/products/preethi-popular.webp",
     tone: "bg-brand-700",
@@ -29,7 +29,7 @@ const TILES = [
   },
   {
     title: "Festive savings",
-    text: "Price cuts across the shop",
+    text: "Seasonal prices across the shop",
     href: "/deals",
     image: null,
     tone: "bg-brand-900",
@@ -46,7 +46,7 @@ export async function ChristmasShop() {
           <h2 id="christmas-shop-heading" className="section-title text-[32px] leading-[1.1] text-balance sm:text-[46px]">
             Christmas starts here
           </h2>
-          <p className="mt-3 max-w-xl text-lg text-muted">Treats for the table and gifts for everyone, all in one place.</p>
+          <p className="mt-3 max-w-xl text-lg text-muted">Festive favourites and thoughtful gifts, all in one place.</p>
         </div>
       </div>
       <Reveal stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

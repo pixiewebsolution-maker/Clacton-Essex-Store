@@ -5,7 +5,6 @@
     "home-christmas-gifts",
     "home-kitchen",
     "home-footwear",
-    "home-fresh",
     "home-rice",
     "home-breakfast",
     "home-fish"
@@ -17,33 +16,33 @@
   "banners": {
     "home-kitchen": {
       "href": "/category/kitchenware",
-      "alt": "Cooking made simple. Pressure cookers, pots and appliances for every kitchen. Shop kitchen",
-      "wide": "/banners/home-kitchen-wide-e546b9fd.webp",
-      "phone": "/banners/home-kitchen-phone-6579e48d.webp"
+      "alt": "Cooking made simple. Everything you need to cook with confidence. Shop kitchen",
+      "wide": "/banners/home-kitchen-wide-7729c617.webp",
+      "phone": "/banners/home-kitchen-phone-41ee8f58.webp"
     },
     "home-footwear": {
       "href": "/category/footwear",
-      "alt": "Footwear for every day. Cushioned sandals and easy slip-ons in styles to suit every step. Shop footwear",
-      "wide": "/banners/home-footwear-wide-805a98e0.webp",
-      "phone": "/banners/home-footwear-phone-44c263e4.webp"
+      "alt": "Footwear for every day. Comfortable styles to see you through the week. Shop footwear",
+      "wide": "/banners/home-footwear-wide-b188b335.webp",
+      "phone": "/banners/home-footwear-phone-bc8b8bed.webp"
     },
     "home-rice": {
       "href": "/category/rice",
-      "alt": "Rice for every table. Everyday grains and special-occasion rice, all in one place. Shop rice",
-      "wide": "/banners/home-rice-wide-c890a60c.webp",
-      "phone": "/banners/home-rice-phone-7f138234.webp"
+      "alt": "Rice for every table. From everyday staples to special occasions. Shop rice",
+      "wide": "/banners/home-rice-wide-63ef7f91.webp",
+      "phone": "/banners/home-rice-phone-7b20540c.webp"
     },
     "home-breakfast": {
       "href": "/category/breakfast",
-      "alt": "Breakfast made easy. Ready mixes and flours for a quick, hearty start. Shop breakfast",
-      "wide": "/banners/home-breakfast-wide-63a99c28.webp",
-      "phone": "/banners/home-breakfast-phone-5ff25258.webp"
+      "alt": "Breakfast made easy. Quick, hearty starts to the day. Shop breakfast",
+      "wide": "/banners/home-breakfast-wide-313d2f18.webp",
+      "phone": "/banners/home-breakfast-phone-4217a8f2.webp"
     },
     "home-fish": {
       "href": "/category/fish-meat",
-      "alt": "Fish, seafood and meat. Chilled and frozen, ready for the week's cooking. Shop fish and meat",
-      "wide": "/banners/home-fish-wide-886dd99c.webp",
-      "phone": "/banners/home-fish-phone-c4627549.webp"
+      "alt": "Fish, seafood and meat. Ready for the week's cooking. Shop fish and meat",
+      "wide": "/banners/home-fish-wide-0418b504.webp",
+      "phone": "/banners/home-fish-phone-f3306531.webp"
     },
     "page-shop": {
       "alt": "Shop all products. Groceries, kitchenware and footwear, all in one place",
@@ -51,39 +50,39 @@
       "phone": "/banners/page-shop-phone-4f1b3be6.webp"
     },
     "page-offers": {
-      "alt": "Current offers. Price cuts, Wallet Savers and multi-buys, while stocks last",
-      "wide": "/banners/page-offers-wide-5e07d82d.webp",
-      "phone": "/banners/page-offers-phone-1023d372.webp"
+      "alt": "Current offers. Savings across the shop, while stocks last",
+      "wide": "/banners/page-offers-wide-ab217551.webp",
+      "phone": "/banners/page-offers-phone-aa9397e9.webp"
     },
     "page-brands": {
-      "alt": "Shop by brand. Food, kitchen and footwear brands, all in one place",
-      "wide": "/banners/page-brands-wide-ef7cb7d3.webp",
-      "phone": "/banners/page-brands-phone-76792f66.webp"
+      "alt": "Shop by brand. Your favourite names, all in one place",
+      "wide": "/banners/page-brands-wide-a74497fe.webp",
+      "phone": "/banners/page-brands-phone-ed9082b8.webp"
     },
     "page-wholesale": {
-      "alt": "Wholesale accounts. Bulk discounts on selected products for approved businesses",
-      "wide": "/banners/page-wholesale-wide-62b42e5d.webp",
-      "phone": "/banners/page-wholesale-phone-c7c7857e.webp"
+      "alt": "Wholesale accounts. Bulk savings for approved businesses",
+      "wide": "/banners/page-wholesale-wide-d568d99f.webp",
+      "phone": "/banners/page-wholesale-phone-41221935.webp"
     },
     "page-contact": {
-      "alt": "Contact and delivery. Call, message or email us about a product or your order",
-      "wide": "/banners/page-contact-wide-b83eaa90.webp",
-      "phone": "/banners/page-contact-phone-c2ef3403.webp"
+      "alt": "Contact and delivery. Here to help with products and orders",
+      "wide": "/banners/page-contact-wide-4a8179ed.webp",
+      "phone": "/banners/page-contact-phone-d4bf7294.webp"
     },
     "page-recipes": {
-      "alt": "Recipes. Dishes to cook at home, with everything you need in one place",
-      "wide": "/banners/page-recipes-wide-e91da986.webp",
-      "phone": "/banners/page-recipes-phone-bd6697bc.webp"
+      "alt": "Recipes. Ideas and inspiration for your kitchen",
+      "wide": "/banners/page-recipes-wide-a15bc336.webp",
+      "phone": "/banners/page-recipes-phone-63ea1e2d.webp"
     },
     "page-about": {
-      "alt": "About our shop. Asian groceries, kitchenware and footwear in Clacton",
-      "wide": "/banners/page-about-wide-046e8f54.webp",
-      "phone": "/banners/page-about-phone-011a55e8.webp"
+      "alt": "About our shop. Your local Asian store in Clacton-on-Sea",
+      "wide": "/banners/page-about-wide-86793dd8.webp",
+      "phone": "/banners/page-about-phone-576a6572.webp"
     },
     "category-kitchenware": {
-      "alt": "Kitchen & Appliances. Cookers, pots, pans and appliances for everyday cooking",
-      "wide": "/banners/category-kitchenware-wide-a67b873b.webp",
-      "phone": "/banners/category-kitchenware-phone-2c6d1587.webp"
+      "alt": "Kitchen & Appliances. Everything you need to cook with confidence",
+      "wide": "/banners/category-kitchenware-wide-0b9a1598.webp",
+      "phone": "/banners/category-kitchenware-phone-b96eea04.webp"
     },
     "category-footwear": {
       "alt": "Footwear. Comfortable styles for every day",
@@ -91,29 +90,29 @@
       "phone": "/banners/category-footwear-phone-c63c72f0.webp"
     },
     "category-rice": {
-      "alt": "Rice. Everyday grains and special-occasion rice, all in one place",
-      "wide": "/banners/category-rice-wide-f7f896b3.webp",
-      "phone": "/banners/category-rice-phone-df775344.webp"
+      "alt": "Rice. From everyday staples to special occasions",
+      "wide": "/banners/category-rice-wide-01f8b441.webp",
+      "phone": "/banners/category-rice-phone-5fdb828e.webp"
     },
     "category-atta-flours": {
-      "alt": "Atta & Flours. Flours for breads, batters and baking",
-      "wide": "/banners/category-atta-flours-wide-1a28dd53.webp",
-      "phone": "/banners/category-atta-flours-phone-39342cbd.webp"
+      "alt": "Atta & Flours. For breads, batters and baking",
+      "wide": "/banners/category-atta-flours-wide-b9cb90f3.webp",
+      "phone": "/banners/category-atta-flours-phone-6173bc0e.webp"
     },
     "category-breakfast": {
-      "alt": "Breakfast & Ready Mixes. Ready mixes and flours that make the morning easy",
-      "wide": "/banners/category-breakfast-wide-41af209b.webp",
-      "phone": "/banners/category-breakfast-phone-67813013.webp"
+      "alt": "Breakfast & Ready Mixes. Quick, hearty starts to the day",
+      "wide": "/banners/category-breakfast-wide-3de35c91.webp",
+      "phone": "/banners/category-breakfast-phone-6a8c289d.webp"
     },
     "category-spices-masalas": {
-      "alt": "Spices & Masalas. Whole, ground and blended spices for every dish",
-      "wide": "/banners/category-spices-masalas-wide-7269dbf5.webp",
-      "phone": "/banners/category-spices-masalas-phone-18887458.webp"
+      "alt": "Spices & Masalas. Everything for the spice tin",
+      "wide": "/banners/category-spices-masalas-wide-46e8a426.webp",
+      "phone": "/banners/category-spices-masalas-phone-b2efc49a.webp"
     },
     "category-pulses-dals": {
-      "alt": "Pulses & Dals. Lentils, beans and peas for hearty cooking",
-      "wide": "/banners/category-pulses-dals-wide-1b0faf36.webp",
-      "phone": "/banners/category-pulses-dals-phone-25915704.webp"
+      "alt": "Pulses & Dals. Hearty staples for everyday cooking",
+      "wide": "/banners/category-pulses-dals-wide-c20d9f3e.webp",
+      "phone": "/banners/category-pulses-dals-phone-167f9fec.webp"
     },
     "category-snacks-sweets": {
       "alt": "Snacks & Sweets. Something for every craving, sweet or savoury",
@@ -131,9 +130,9 @@
       "phone": "/banners/category-oil-ghee-phone-de1262aa.webp"
     },
     "category-pantry": {
-      "alt": "Pantry Staples. Store-cupboard essentials to keep the kitchen stocked",
-      "wide": "/banners/category-pantry-wide-a8bcca89.webp",
-      "phone": "/banners/category-pantry-phone-d33f7e1a.webp"
+      "alt": "Pantry Staples. Store-cupboard essentials to keep you stocked",
+      "wide": "/banners/category-pantry-wide-88dc2dac.webp",
+      "phone": "/banners/category-pantry-phone-ac45e789.webp"
     },
     "brand-periyar": {
       "alt": "Periyar. Matta rice in long and short grain",
@@ -227,62 +226,51 @@
     },
     "home-promo": {
       "href": "/category/spices-masalas",
-      "alt": "Spices for every dish. Whole, ground and blended, everything for the spice tin. Shop spices",
-      "wide": "/banners/home-promo-wide-81eea549.webp",
-      "phone": "/banners/home-promo-phone-ad5e2118.webp"
+      "alt": "Spices for every dish. Build flavour, one pinch at a time. Shop spices",
+      "wide": "/banners/home-promo-wide-7fb1b36b.webp",
+      "phone": "/banners/home-promo-phone-1b0cc413.webp"
     },
     "home-christmas-offers": {
       "href": "/deals",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Festive savings. Price cuts and Wallet Savers across the shop, while stocks last. Shop offers",
-      "wide": "/banners/home-christmas-offers-wide-bd207a72.webp",
-      "phone": "/banners/home-christmas-offers-phone-b6e33ece.webp"
+      "alt": "Festive savings. Seasonal prices across the shop, while stocks last. Shop offers",
+      "wide": "/banners/home-christmas-offers-wide-00db96be.webp",
+      "phone": "/banners/home-christmas-offers-phone-1d0f641b.webp"
     },
     "home-christmas-gifts": {
       "href": "/category/kitchenware",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Gifts for the kitchen. Cookers, pots and appliances for every kind of cook. Shop kitchen gifts",
-      "wide": "/banners/home-christmas-gifts-wide-99da5c45.webp",
-      "phone": "/banners/home-christmas-gifts-phone-b2f12ebe.webp"
+      "alt": "Gifts for the kitchen. Thoughtful presents for keen cooks. Shop kitchen gifts",
+      "wide": "/banners/home-christmas-gifts-wide-21d0cf70.webp",
+      "phone": "/banners/home-christmas-gifts-phone-9a983b1c.webp"
     },
     "home-promo-christmas": {
       "href": "/category/breakfast",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Make something sweet this Christmas. Dessert mixes and pure butter ghee for festive treats. Shop dessert mixes",
-      "wide": "/banners/home-promo-christmas-wide-769a178a.webp",
-      "phone": "/banners/home-promo-christmas-phone-cc12d312.webp"
+      "alt": "Make something sweet this Christmas. Festive desserts start here. Shop dessert mixes",
+      "wide": "/banners/home-promo-christmas-wide-b927e3a1.webp",
+      "phone": "/banners/home-promo-christmas-phone-417cdaa2.webp"
     },
     "category-fish-meat": {
-      "alt": "Fish & Meat. Chilled and frozen fish, seafood and meat",
-      "wide": "/banners/category-fish-meat-wide-fa98e682.webp",
-      "phone": "/banners/category-fish-meat-phone-b1fc2e20.webp"
+      "alt": "Fish & Meat. Chilled and frozen, ready for the week's cooking",
+      "wide": "/banners/category-fish-meat-wide-b6344592.webp",
+      "phone": "/banners/category-fish-meat-phone-50ac6877.webp"
     },
     "home-christmas-cakes": {
       "href": "/christmas",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Plum cakes for Christmas. Rich, fruity cakes and sweet treats for the festive table. Shop Christmas treats",
-      "wide": "/banners/home-christmas-cakes-wide-d409bdf9.webp",
-      "phone": "/banners/home-christmas-cakes-phone-a3b48878.webp"
+      "alt": "Plum cakes for Christmas. Rich, fruity and made for sharing. Shop Christmas treats",
+      "wide": "/banners/home-christmas-cakes-wide-bdba5e12.webp",
+      "phone": "/banners/home-christmas-cakes-phone-1a121034.webp"
     },
     "page-christmas": {
-      "alt": "Christmas treats. Treats for the festive table, from plum cakes to sweets and nuts",
-      "wide": "/banners/page-christmas-wide-c5bb75a0.webp",
-      "phone": "/banners/page-christmas-phone-93f7a6fc.webp"
-    },
-    "category-daily-fresh": {
-      "alt": "Daily Fresh. Chapathis, batters and chilled fish for the week ahead",
-      "wide": "/banners/category-daily-fresh-wide-ac528073.webp",
-      "phone": "/banners/category-daily-fresh-phone-47ab2f3e.webp"
-    },
-    "home-fresh": {
-      "href": "/category/daily-fresh",
-      "alt": "Daily fresh. Soft chapathis, ready batters and chilled fish. Shop daily fresh",
-      "wide": "/banners/home-fresh-wide-c2f5ce31.webp",
-      "phone": "/banners/home-fresh-phone-0853bb59.webp"
+      "alt": "Christmas treats. Sweet things for the festive table",
+      "wide": "/banners/page-christmas-wide-e1ab4720.webp",
+      "phone": "/banners/page-christmas-phone-956d1be3.webp"
     }
   }
 }

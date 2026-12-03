@@ -73,7 +73,7 @@ export function FootwearShowcase({ products, from }: { products: Product[]; from
             <h2 id="footwear-heading" className="text-[34px] leading-[1.08] text-balance sm:text-[52px]">
               Footwear for every day
             </h2>
-            <p className="mt-5 max-w-md text-lg text-muted">Cushioned sandals and easy slip-ons, in styles to suit every step.</p>
+            <p className="mt-5 max-w-md text-lg text-muted">Comfortable styles to see you through the week.</p>
             {from !== null && <p className="mt-5 text-2xl font-bold">From {formatPrice(from)}</p>}
             <Link href="/category/footwear" className="btn-primary mt-7">
               Shop footwear

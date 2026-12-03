@@ -18,7 +18,7 @@ export async function EnjoySoonSection() {
           <h2 id="enjoy-soon-heading" className="text-[34px] leading-[1.08] text-balance sm:text-[46px]">
             Enjoy soon
           </h2>
-          <p className="mt-4 max-w-md text-lg text-muted">Great picks for your next few meals. Each one shows its date, so it&apos;s easy to plan.</p>
+          <p className="mt-4 max-w-md text-lg text-muted">Good choices for the next few days. Each one shows its date, so planning is easy.</p>
           <Link href="/shop?soon=1" className="btn-primary mt-7">
             {total > items.length ? `See all ${total} picks` : "See these picks"}
           </Link>
