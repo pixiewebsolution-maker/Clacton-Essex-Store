@@ -46,7 +46,6 @@ const HOME_BRANDS = [
   "brahmins",
   "ajmi",
   "palat",
-  "heera",
   "aashirvaad",
   "tilda",
   "preethi",

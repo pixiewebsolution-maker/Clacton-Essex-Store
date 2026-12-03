@@ -100,9 +100,51 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
    `src/data/pictures.json`.
 4. Remove that picture from `banners/designs.json`. Otherwise, `npm run banners` will replace yours.
 
+**Poster style**
+
+Every banner and picture except the `feature-about` photo and `backdrop` is made in the style of the shop's printed
+posters, which are kept in `banners/reference/` as the model.
+
+Home banners, promos and the large `feature-*` pictures are full posters, packed like the printed ones:
+
+- the shop's badge and a script sign-off
+- the products standing large in the scene
+- a headline plate with a script line, and a ribbon underneath
+- a row of four features
+- a band with "We deliver wholesale & retail", the WhatsApp number and, on wide banners, the address
+
+Category, page and brand banners are lighter: a script line, a headline and a ribbon on the scene. Category
+pictures (tiles) show only the products in the scene.
+
+| Setting | What it does |
+| --- | --- |
+| `poster` | The scene behind the products, from `posterScenes`: `xmas-red`, `xmas-gold`, `xmas-kitchen`, `rice`, `breakfast`, `kitchen`, `footwear`, `fish`, `pantry`, `sweets` or `spices` |
+| `kicker` | The short script line above the headline |
+| `title` | The headline |
+| `text` | The words on the ribbon. Keep them to one short line. |
+| `cta` | The button on wide home banners |
+| `features` | Full posters only: four `[icon, first line, second line]` items, with icon names from [Lucide](https://lucide.dev/icons). Without it, the poster shows the shop's services. `false` hides the row. |
+| `burst` | Full posters only: a star with a price. `{"from": "footwear"}` shows the lowest in-stock price in that category, read from `src/data/catalog.json`, so it's always real. `match` limits it to product names containing those words. |
+| `signoff` | Full posters only: the script line beside the badge. Defaults to "Freshness. Quality. Always." from the shop's posters. |
+| `products` | `name`, `h` (how tall it is compared with the others) and, on full posters, `gap` (a negative number overlaps the product before it) |
+| `phone` | A different set of products for the phone version |
+
+Each scene in `posterScenes` has its colours (`theme`, from `banners/poster.mjs`) and, for the wide and phone
+pictures, where the table is (`table`, from the top). Full posters move the scene so its table meets the
+products. The lighter banners use `area` (from the left) for the part of the table the products may use, and
+`"layout": "centre"` puts their words in the middle at the top.
+
+The scenes in `banners/scenes/` were made with Figma's image generator and contain no products or words. The
+product photos and the words are added on top, so pack labels are never redrawn. To add a scene, save a wide picture
+(about 2.3 times as wide as it is tall) as `<name>-wide.webp` and a 4:5 picture as `<name>-phone.webp`, with a calm
+area for the words and an empty table for the products. Then add it to `posterScenes`.
+
+The phone number, address and delivery threshold come from `shop` in `scripts/build-banners.mjs`. Rebuild the
+banners if any of them changes.
+
 **Change one of our designs**
 
-1. Edit its text, backdrop or products in `banners/designs.json`.
+1. Edit its text, backdrop or products in `banners/designs.json`. The settings below are for the older studio style.
 
    | Setting | What it does |
    | --- | --- |

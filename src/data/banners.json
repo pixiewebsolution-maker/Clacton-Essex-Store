@@ -16,208 +16,208 @@
   "banners": {
     "home-kitchen": {
       "href": "/category/kitchenware",
-      "alt": "Cooking made simple. Everything you need to cook with confidence. Shop kitchen",
-      "wide": "/banners/home-kitchen-wide-7729c617.webp",
-      "phone": "/banners/home-kitchen-phone-41ee8f58.webp"
+      "alt": "Kitchen and cookware. Built for everyday cooking. Shop kitchen",
+      "wide": "/banners/home-kitchen-wide-e397ccf4.webp",
+      "phone": "/banners/home-kitchen-phone-873e5c97.webp"
     },
     "home-footwear": {
       "href": "/category/footwear",
-      "alt": "Footwear for every day. Comfortable styles to see you through the week. Shop footwear",
-      "wide": "/banners/home-footwear-wide-b188b335.webp",
-      "phone": "/banners/home-footwear-phone-bc8b8bed.webp"
+      "alt": "Footwear for every day. Comfortable styles, chosen for quality. Shop footwear",
+      "wide": "/banners/home-footwear-wide-959c054c.webp",
+      "phone": "/banners/home-footwear-phone-ba5ef176.webp"
     },
     "home-rice": {
       "href": "/category/rice",
-      "alt": "Rice for every table. From everyday staples to special occasions. Shop rice",
-      "wide": "/banners/home-rice-wide-63ef7f91.webp",
-      "phone": "/banners/home-rice-phone-7b20540c.webp"
+      "alt": "Rice for every table. Premium rice for every occasion. Shop rice",
+      "wide": "/banners/home-rice-wide-79052a5f.webp",
+      "phone": "/banners/home-rice-phone-85cf9a78.webp"
     },
     "home-breakfast": {
       "href": "/category/breakfast",
-      "alt": "Breakfast made easy. Quick, hearty starts to the day. Shop breakfast",
-      "wide": "/banners/home-breakfast-wide-313d2f18.webp",
-      "phone": "/banners/home-breakfast-phone-4217a8f2.webp"
+      "alt": "Fresh and ready to cook. Breakfast favourites for busy days. Shop breakfast",
+      "wide": "/banners/home-breakfast-wide-06b2afa7.webp",
+      "phone": "/banners/home-breakfast-phone-96ef6f74.webp"
     },
     "home-fish": {
       "href": "/category/fish-meat",
-      "alt": "Fish, seafood and meat. Ready for the week's cooking. Shop fish and meat",
-      "wide": "/banners/home-fish-wide-0418b504.webp",
-      "phone": "/banners/home-fish-phone-f3306531.webp"
+      "alt": "Fish, seafood and meat. Quality cuts for the week's cooking. Shop fish and meat",
+      "wide": "/banners/home-fish-wide-03ba70b9.webp",
+      "phone": "/banners/home-fish-phone-15c8c8ca.webp"
     },
     "page-shop": {
-      "alt": "Shop all products. Groceries, kitchenware and footwear, all in one place",
-      "wide": "/banners/page-shop-wide-4ed5fc6a.webp",
-      "phone": "/banners/page-shop-phone-4f1b3be6.webp"
+      "alt": "Shop all products. Groceries, kitchenware and footwear",
+      "wide": "/banners/page-shop-wide-36d7ab41.webp",
+      "phone": "/banners/page-shop-phone-09839c71.webp"
     },
     "page-offers": {
       "alt": "Current offers. Savings across the shop, while stocks last",
-      "wide": "/banners/page-offers-wide-ab217551.webp",
-      "phone": "/banners/page-offers-phone-aa9397e9.webp"
+      "wide": "/banners/page-offers-wide-d1cbfca3.webp",
+      "phone": "/banners/page-offers-phone-8c7eea77.webp"
     },
     "page-brands": {
-      "alt": "Shop by brand. Your favourite names, all in one place",
-      "wide": "/banners/page-brands-wide-a74497fe.webp",
-      "phone": "/banners/page-brands-phone-ed9082b8.webp"
+      "alt": "Shop by brand. The names you know, all in one place",
+      "wide": "/banners/page-brands-wide-ab3f4b10.webp",
+      "phone": "/banners/page-brands-phone-885b0144.webp"
     },
     "page-wholesale": {
       "alt": "Wholesale accounts. Bulk savings for approved businesses",
-      "wide": "/banners/page-wholesale-wide-d568d99f.webp",
-      "phone": "/banners/page-wholesale-phone-41221935.webp"
+      "wide": "/banners/page-wholesale-wide-a820b888.webp",
+      "phone": "/banners/page-wholesale-phone-346ac458.webp"
     },
     "page-contact": {
-      "alt": "Contact and delivery. Here to help with products and orders",
-      "wide": "/banners/page-contact-wide-4a8179ed.webp",
-      "phone": "/banners/page-contact-phone-d4bf7294.webp"
+      "alt": "Contact and delivery. Help with products, orders and delivery",
+      "wide": "/banners/page-contact-wide-d7621557.webp",
+      "phone": "/banners/page-contact-phone-66931fcb.webp"
     },
     "page-recipes": {
       "alt": "Recipes. Ideas and inspiration for your kitchen",
-      "wide": "/banners/page-recipes-wide-a15bc336.webp",
-      "phone": "/banners/page-recipes-phone-63ea1e2d.webp"
+      "wide": "/banners/page-recipes-wide-20ef97a3.webp",
+      "phone": "/banners/page-recipes-phone-0c15ed2b.webp"
     },
     "page-about": {
       "alt": "About our shop. Your local Asian store in Clacton-on-Sea",
-      "wide": "/banners/page-about-wide-86793dd8.webp",
-      "phone": "/banners/page-about-phone-576a6572.webp"
+      "wide": "/banners/page-about-wide-36c29eeb.webp",
+      "phone": "/banners/page-about-phone-79e62f66.webp"
     },
     "category-kitchenware": {
-      "alt": "Kitchen & Appliances. Everything you need to cook with confidence",
-      "wide": "/banners/category-kitchenware-wide-0b9a1598.webp",
-      "phone": "/banners/category-kitchenware-phone-b96eea04.webp"
+      "alt": "Kitchen & Appliances. Appliances and cookware built for everyday cooking",
+      "wide": "/banners/category-kitchenware-wide-1facff5a.webp",
+      "phone": "/banners/category-kitchenware-phone-57adb8a3.webp"
     },
     "category-footwear": {
       "alt": "Footwear. Comfortable styles for every day",
-      "wide": "/banners/category-footwear-wide-7d90a0da.webp",
-      "phone": "/banners/category-footwear-phone-c63c72f0.webp"
+      "wide": "/banners/category-footwear-wide-9b699dd1.webp",
+      "phone": "/banners/category-footwear-phone-a7b2287e.webp"
     },
     "category-rice": {
       "alt": "Rice. From everyday staples to special occasions",
-      "wide": "/banners/category-rice-wide-01f8b441.webp",
-      "phone": "/banners/category-rice-phone-5fdb828e.webp"
+      "wide": "/banners/category-rice-wide-a8fe69fa.webp",
+      "phone": "/banners/category-rice-phone-152f9013.webp"
     },
     "category-atta-flours": {
       "alt": "Atta & Flours. For breads, batters and baking",
-      "wide": "/banners/category-atta-flours-wide-b9cb90f3.webp",
-      "phone": "/banners/category-atta-flours-phone-6173bc0e.webp"
+      "wide": "/banners/category-atta-flours-wide-c5fe49ee.webp",
+      "phone": "/banners/category-atta-flours-phone-da181ba9.webp"
     },
     "category-breakfast": {
       "alt": "Breakfast & Ready Mixes. Quick, hearty starts to the day",
-      "wide": "/banners/category-breakfast-wide-3de35c91.webp",
-      "phone": "/banners/category-breakfast-phone-6a8c289d.webp"
+      "wide": "/banners/category-breakfast-wide-ad795964.webp",
+      "phone": "/banners/category-breakfast-phone-88623997.webp"
     },
     "category-spices-masalas": {
       "alt": "Spices & Masalas. Everything for the spice tin",
-      "wide": "/banners/category-spices-masalas-wide-46e8a426.webp",
-      "phone": "/banners/category-spices-masalas-phone-b2efc49a.webp"
+      "wide": "/banners/category-spices-masalas-wide-670146bf.webp",
+      "phone": "/banners/category-spices-masalas-phone-98307fa7.webp"
     },
     "category-pulses-dals": {
-      "alt": "Pulses & Dals. Hearty staples for everyday cooking",
-      "wide": "/banners/category-pulses-dals-wide-c20d9f3e.webp",
-      "phone": "/banners/category-pulses-dals-phone-167f9fec.webp"
+      "alt": "Pulses & Dals. Staples for everyday cooking",
+      "wide": "/banners/category-pulses-dals-wide-b3cfe924.webp",
+      "phone": "/banners/category-pulses-dals-phone-7133a44a.webp"
     },
     "category-snacks-sweets": {
       "alt": "Snacks & Sweets. Something for every craving, sweet or savoury",
-      "wide": "/banners/category-snacks-sweets-wide-0611aab4.webp",
-      "phone": "/banners/category-snacks-sweets-phone-55848d54.webp"
+      "wide": "/banners/category-snacks-sweets-wide-ad8a6e3c.webp",
+      "phone": "/banners/category-snacks-sweets-phone-76026e57.webp"
     },
     "category-pickles": {
-      "alt": "Pickles. Tangy, spicy and full of flavour",
-      "wide": "/banners/category-pickles-wide-dd993071.webp",
-      "phone": "/banners/category-pickles-phone-e4532d51.webp"
+      "alt": "Pickles. Tangy, spicy and made for every meal",
+      "wide": "/banners/category-pickles-wide-5a7faec4.webp",
+      "phone": "/banners/category-pickles-phone-78435d42.webp"
     },
     "category-oil-ghee": {
       "alt": "Oil & Ghee. For frying, tempering and finishing",
-      "wide": "/banners/category-oil-ghee-wide-f5a8584b.webp",
-      "phone": "/banners/category-oil-ghee-phone-de1262aa.webp"
+      "wide": "/banners/category-oil-ghee-wide-eeb4f10d.webp",
+      "phone": "/banners/category-oil-ghee-phone-02b651d3.webp"
     },
     "category-pantry": {
       "alt": "Pantry Staples. Store-cupboard essentials to keep you stocked",
-      "wide": "/banners/category-pantry-wide-88dc2dac.webp",
-      "phone": "/banners/category-pantry-phone-ac45e789.webp"
+      "wide": "/banners/category-pantry-wide-170e5354.webp",
+      "phone": "/banners/category-pantry-phone-f70d84d2.webp"
     },
     "brand-periyar": {
       "alt": "Periyar. Matta rice in long and short grain",
-      "wide": "/banners/brand-periyar-wide-70e83fd2.webp",
-      "phone": "/banners/brand-periyar-phone-e17a05d7.webp"
+      "wide": "/banners/brand-periyar-wide-978ad1e3.webp",
+      "phone": "/banners/brand-periyar-phone-bb6f14d3.webp"
     },
     "brand-pavizham": {
       "alt": "Pavizham. Rice, flours and crunchy snacks",
-      "wide": "/banners/brand-pavizham-wide-affee0a4.webp",
-      "phone": "/banners/brand-pavizham-phone-c6aed4b8.webp"
+      "wide": "/banners/brand-pavizham-wide-3fc8bda7.webp",
+      "phone": "/banners/brand-pavizham-phone-cbd6f379.webp"
     },
     "brand-brahmins": {
       "alt": "Brahmins. Breakfast powders, spices and payasam mixes",
-      "wide": "/banners/brand-brahmins-wide-282ee698.webp",
-      "phone": "/banners/brand-brahmins-phone-50d44579.webp"
+      "wide": "/banners/brand-brahmins-wide-03f05a38.webp",
+      "phone": "/banners/brand-brahmins-phone-5be5ee84.webp"
     },
     "brand-ajmi": {
       "alt": "Ajmi. Puttu podi, flours, spices and pickles",
-      "wide": "/banners/brand-ajmi-wide-ceafb175.webp",
-      "phone": "/banners/brand-ajmi-phone-df7e138d.webp"
+      "wide": "/banners/brand-ajmi-wide-e6cdcffb.webp",
+      "phone": "/banners/brand-ajmi-phone-040d301b.webp"
     },
     "brand-palat": {
       "alt": "Palat. Appam podi, pickles and coconut oil",
-      "wide": "/banners/brand-palat-wide-a42a8690.webp",
-      "phone": "/banners/brand-palat-phone-fc16ac50.webp"
+      "wide": "/banners/brand-palat-wide-76628bc8.webp",
+      "phone": "/banners/brand-palat-phone-40de048b.webp"
     },
     "brand-heera": {
       "alt": "Heera. Spices, pulses, flours, nuts and dried fruit",
-      "wide": "/banners/brand-heera-wide-4d70ce42.webp",
-      "phone": "/banners/brand-heera-phone-86d2fa89.webp"
+      "wide": "/banners/brand-heera-wide-91102fc2.webp",
+      "phone": "/banners/brand-heera-phone-64e1b315.webp"
     },
     "brand-aashirvaad": {
       "alt": "Aashirvaad. Wholewheat atta for chapatis",
-      "wide": "/banners/brand-aashirvaad-wide-61dcde8c.webp",
-      "phone": "/banners/brand-aashirvaad-phone-f8f4d178.webp"
+      "wide": "/banners/brand-aashirvaad-wide-264a851f.webp",
+      "phone": "/banners/brand-aashirvaad-phone-a2841eac.webp"
     },
     "brand-tilda": {
       "alt": "Tilda. Basmati rice",
-      "wide": "/banners/brand-tilda-wide-27b30bb6.webp",
-      "phone": "/banners/brand-tilda-phone-5ecb251a.webp"
+      "wide": "/banners/brand-tilda-wide-b4c62f73.webp",
+      "phone": "/banners/brand-tilda-phone-8d8e7d9d.webp"
     },
     "brand-khanum": {
       "alt": "Khanum. Pure butter ghee",
-      "wide": "/banners/brand-khanum-wide-51397e96.webp",
-      "phone": "/banners/brand-khanum-phone-17a1b184.webp"
+      "wide": "/banners/brand-khanum-wide-645700b2.webp",
+      "phone": "/banners/brand-khanum-phone-7317503c.webp"
     },
     "brand-parle": {
       "alt": "Parle. Parle-G biscuits",
-      "wide": "/banners/brand-parle-wide-cd9da27a.webp",
-      "phone": "/banners/brand-parle-phone-03611c82.webp"
+      "wide": "/banners/brand-parle-wide-3b5191eb.webp",
+      "phone": "/banners/brand-parle-phone-1f349277.webp"
     },
     "brand-sreeram": {
       "alt": "Sreeram. Stainless steel cookware",
-      "wide": "/banners/brand-sreeram-wide-70af6bc9.webp",
-      "phone": "/banners/brand-sreeram-phone-a53f95eb.webp"
+      "wide": "/banners/brand-sreeram-wide-a4ac68e4.webp",
+      "phone": "/banners/brand-sreeram-phone-93ee1496.webp"
     },
     "brand-preethi": {
       "alt": "Preethi. Mixer grinders",
-      "wide": "/banners/brand-preethi-wide-e4df88b0.webp",
-      "phone": "/banners/brand-preethi-phone-ddd2871e.webp"
+      "wide": "/banners/brand-preethi-wide-47d087be.webp",
+      "phone": "/banners/brand-preethi-phone-1daea4c4.webp"
     },
     "brand-nexo": {
       "alt": "Nexo. Sandals and everyday shoes",
-      "wide": "/banners/brand-nexo-wide-b76837e6.webp",
-      "phone": "/banners/brand-nexo-phone-d70aead9.webp"
+      "wide": "/banners/brand-nexo-wide-b035d50a.webp",
+      "phone": "/banners/brand-nexo-phone-b96f20a8.webp"
     },
     "brand-stylo": {
       "alt": "Stylo. Soft-cushion sandals",
-      "wide": "/banners/brand-stylo-wide-fec79cc7.webp",
-      "phone": "/banners/brand-stylo-phone-d3209233.webp"
+      "wide": "/banners/brand-stylo-wide-396e5d7c.webp",
+      "phone": "/banners/brand-stylo-phone-53a065d4.webp"
     },
     "brand-kasilas": {
       "alt": "Kasilas. Everyday sandals",
-      "wide": "/banners/brand-kasilas-wide-fb3fccb5.webp",
-      "phone": "/banners/brand-kasilas-phone-6bd53467.webp"
+      "wide": "/banners/brand-kasilas-wide-2a37a5c2.webp",
+      "phone": "/banners/brand-kasilas-phone-91b4d4f7.webp"
     },
     "brand-helixo": {
       "alt": "Helixo. Slim-strap sandals",
-      "wide": "/banners/brand-helixo-wide-bfe6019c.webp",
-      "phone": "/banners/brand-helixo-phone-55c70dfe.webp"
+      "wide": "/banners/brand-helixo-wide-48ca0af3.webp",
+      "phone": "/banners/brand-helixo-phone-c78695ea.webp"
     },
     "brand-ebaxo": {
       "alt": "Ebaxo. Slip-on sandals",
-      "wide": "/banners/brand-ebaxo-wide-de018d73.webp",
-      "phone": "/banners/brand-ebaxo-phone-7b2032c7.webp"
+      "wide": "/banners/brand-ebaxo-wide-b7ad23ac.webp",
+      "phone": "/banners/brand-ebaxo-phone-ce9802d8.webp"
     },
     "backdrop": {
       "alt": "",
@@ -227,50 +227,50 @@
     "home-promo": {
       "href": "/category/spices-masalas",
       "alt": "Spices for every dish. Build flavour, one pinch at a time. Shop spices",
-      "wide": "/banners/home-promo-wide-7fb1b36b.webp",
-      "phone": "/banners/home-promo-phone-1b0cc413.webp"
+      "wide": "/banners/home-promo-wide-78a2b556.webp",
+      "phone": "/banners/home-promo-phone-4c976e72.webp"
     },
     "home-christmas-offers": {
       "href": "/deals",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Festive savings. Seasonal prices across the shop, while stocks last. Shop offers",
-      "wide": "/banners/home-christmas-offers-wide-00db96be.webp",
-      "phone": "/banners/home-christmas-offers-phone-1d0f641b.webp"
+      "alt": "Festive savings. Seasonal prices across the shop. Shop offers",
+      "wide": "/banners/home-christmas-offers-wide-9780c5ee.webp",
+      "phone": "/banners/home-christmas-offers-phone-98021e17.webp"
     },
     "home-christmas-gifts": {
       "href": "/category/kitchenware",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Gifts for the kitchen. Thoughtful presents for keen cooks. Shop kitchen gifts",
-      "wide": "/banners/home-christmas-gifts-wide-21d0cf70.webp",
-      "phone": "/banners/home-christmas-gifts-phone-9a983b1c.webp"
+      "alt": "For your kitchen. Quality cookware and appliances. Shop kitchen",
+      "wide": "/banners/home-christmas-gifts-wide-b27dfd7f.webp",
+      "phone": "/banners/home-christmas-gifts-phone-0971a8b8.webp"
     },
     "home-promo-christmas": {
       "href": "/category/breakfast",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Make something sweet this Christmas. Festive desserts start here. Shop dessert mixes",
-      "wide": "/banners/home-promo-christmas-wide-b927e3a1.webp",
-      "phone": "/banners/home-promo-christmas-phone-417cdaa2.webp"
+      "alt": "Festive desserts. Everything for sweet treats this Christmas. Shop now",
+      "wide": "/banners/home-promo-christmas-wide-45b2abb7.webp",
+      "phone": "/banners/home-promo-christmas-phone-8b71d7e6.webp"
     },
     "category-fish-meat": {
       "alt": "Fish & Meat. Chilled and frozen, ready for the week's cooking",
-      "wide": "/banners/category-fish-meat-wide-b6344592.webp",
-      "phone": "/banners/category-fish-meat-phone-50ac6877.webp"
+      "wide": "/banners/category-fish-meat-wide-ed19f60e.webp",
+      "phone": "/banners/category-fish-meat-phone-41d5f949.webp"
     },
     "home-christmas-cakes": {
       "href": "/christmas",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "alt": "Plum cakes for Christmas. Rich, fruity and made for sharing. Shop Christmas treats",
-      "wide": "/banners/home-christmas-cakes-wide-bdba5e12.webp",
-      "phone": "/banners/home-christmas-cakes-phone-1a121034.webp"
+      "alt": "Christmas and New Year. Festive cakes and treats for every table. Shop Christmas treats",
+      "wide": "/banners/home-christmas-cakes-wide-38577de7.webp",
+      "phone": "/banners/home-christmas-cakes-phone-bf6f365b.webp"
     },
     "page-christmas": {
       "alt": "Christmas treats. Sweet things for the festive table",
-      "wide": "/banners/page-christmas-wide-e1ab4720.webp",
-      "phone": "/banners/page-christmas-phone-956d1be3.webp"
+      "wide": "/banners/page-christmas-wide-64335c51.webp",
+      "phone": "/banners/page-christmas-phone-a4bd7bbc.webp"
     }
   }
 }

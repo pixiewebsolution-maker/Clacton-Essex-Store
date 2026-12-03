@@ -15,6 +15,8 @@ use the Flipkart one. Brand images should only be used for genuine products the 
 | `public/products/shop/*` (25 photos) | The shop's own photos from its previous store.link site (December 2026), used on the product pages for packs where they show the pack the shop sells. Each is resized and saved as WebP, and the sultana photo is cropped to remove a box in the background. The Aashirvaad photo shows the 10kg pack, the moong photo shows one pack and the idli cooker photo shows the 6-plate box, so those products say so. The Parle-G pack has a "Special price £1.99" sticker, which matches the shop's price. The Sreeram boxes show Indian MRP labels. |
 | `public/products/all/*` (about 660 photos) | The shop's own photos from its previous store.link website, saved by `npm run photos` on 3 December 2026 and named after each product. Every product without hand-checked details uses its photo from here. The footwear photos are the shop's studio shots. Two photos couldn't be downloaded (Kayal meenchatti and STL compartment plates). |
 | `banners/products/fw-*`, `preethi-prime`, `kitchen-essentials-cooker`, `nolta-biryani-pot`, `kayal-unniyappam`, `mother-bird-mango`, `mallus-coconut-oil` | Cut out from the shop's photos above for the banners. The cooker and biryani pot are shown in their boxes. |
+| `banners/products/mothers-chapathi`, `trs-red-lentils`, `natco-chickpeas`, `peepal-urid`, `maggi-coconut-milk`, `trs-cashew` | Cut out from the shop's photos of those packs above, with rounded corners |
+| `banners/reference/*` | The shop's own printed posters, supplied on 4 December 2026 as the model for the banner style. They aren't shown on the website. |
 | `public/brand/*` | The shop's logo. `clacton-logo.png` is the full logo with its background removed. `clacton-horse.png` is the whole horse from the same artwork. The browser icon uses it too. |
 
 ## Pack and product photos (`public/products/`)
@@ -91,8 +93,13 @@ and pictures. They come from the same product photos.
 
 ## Banners and pictures (`public/banners/`)
 
-The banners, category pictures and large photos were made for this project using `banners/designs.json` and
-`banners/studio.js`. No AI image generator was used, so the product labels haven't been redrawn.
+The banners and category pictures are made in the poster style by `banners/poster.mjs`. Their background scenes
+in `banners/scenes/` (kitchens, tables, Christmas settings, food and props) were made with Figma's image
+generator on 4 December 2026, for this project. The scenes contain no products, brands or words. The real
+product photos and all the words are placed on top, so no product label has been redrawn by AI. Check Figma's
+terms for AI-generated images before launch.
+
+The `feature-about` photo and `backdrop` are still made with `banners/studio.js`, without any AI images.
 
 - **Products:** the product, fish and brand images listed above. The files in `banners/products/` are versions of
   those images with the background removed, and some have been enlarged. In the Sreeram Micro photo, the pale

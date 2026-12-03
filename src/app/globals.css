@@ -136,14 +136,6 @@
 }
 
 /* The main banner zooms in very slowly while it's showing */
-.hero-zoom {
-  animation: hero-zoom 7s ease-out forwards;
-}
-@keyframes hero-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.035); }
-}
-
 /* Effects tied to scrolling, for browsers that support them. Others just show the page normally. */
 .scroll-progress {
   display: none;
@@ -162,15 +154,6 @@
   @keyframes grow {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
-  }
-  /* Large photos drift slightly as they pass, so they feel deeper */
-  .scroll-drift {
-    animation: drift linear both;
-    animation-timeline: view();
-  }
-  @keyframes drift {
-    from { transform: scale(1.1) translateY(-3%); }
-    to { transform: scale(1.1) translateY(3%); }
   }
 }
 
@@ -360,8 +343,6 @@ h2 {
   }
   /* Stop everything that moves by itself */
   .marquee-track,
-  .hero-zoom,
-  .scroll-drift,
   .scroll-progress {
     animation: none !important;
     transform: none !important;

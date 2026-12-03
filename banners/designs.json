@@ -7,988 +7,757 @@
     "pine": {"colour": "#0c3526", "stone": "#165038", "top": "#0a2c20", "line": "#2f6a52", "dark": true}
   },
   "scenes": {},
+  "posterScenes": {
+    "xmas-red": {
+      "theme": "red",
+      "layout": "centre",
+      "wide": {"table": 0.82, "area": [0.33, 0.67]},
+      "phone": {"table": 0.87, "area": [0.2, 0.8]}
+    },
+    "xmas-gold": {
+      "theme": "red",
+      "wide": {"table": 0.8, "area": [0.38, 0.8]},
+      "phone": {"table": 0.88, "area": [0.22, 0.72]}
+    },
+    "xmas-kitchen": {
+      "theme": "pine",
+      "wide": {"table": 0.8, "area": [0.42, 0.9]},
+      "phone": {"table": 0.88, "area": [0.12, 0.86]}
+    },
+    "rice": {
+      "theme": "navy",
+      "wide": {"table": 0.82, "area": [0.42, 0.84]},
+      "phone": {"table": 0.87, "area": [0.2, 0.75]}
+    },
+    "breakfast": {
+      "theme": "fresh",
+      "layout": "centre",
+      "wide": {"table": 0.84, "area": [0.3, 0.76]},
+      "phone": {"table": 0.86, "area": [0.18, 0.82]}
+    },
+    "kitchen": {
+      "theme": "midnight",
+      "wide": {"table": 0.84, "area": [0.42, 0.88]},
+      "phone": {"table": 0.88, "area": [0.14, 0.86]}
+    },
+    "footwear": {
+      "theme": "teal",
+      "wide": {"table": 0.8, "area": [0.4, 0.9]},
+      "phone": {"table": 0.8, "area": [0.12, 0.8]}
+    },
+    "fish": {
+      "theme": "ocean",
+      "wide": {"table": 0.9, "area": [0.4, 0.9]},
+      "phone": {"table": 0.9, "area": [0.2, 0.8]}
+    },
+    "pantry": {
+      "theme": "larder",
+      "wide": {"table": 0.84, "area": [0.42, 0.84]},
+      "phone": {"table": 0.87, "area": [0.2, 0.75]}
+    },
+    "sweets": {
+      "theme": "wine",
+      "wide": {"table": 0.84, "area": [0.42, 0.8]},
+      "phone": {"table": 0.88, "area": [0.2, 0.75]}
+    },
+    "spices": {
+      "theme": "spice",
+      "wide": {"table": 0.84, "area": [0.42, 0.76]},
+      "phone": {"table": 0.88, "area": [0.25, 0.7]}
+    }
+  },
   "designs": {
     "home-christmas-cakes": {
       "kind": "home",
-      "backdrop": "pine",
-      "room": "festive",
+      "href": "/christmas",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "href": "/christmas",
-      "title": "Plum cakes for Christmas",
-      "text": "Rich, fruity and made for sharing",
+      "poster": "xmas-red",
+      "kicker": "Celebrate",
+      "title": "Christmas and New Year",
+      "text": "Festive cakes and treats for every table",
       "cta": "Shop Christmas treats",
       "products": [
-        {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
-        {"name": "bakemill-plum-cake", "h": 0.7, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
-          {"name": "bakemill-plum-cake", "h": 0.7, "gap": 0.06}
-        ]
-      }
+        {"name": "cm-plum-cake"},
+        {"name": "bakemill-plum-cake", "h": 0.84}
+      ]
     },
     "page-christmas": {
       "kind": "page",
-      "backdrop": "pine",
-      "room": "festive",
+      "poster": "xmas-red",
+      "kicker": "Celebrate",
       "title": "Christmas treats",
       "text": "Sweet things for the festive table",
       "products": [
-        {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
-        {"name": "bakemill-plum-cake", "h": 0.7, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cm-plum-cake", "h": 0.86, "up": 0.04},
-          {"name": "bakemill-plum-cake", "h": 0.7, "gap": 0.06}
-        ]
-      }
+        {"name": "cm-plum-cake"},
+        {"name": "bakemill-plum-cake", "h": 0.84}
+      ]
     },
     "home-christmas-offers": {
       "kind": "home",
-      "backdrop": "pine",
-      "room": "festive",
+      "href": "/deals",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "href": "/deals",
+      "poster": "xmas-gold",
+      "kicker": "This Christmas",
       "title": "Festive savings",
-      "text": "Seasonal prices across the shop, while stocks last",
+      "text": "Seasonal prices across the shop",
       "cta": "Shop offers",
       "products": [
-        {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
-        {"name": "brahmins-puttu", "h": 0.8, "up": 0.12, "gap": 0.1},
-        {"name": "khanum-ghee", "h": 0.56, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
-          {"name": "brahmins-puttu", "h": 0.8, "up": 0.12, "gap": 0.06},
-          {"name": "khanum-ghee", "h": 0.54, "gap": 0.06}
-        ]
-      }
+        {"name": "tilda-easy-cook"},
+        {"name": "brahmins-puttu", "h": 0.9},
+        {"name": "khanum-ghee", "h": 0.62}
+      ]
     },
     "home-christmas-gifts": {
       "kind": "home",
-      "backdrop": "pine",
-      "room": "festive",
+      "href": "/category/kitchenware",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "href": "/category/kitchenware",
-      "title": "Gifts for the kitchen",
-      "text": "Thoughtful presents for keen cooks",
-      "cta": "Shop kitchen gifts",
+      "poster": "xmas-kitchen",
+      "kicker": "This Christmas",
+      "title": "For your kitchen",
+      "text": "Quality cookware and appliances",
+      "cta": "Shop kitchen",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-        {"name": "kitchen-essentials-cooker", "h": 0.6, "up": 0.12, "gap": 0.05},
-        {"name": "preethi-prime", "h": 0.84, "up": 0.02, "gap": 0.05},
-        {"name": "nolta-biryani-pot", "h": 0.54, "up": 0.18, "gap": 0.05}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-          {"name": "kitchen-essentials-cooker", "h": 0.5, "up": 0.14, "gap": 0.03},
-          {"name": "preethi-prime", "h": 0.72, "gap": 0.03}
-        ]
-      }
+        {"name": "preethi-prime", "h": 0.78},
+        {"name": "kitchen-essentials-cooker"},
+        {"name": "nolta-biryani-pot", "h": 0.62}
+      ]
     },
     "home-kitchen": {
       "kind": "home",
-      "backdrop": "sage",
-      "room": "kitchen",
       "href": "/category/kitchenware",
-      "title": "Cooking made simple",
-      "text": "Everything you need to cook with confidence",
+      "poster": "kitchen",
+      "kicker": "Cook with confidence",
+      "title": "Kitchen and cookware",
+      "text": "Built for everyday cooking",
       "cta": "Shop kitchen",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-        {"name": "kitchen-essentials-cooker", "h": 0.6, "up": 0.12, "gap": 0.05},
-        {"name": "preethi-prime", "h": 0.84, "up": 0.02, "gap": 0.05},
-        {"name": "nolta-biryani-pot", "h": 0.54, "up": 0.18, "gap": 0.05}
+        {"name": "cutout-puttu-kudam"},
+        {"name": "kitchen-essentials-cooker", "h": 0.62},
+        {"name": "preethi-prime", "h": 0.78},
+        {"name": "nolta-biryani-pot", "h": 0.5}
       ],
       "phone": {
         "products": [
-          {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-          {"name": "kitchen-essentials-cooker", "h": 0.5, "up": 0.14, "gap": 0.03},
-          {"name": "preethi-prime", "h": 0.72, "gap": 0.03}
+          {"name": "cutout-puttu-kudam"},
+          {"name": "kitchen-essentials-cooker", "h": 0.62},
+          {"name": "preethi-prime", "h": 0.78}
         ]
       }
     },
     "home-footwear": {
       "kind": "home",
-      "backdrop": "stone",
-      "room": "plaster",
       "href": "/category/footwear",
-      "scene": "float",
+      "poster": "footwear",
+      "kicker": "Step out in style",
       "title": "Footwear for every day",
-      "text": "Comfortable styles to see you through the week",
+      "text": "Comfortable styles, chosen for quality",
       "cta": "Shop footwear",
       "products": [
-        {"name": "fw-nexo-6501-grey", "h": 0.56, "at": [0.2, 0.5]},
-        {"name": "fw-tovis-4126-cream", "h": 0.56, "at": [0.5, 0.6]},
-        {"name": "fw-stylo-2006-red", "h": 0.48, "at": [0.8, 0.4]}
+        {"name": "fw-nexo-6501-grey", "h": 0.8},
+        {"name": "fw-tovis-4126-cream", "h": 0.84, "gap": -0.14},
+        {"name": "fw-stylo-2006-red", "h": 0.76, "gap": -0.14},
+        {"name": "fw-helixo-6873-black", "h": 0.76, "gap": -0.14}
       ],
       "phone": {
         "products": [
-          {"name": "fw-nexo-6501-grey", "h": 0.56, "at": [0.24, 0.46]},
-          {"name": "fw-tovis-4126-cream", "h": 0.54, "at": [0.56, 0.6]},
-          {"name": "fw-stylo-2006-red", "h": 0.46, "at": [0.82, 0.34]}
+          {"name": "fw-nexo-6501-grey", "h": 0.92},
+          {"name": "fw-tovis-4126-cream", "h": 0.96, "gap": -0.16},
+          {"name": "fw-stylo-2006-red", "h": 0.88, "gap": -0.16}
         ]
       }
     },
     "home-rice": {
       "kind": "home",
-      "backdrop": "forest",
-      "room": "pantry",
       "href": "/category/rice",
+      "poster": "rice",
+      "kicker": "Celebrate good food",
       "title": "Rice for every table",
-      "text": "From everyday staples to special occasions",
+      "text": "Premium rice for every occasion",
       "cta": "Shop rice",
       "products": [
-        {"name": "tilda-easy-cook", "h": 0.82, "up": 0.06},
-        {"name": "badshah-basmati", "h": 0.8, "up": 0.14, "gap": 0.08},
-        {"name": "periyar-long", "h": 0.84, "gap": 0.08},
-        {"name": "ajmi-kaima", "h": 0.76, "up": 0.12, "gap": 0.08},
-        {"name": "pavizham-matta", "h": 0.8, "gap": 0.08}
+        {"name": "tilda-easy-cook"},
+        {"name": "badshah-basmati"},
+        {"name": "periyar-long"},
+        {"name": "pavizham-matta", "h": 0.94}
       ],
       "phone": {
         "products": [
-          {"name": "tilda-easy-cook", "h": 0.82},
-          {"name": "badshah-basmati", "h": 0.8, "up": 0.12, "gap": 0.06},
-          {"name": "ajmi-kaima", "h": 0.76, "gap": 0.06}
+          {"name": "tilda-easy-cook"},
+          {"name": "badshah-basmati"},
+          {"name": "pavizham-matta", "h": 0.94}
         ]
       }
     },
     "home-breakfast": {
       "kind": "home",
-      "backdrop": "mist",
-      "room": "pantry",
       "href": "/category/breakfast",
-      "title": "Breakfast made easy",
-      "text": "Quick, hearty starts to the day",
+      "poster": "breakfast",
+      "kicker": "Good food, easy mornings",
+      "title": "Fresh and ready to cook",
+      "text": "Breakfast favourites for busy days",
       "cta": "Shop breakfast",
       "products": [
-        {"name": "ajmi-puttu", "h": 0.74},
-        {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
-        {"name": "palat-appam", "h": 0.74, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "ajmi-puttu", "h": 0.74},
-          {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
-          {"name": "palat-appam", "h": 0.74, "gap": 0.1}
-        ]
-      }
+        {"name": "mothers-chapathi", "h": 0.82},
+        {"name": "ajmi-puttu"},
+        {"name": "palat-appam"}
+      ]
     },
-    "home-fish": {
-      "kind": "home",
-      "backdrop": "sage",
-      "room": "counter",
-      "href": "/category/fish-meat",
-      "scene": "plates",
-      "title": "Fish, seafood and meat",
-      "text": "Ready for the week's cooking",
-      "cta": "Shop fish and meat",
-      "products": [
-        {"name": "prawns", "h": 0.68, "at": [0.25, 0.4]},
-        {"name": "beef", "h": 0.46, "at": [0.58, 0.27], "zoom": 120, "pos": "45% 45%"},
-        {"name": "mackerel", "h": 0.42, "at": [0.49, 0.77], "zoom": 130, "pos": "50% 50%"},
-        {"name": "sardines", "h": 0.6, "at": [0.82, 0.63]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "prawns", "h": 0.58, "at": [0.27, 0.3]},
-          {"name": "beef", "h": 0.46, "at": [0.77, 0.25], "zoom": 120, "pos": "45% 45%"},
-          {"name": "mackerel", "h": 0.36, "at": [0.28, 0.74], "zoom": 130, "pos": "50% 50%"},
-          {"name": "sardines", "h": 0.5, "at": [0.73, 0.68]}
-        ]
-      }
-    },
+    "home-fish": {"kind": "home", "href": "/category/fish-meat", "poster": "fish", "kicker": "From the counter", "title": "Fish, seafood and meat", "text": "Quality cuts for the week's cooking", "cta": "Shop fish and meat", "products": []},
     "home-promo-christmas": {
       "kind": "promo",
-      "backdrop": "pine",
-      "room": "festive",
+      "href": "/category/breakfast",
       "from": "2026-11-24",
       "until": "2026-12-25",
-      "href": "/category/breakfast",
-      "title": "Make something sweet this Christmas",
-      "text": "Festive desserts start here",
-      "cta": "Shop dessert mixes",
+      "poster": "sweets",
+      "kicker": "Make it sweet",
+      "title": "Festive desserts",
+      "text": "Everything for sweet treats this Christmas",
+      "cta": "Shop now",
       "products": [
-        {"name": "brahmins-palada", "h": 0.74},
-        {"name": "khanum-ghee", "h": 0.62, "up": 0.16, "gap": 0.16}
-      ],
-      "phone": {
-        "products": [
-          {"name": "brahmins-palada", "h": 0.74},
-          {"name": "khanum-ghee", "h": 0.6, "up": 0.16, "gap": 0.1}
-        ]
-      }
+        {"name": "brahmins-palada"},
+        {"name": "khanum-ghee", "h": 0.72}
+      ]
     },
     "home-promo": {
       "kind": "promo",
-      "backdrop": "sage",
-      "room": "pantry",
       "href": "/category/spices-masalas",
+      "poster": "spices",
+      "kicker": "Bold flavour",
       "title": "Spices for every dish",
       "text": "Build flavour, one pinch at a time",
       "cta": "Shop spices",
       "products": [
-        {"name": "brahmins-rasam", "h": 0.72},
-        {"name": "ajmi-chilli", "h": 0.84, "up": 0.16, "gap": 0.16}
-      ],
-      "phone": {
-        "products": [
-          {"name": "brahmins-rasam", "h": 0.74},
-          {"name": "ajmi-chilli", "h": 0.86, "up": 0.14, "gap": 0.1}
-        ]
-      }
+        {"name": "brahmins-rasam"},
+        {"name": "ajmi-chilli"}
+      ]
     },
     "page-shop": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "Everything in one place",
       "title": "Shop all products",
-      "text": "Groceries, kitchenware and footwear, all in one place",
+      "text": "Groceries, kitchenware and footwear",
       "products": [
-        {"name": "tilda-pure", "h": 0.82, "up": 0.1},
-        {"name": "preethi-prime", "h": 0.74, "up": 0.16, "gap": 0.06},
-        {"name": "cutout-puttu-kudam", "h": 0.88, "up": 0.08, "gap": 0.08},
-        {"name": "khanum-ghee", "h": 0.42, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "periyar-unda", "h": 0.86},
-          {"name": "preethi-prime", "h": 0.7, "up": 0.16, "gap": 0.02},
-          {"name": "ajmi-fish-pickle", "h": 0.5, "gap": 0.04}
-        ]
-      }
+        {"name": "tilda-pure"},
+        {"name": "preethi-prime", "h": 0.8},
+        {"name": "khanum-ghee", "h": 0.62}
+      ]
     },
     "page-offers": {
       "kind": "page",
-      "backdrop": "forest",
-      "room": "pantry",
+      "poster": "xmas-gold",
+      "kicker": "Great value",
       "title": "Current offers",
       "text": "Savings across the shop, while stocks last",
       "products": [
-        {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
-        {"name": "brahmins-puttu", "h": 0.8, "up": 0.12, "gap": 0.1},
-        {"name": "khanum-ghee", "h": 0.56, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "tilda-easy-cook", "h": 0.84, "up": 0.06},
-          {"name": "brahmins-puttu", "h": 0.8, "up": 0.12, "gap": 0.06},
-          {"name": "khanum-ghee", "h": 0.54, "gap": 0.06}
-        ]
-      }
+        {"name": "tilda-easy-cook"},
+        {"name": "brahmins-puttu", "h": 0.9},
+        {"name": "khanum-ghee", "h": 0.62}
+      ]
     },
     "page-brands": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "Quality you can trust",
       "title": "Shop by brand",
-      "text": "Your favourite names, all in one place",
+      "text": "The names you know, all in one place",
       "products": [
-        {"name": "periyar-unda", "h": 0.84},
-        {"name": "preethi-popular", "h": 0.82, "up": 0.16, "gap": 0.04, "block": 1.02},
-        {"name": "brahmins-appam", "h": 0.6, "gap": 0.04},
-        {"name": "ajmi-fish-pickle", "h": 0.5, "up": 0.06, "gap": 0.14}
-      ],
-      "phone": {
-        "products": [
-          {"name": "periyar-unda", "h": 0.86},
-          {"name": "preethi-popular", "h": 0.8, "up": 0.16, "gap": 0.02, "block": 1.0},
-          {"name": "ajmi-fish-pickle", "h": 0.5, "gap": 0.04}
-        ]
-      }
+        {"name": "periyar-unda"},
+        {"name": "preethi-popular", "h": 0.86},
+        {"name": "ajmi-fish-pickle", "h": 0.56}
+      ]
     },
     "page-wholesale": {
       "kind": "page",
-      "backdrop": "forest",
-      "room": "pantry",
+      "poster": "rice",
+      "kicker": "For your business",
       "title": "Wholesale accounts",
       "text": "Bulk savings for approved businesses",
       "products": [
-        {"name": "periyar-long", "h": 0.86, "up": 0.06},
-        {"name": "tilda-easy-cook", "h": 0.8, "up": 0.14, "gap": 0.08},
-        {"name": "aashirvaad-atta", "h": 0.68, "up": 0.06, "gap": 0.1},
-        {"name": "khanum-ghee", "h": 0.5, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "periyar-long", "h": 0.84},
-          {"name": "aashirvaad-atta", "h": 0.66, "up": 0.08, "gap": 0.06},
-          {"name": "khanum-ghee", "h": 0.44, "gap": 0.06}
-        ]
-      }
+        {"name": "periyar-long"},
+        {"name": "tilda-easy-cook"},
+        {"name": "aashirvaad-atta", "h": 0.92}
+      ]
     },
     "page-contact": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "We're here to help",
       "title": "Contact and delivery",
-      "text": "Here to help with products and orders",
+      "text": "Help with products, orders and delivery",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 0.9, "up": 0.06},
-        {"name": "tilda-pure", "h": 0.74, "up": 0.14, "gap": 0.1},
-        {"name": "brahmins-puttu", "h": 0.68, "gap": 0.1},
-        {"name": "khanum-ghee-1kg", "h": 0.44, "up": 0.06, "gap": 0.14}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cutout-puttu-kudam", "h": 0.96},
-          {"name": "tilda-pure", "h": 0.76, "up": 0.14, "gap": 0.06},
-          {"name": "brahmins-puttu", "h": 0.68, "gap": 0.06}
-        ]
-      }
+        {"name": "cutout-puttu-kudam", "h": 0.9},
+        {"name": "tilda-pure"},
+        {"name": "brahmins-puttu", "h": 0.8}
+      ]
     },
     "page-recipes": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "spices",
+      "kicker": "Cook something special",
       "title": "Recipes",
       "text": "Ideas and inspiration for your kitchen",
       "products": [
-        {"name": "ajmi-chilli", "h": 0.7},
-        {"name": "palat-coconut-oil", "h": 0.82, "up": 0.14, "gap": 0.14},
-        {"name": "brahmins-rasam", "h": 0.62, "up": 0.06, "gap": 0.1},
-        {"name": "pavizham-matta", "h": 0.8, "gap": 0.08}
-      ],
-      "phone": {
-        "products": [
-          {"name": "ajmi-chilli", "h": 0.7},
-          {"name": "palat-coconut-oil", "h": 0.8, "up": 0.14, "gap": 0.1},
-          {"name": "brahmins-rasam", "h": 0.62, "gap": 0.06}
-        ]
-      }
+        {"name": "ajmi-chilli"},
+        {"name": "palat-coconut-oil", "h": 0.9},
+        {"name": "brahmins-rasam"}
+      ]
     },
     "page-about": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "Friend and partner",
       "title": "About our shop",
       "text": "Your local Asian store in Clacton-on-Sea",
       "products": [
-        {"name": "periyar-unda", "h": 0.84},
-        {"name": "preethi-popular", "h": 0.82, "up": 0.16, "gap": 0.04, "block": 1.02},
-        {"name": "brahmins-appam", "h": 0.6, "gap": 0.04},
-        {"name": "ajmi-fish-pickle", "h": 0.5, "up": 0.06, "gap": 0.14}
-      ],
-      "phone": {
-        "products": [
-          {"name": "periyar-unda", "h": 0.86},
-          {"name": "preethi-popular", "h": 0.8, "up": 0.16, "gap": 0.02, "block": 1.0},
-          {"name": "ajmi-fish-pickle", "h": 0.5, "gap": 0.04}
-        ]
-      }
+        {"name": "periyar-unda"},
+        {"name": "preethi-popular", "h": 0.86},
+        {"name": "ajmi-fish-pickle", "h": 0.56}
+      ]
     },
     "category-kitchenware": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "kitchen",
+      "poster": "kitchen",
+      "kicker": "Cook with confidence",
       "title": "Kitchen & Appliances",
-      "text": "Everything you need to cook with confidence",
+      "text": "Appliances and cookware built for everyday cooking",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-        {"name": "kitchen-essentials-cooker", "h": 0.6, "up": 0.12, "gap": 0.05},
-        {"name": "preethi-prime", "h": 0.84, "up": 0.02, "gap": 0.05},
-        {"name": "nolta-biryani-pot", "h": 0.54, "up": 0.18, "gap": 0.05}
+        {"name": "cutout-puttu-kudam"},
+        {"name": "kitchen-essentials-cooker", "h": 0.62},
+        {"name": "preethi-prime", "h": 0.78},
+        {"name": "nolta-biryani-pot", "h": 0.5}
       ],
       "phone": {
         "products": [
-          {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-          {"name": "kitchen-essentials-cooker", "h": 0.5, "up": 0.14, "gap": 0.03},
-          {"name": "preethi-prime", "h": 0.72, "gap": 0.03}
+          {"name": "cutout-puttu-kudam"},
+          {"name": "kitchen-essentials-cooker", "h": 0.62},
+          {"name": "preethi-prime", "h": 0.78}
         ]
       }
     },
     "tile-kitchenware": {
       "kind": "tile",
-      "backdrop": "sage",
-      "room": "kitchen",
+      "poster": "kitchen",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 0.86},
-        {"name": "preethi-prime", "h": 0.62, "up": 0.18, "gap": 0.02},
-        {"name": "kitchen-essentials-cooker", "h": 0.38, "gap": 0.02}
+        {"name": "cutout-puttu-kudam"},
+        {"name": "preethi-prime", "h": 0.74},
+        {"name": "kitchen-essentials-cooker", "h": 0.5}
       ]
     },
-    "category-fish-meat": {
-      "kind": "page",
-      "backdrop": "sage",
-      "room": "counter",
-      "scene": "plates",
-      "title": "Fish & Meat",
-      "text": "Chilled and frozen, ready for the week's cooking",
-      "products": [
-        {"name": "prawns", "h": 0.68, "at": [0.25, 0.4]},
-        {"name": "beef", "h": 0.46, "at": [0.58, 0.27], "zoom": 120, "pos": "45% 45%"},
-        {"name": "mackerel", "h": 0.42, "at": [0.49, 0.77], "zoom": 130, "pos": "50% 50%"},
-        {"name": "sardines", "h": 0.6, "at": [0.82, 0.63]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "prawns", "h": 0.6, "at": [0.24, 0.4]},
-          {"name": "beef", "h": 0.46, "at": [0.51, 0.29], "zoom": 120, "pos": "45% 45%"},
-          {"name": "mackerel", "h": 0.4, "at": [0.5, 0.77], "zoom": 130, "pos": "50% 50%"},
-          {"name": "sardines", "h": 0.6, "at": [0.78, 0.6]}
-        ]
-      }
-    },
+    "category-fish-meat": {"kind": "page", "poster": "fish", "kicker": "From the counter", "title": "Fish & Meat", "text": "Chilled and frozen, ready for the week's cooking", "products": []},
     "category-footwear": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "plaster",
-      "scene": "float",
+      "poster": "footwear",
+      "kicker": "Step out in style",
       "title": "Footwear",
       "text": "Comfortable styles for every day",
       "products": [
-        {"name": "fw-nexo-6501-grey", "h": 0.5, "at": [0.12, 0.52]},
-        {"name": "fw-stylo-2006-red", "h": 0.44, "at": [0.37, 0.38]},
-        {"name": "fw-tovis-4126-cream", "h": 0.52, "at": [0.62, 0.6]},
-        {"name": "fw-helixo-6873-black", "h": 0.52, "at": [0.88, 0.42]}
+        {"name": "fw-nexo-6501-grey", "h": 0.6},
+        {"name": "fw-stylo-2006-red", "h": 0.56},
+        {"name": "fw-tovis-4126-cream", "h": 0.6},
+        {"name": "fw-helixo-6873-black", "h": 0.56}
       ],
       "phone": {
         "products": [
-          {"name": "fw-nexo-6501-grey", "h": 0.56, "at": [0.22, 0.46]},
-          {"name": "fw-tovis-4126-cream", "h": 0.56, "at": [0.52, 0.58]},
-          {"name": "fw-stylo-2006-red", "h": 0.48, "at": [0.8, 0.42]}
+          {"name": "fw-nexo-6501-grey", "h": 0.6},
+          {"name": "fw-tovis-4126-cream", "h": 0.6},
+          {"name": "fw-stylo-2006-red", "h": 0.56}
         ]
       }
     },
-    "tile-fish-meat": {
-      "kind": "tile",
-      "backdrop": "sage",
-      "room": "counter",
-      "scene": "plates",
-      "products": [
-        {"name": "prawns", "h": 0.56, "at": [0.29, 0.3]},
-        {"name": "beef", "h": 0.46, "at": [0.76, 0.27], "zoom": 120, "pos": "45% 45%"},
-        {"name": "mackerel", "h": 0.42, "at": [0.26, 0.79], "zoom": 130, "pos": "50% 50%"},
-        {"name": "sardines", "h": 0.54, "at": [0.72, 0.73]}
-      ]
-    },
+    "tile-fish-meat": {"kind": "tile", "poster": "fish", "products": []},
     "tile-footwear": {
       "kind": "tile",
-      "backdrop": "stone",
-      "room": "plaster",
-      "scene": "float",
+      "poster": "footwear",
       "products": [
-        {"name": "fw-nexo-6501-grey", "h": 0.42, "at": [0.27, 0.28]},
-        {"name": "fw-stylo-2006-red", "h": 0.38, "at": [0.74, 0.28]},
-        {"name": "fw-tovis-4126-cream", "h": 0.42, "at": [0.27, 0.74]},
-        {"name": "fw-mocs-9007-black", "h": 0.42, "at": [0.74, 0.74]}
+        {"name": "fw-nexo-6501-grey", "h": 0.42},
+        {"name": "fw-stylo-2006-red", "h": 0.4},
+        {"name": "fw-tovis-4126-cream", "h": 0.42}
       ]
     },
     "category-rice": {
       "kind": "page",
-      "backdrop": "forest",
-      "room": "pantry",
+      "poster": "rice",
+      "kicker": "Celebrate good food",
       "title": "Rice",
       "text": "From everyday staples to special occasions",
       "products": [
-        {"name": "tilda-easy-cook", "h": 0.82, "up": 0.06},
-        {"name": "badshah-basmati", "h": 0.8, "up": 0.14, "gap": 0.08},
-        {"name": "periyar-long", "h": 0.84, "gap": 0.08},
-        {"name": "ajmi-kaima", "h": 0.76, "up": 0.12, "gap": 0.08},
-        {"name": "pavizham-matta", "h": 0.8, "gap": 0.08}
+        {"name": "tilda-easy-cook"},
+        {"name": "badshah-basmati"},
+        {"name": "periyar-long"},
+        {"name": "pavizham-matta", "h": 0.94}
       ],
       "phone": {
         "products": [
-          {"name": "tilda-easy-cook", "h": 0.82},
-          {"name": "badshah-basmati", "h": 0.8, "up": 0.12, "gap": 0.06},
-          {"name": "ajmi-kaima", "h": 0.76, "gap": 0.06}
+          {"name": "tilda-easy-cook"},
+          {"name": "badshah-basmati"},
+          {"name": "pavizham-matta", "h": 0.94}
         ]
       }
     },
     "tile-rice": {
       "kind": "tile",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "rice",
       "products": [
-        {"name": "ajmi-kaima", "h": 0.78},
-        {"name": "badshah-basmati", "h": 0.84, "up": 0.12, "gap": 0.06},
-        {"name": "tilda-easy-cook", "h": 0.82, "gap": 0.06}
+        {"name": "ajmi-kaima"},
+        {"name": "badshah-basmati"},
+        {"name": "tilda-easy-cook"}
       ]
     },
     "category-atta-flours": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "The heart of every kitchen",
       "title": "Atta & Flours",
       "text": "For breads, batters and baking",
       "products": [
-        {"name": "aashirvaad-atta", "h": 0.82, "up": 0.08},
-        {"name": "ajmi-atta", "h": 0.8, "gap": 0.1}
+        {"name": "aashirvaad-atta"},
+        {"name": "ajmi-atta", "h": 0.92}
       ]
     },
     "tile-atta-flours": {
       "kind": "tile",
-      "backdrop": "stone",
-      "room": "pantry",
+      "poster": "pantry",
       "products": [
-        {"name": "aashirvaad-atta", "h": 0.82, "up": 0.08},
-        {"name": "ajmi-atta", "h": 0.8, "gap": 0.1}
+        {"name": "aashirvaad-atta"},
+        {"name": "ajmi-atta", "h": 0.92}
       ]
     },
     "category-breakfast": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "breakfast",
+      "kicker": "Good food, easy mornings",
       "title": "Breakfast & Ready Mixes",
       "text": "Quick, hearty starts to the day",
       "products": [
-        {"name": "ajmi-puttu", "h": 0.74},
-        {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
-        {"name": "palat-appam", "h": 0.74, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "ajmi-puttu", "h": 0.74},
-          {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
-          {"name": "palat-appam", "h": 0.74, "gap": 0.1}
-        ]
-      }
+        {"name": "mothers-chapathi", "h": 0.82},
+        {"name": "ajmi-puttu"},
+        {"name": "palat-appam"}
+      ]
     },
     "tile-breakfast": {
       "kind": "tile",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "breakfast",
       "products": [
-        {"name": "ajmi-puttu", "h": 0.74},
-        {"name": "brahmins-appam", "h": 0.74, "up": 0.12, "gap": 0.1},
-        {"name": "palat-appam", "h": 0.74, "gap": 0.1}
+        {"name": "mothers-chapathi", "h": 0.8},
+        {"name": "ajmi-puttu"},
+        {"name": "palat-appam"}
       ]
     },
     "category-spices-masalas": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "spices",
+      "kicker": "Bold flavour",
       "title": "Spices & Masalas",
       "text": "Everything for the spice tin",
       "products": [
-        {"name": "brahmins-rasam", "h": 0.72},
-        {"name": "ajmi-chilli", "h": 0.84, "up": 0.16, "gap": 0.16}
-      ],
-      "phone": {
-        "products": [
-          {"name": "brahmins-rasam", "h": 0.74},
-          {"name": "ajmi-chilli", "h": 0.86, "up": 0.14, "gap": 0.1}
-        ]
-      }
+        {"name": "brahmins-rasam"},
+        {"name": "ajmi-chilli"}
+      ]
     },
     "tile-spices-masalas": {
       "kind": "tile",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "spices",
       "products": [
-        {"name": "brahmins-rasam", "h": 0.72},
-        {"name": "ajmi-chilli", "h": 0.84, "up": 0.14, "gap": 0.08}
+        {"name": "brahmins-rasam"},
+        {"name": "ajmi-chilli"}
       ]
     },
     "category-pulses-dals": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "counter",
-      "scene": "plates",
+      "poster": "pantry",
+      "kicker": "Wholesome and hearty",
       "title": "Pulses & Dals",
-      "text": "Hearty staples for everyday cooking",
+      "text": "Staples for everyday cooking",
       "products": [
-        {"name": "red-lentils", "h": 0.68, "at": [0.25, 0.4]},
-        {"name": "toor-dal", "h": 0.48, "at": [0.58, 0.27]},
-        {"name": "mung-beans", "h": 0.42, "at": [0.49, 0.77]},
-        {"name": "chickpeas", "h": 0.6, "at": [0.82, 0.63]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "red-lentils", "h": 0.6, "at": [0.24, 0.4]},
-          {"name": "toor-dal", "h": 0.46, "at": [0.51, 0.29]},
-          {"name": "mung-beans", "h": 0.4, "at": [0.5, 0.77]},
-          {"name": "chickpeas", "h": 0.6, "at": [0.78, 0.6]}
-        ]
-      }
+        {"name": "trs-red-lentils"},
+        {"name": "natco-chickpeas", "h": 0.96},
+        {"name": "peepal-urid", "h": 0.92}
+      ]
     },
     "tile-pulses-dals": {
       "kind": "tile",
-      "backdrop": "mist",
-      "room": "counter",
-      "scene": "plates",
+      "poster": "pantry",
       "products": [
-        {"name": "red-lentils", "h": 0.56, "at": [0.29, 0.3]},
-        {"name": "toor-dal", "h": 0.46, "at": [0.76, 0.27]},
-        {"name": "mung-beans", "h": 0.42, "at": [0.26, 0.79]},
-        {"name": "chickpeas", "h": 0.54, "at": [0.72, 0.73]}
+        {"name": "trs-red-lentils"},
+        {"name": "natco-chickpeas", "h": 0.96},
+        {"name": "peepal-urid", "h": 0.92}
       ]
     },
     "category-snacks-sweets": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
+      "poster": "sweets",
+      "kicker": "Treat yourself",
       "title": "Snacks & Sweets",
       "text": "Something for every craving, sweet or savoury",
       "products": [
-        {"name": "parle-g", "h": 0.46, "up": 0.06},
-        {"name": "kayal-unniyappam", "h": 0.8, "up": 0.16, "gap": 0.1},
-        {"name": "cm-plum-cake", "h": 0.62, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "parle-g", "h": 0.4, "up": 0.06},
-          {"name": "kayal-unniyappam", "h": 0.78, "up": 0.14, "gap": 0.05},
-          {"name": "cm-plum-cake", "h": 0.58, "gap": 0.05}
-        ]
-      }
+        {"name": "parle-g", "h": 0.6},
+        {"name": "kayal-unniyappam"},
+        {"name": "cm-plum-cake"}
+      ]
     },
     "tile-snacks-sweets": {
       "kind": "tile",
-      "backdrop": "stone",
-      "room": "pantry",
+      "poster": "sweets",
       "products": [
-        {"name": "kayal-unniyappam", "h": 0.8},
-        {"name": "parle-g", "h": 0.44, "up": 0.3, "gap": 0.04}
+        {"name": "kayal-unniyappam"},
+        {"name": "parle-g", "h": 0.56}
       ]
     },
     "category-pickles": {
       "kind": "page",
-      "backdrop": "forest",
-      "room": "pantry",
+      "poster": "spices",
+      "kicker": "Full of flavour",
       "title": "Pickles",
-      "text": "Tangy, spicy and full of flavour",
+      "text": "Tangy, spicy and made for every meal",
       "products": [
-        {"name": "ajmi-fish-pickle", "h": 0.8, "up": 0.06},
-        {"name": "palat-lemon-pickle", "h": 0.72, "up": 0.2, "gap": 0.2},
-        {"name": "mother-bird-mango", "h": 0.84, "up": 0.06, "gap": 0.2}
-      ],
-      "phone": {
-        "products": [
-          {"name": "ajmi-fish-pickle", "h": 0.8},
-          {"name": "palat-lemon-pickle", "h": 0.7, "up": 0.18, "gap": 0.12},
-          {"name": "mother-bird-mango", "h": 0.82, "gap": 0.12}
-        ]
-      }
+        {"name": "ajmi-fish-pickle"},
+        {"name": "palat-lemon-pickle", "h": 0.9},
+        {"name": "mother-bird-mango"}
+      ]
     },
     "tile-pickles": {
       "kind": "tile",
-      "backdrop": "mist",
-      "room": "pantry",
+      "poster": "spices",
       "products": [
-        {"name": "ajmi-fish-pickle", "h": 0.8},
-        {"name": "palat-lemon-pickle", "h": 0.7, "up": 0.16, "gap": 0.06},
-        {"name": "mother-bird-mango", "h": 0.82, "gap": 0.06}
+        {"name": "ajmi-fish-pickle"},
+        {"name": "palat-lemon-pickle", "h": 0.9},
+        {"name": "mother-bird-mango"}
       ]
     },
     "category-oil-ghee": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "pantry",
+      "kicker": "For every kitchen",
       "title": "Oil & Ghee",
       "text": "For frying, tempering and finishing",
       "products": [
-        {"name": "khanum-ghee", "h": 0.62, "up": 0.06},
-        {"name": "palat-coconut-oil", "h": 0.8, "up": 0.16, "gap": 0.18},
-        {"name": "mallus-coconut-oil", "h": 0.84, "gap": 0.18}
+        {"name": "khanum-ghee", "h": 0.66},
+        {"name": "palat-coconut-oil"},
+        {"name": "mallus-coconut-oil"}
       ]
     },
     "tile-oil-ghee": {
       "kind": "tile",
-      "backdrop": "sage",
-      "room": "pantry",
+      "poster": "pantry",
       "products": [
-        {"name": "khanum-ghee", "h": 0.6},
-        {"name": "palat-coconut-oil", "h": 0.78, "up": 0.14, "gap": 0.08},
-        {"name": "mallus-coconut-oil", "h": 0.82, "gap": 0.08}
+        {"name": "khanum-ghee", "h": 0.7},
+        {"name": "palat-coconut-oil"},
+        {"name": "mallus-coconut-oil"}
       ]
     },
     "category-pantry": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "counter",
-      "scene": "plates",
+      "poster": "pantry",
+      "kicker": "Stock up",
       "title": "Pantry Staples",
       "text": "Store-cupboard essentials to keep you stocked",
       "products": [
-        {"name": "cashews", "h": 0.7, "at": [0.26, 0.45]},
-        {"name": "cinnamon", "h": 0.52, "at": [0.62, 0.3]},
-        {"name": "raisins", "h": 0.58, "at": [0.8, 0.66]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cashews", "h": 0.62, "at": [0.27, 0.42]},
-          {"name": "cinnamon", "h": 0.5, "at": [0.6, 0.27]},
-          {"name": "raisins", "h": 0.56, "at": [0.72, 0.68]}
-        ]
-      }
+        {"name": "khanum-ghee-1kg", "h": 0.8},
+        {"name": "maggi-coconut-milk", "h": 0.9},
+        {"name": "trs-cashew", "h": 0.84}
+      ]
     },
     "tile-pantry": {
       "kind": "tile",
-      "backdrop": "stone",
-      "room": "counter",
-      "scene": "plates",
+      "poster": "pantry",
       "products": [
-        {"name": "cashews", "h": 0.6, "at": [0.3, 0.36]},
-        {"name": "cinnamon", "h": 0.46, "at": [0.76, 0.27]},
-        {"name": "raisins", "h": 0.52, "at": [0.66, 0.74]}
+        {"name": "khanum-ghee-1kg", "h": 0.8},
+        {"name": "maggi-coconut-milk", "h": 0.9},
+        {"name": "trs-cashew", "h": 0.84}
       ]
     },
     "brand-periyar": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
       "logo": "periyar",
+      "poster": "rice",
       "title": "Periyar",
       "text": "Matta rice in long and short grain",
       "products": [
-        {"name": "periyar-long", "h": 0.86},
-        {"name": "periyar-unda", "h": 0.86, "up": 0.12, "gap": 0.14}
+        {"name": "periyar-long"},
+        {"name": "periyar-unda"}
       ]
     },
     "brand-pavizham": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
       "logo": "pavizham",
+      "poster": "rice",
       "title": "Pavizham",
       "text": "Rice, flours and crunchy snacks",
       "products": [
-        {"name": "pavizham-matta", "h": 0.84, "up": 0.14, "block": 1.4}
+        {"name": "pavizham-matta"}
       ]
     },
     "brand-brahmins": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
       "logo": "brahmins",
+      "poster": "spices",
       "title": "Brahmins",
       "text": "Breakfast powders, spices and payasam mixes",
       "products": [
-        {"name": "brahmins-rasam", "h": 0.68},
-        {"name": "brahmins-puttu", "h": 0.82, "up": 0.18, "gap": 0.08},
-        {"name": "brahmins-appam", "h": 0.78, "up": 0.08, "gap": 0.1},
-        {"name": "brahmins-palada", "h": 0.6, "gap": 0.1}
-      ],
-      "phone": {
-        "products": [
-          {"name": "brahmins-rasam", "h": 0.68},
-          {"name": "brahmins-puttu", "h": 0.82, "up": 0.16, "gap": 0.05},
-          {"name": "brahmins-palada", "h": 0.62, "gap": 0.08}
-        ]
-      }
+        {"name": "brahmins-rasam"},
+        {"name": "brahmins-puttu"},
+        {"name": "brahmins-appam"},
+        {"name": "brahmins-palada"}
+      ]
     },
     "brand-ajmi": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
       "logo": "ajmi",
+      "poster": "pantry",
       "title": "Ajmi",
       "text": "Puttu podi, flours, spices and pickles",
       "products": [
-        {"name": "ajmi-puttu", "h": 0.74},
-        {"name": "ajmi-atta", "h": 0.8, "up": 0.18, "gap": 0.08},
-        {"name": "ajmi-chilli", "h": 0.74, "up": 0.08, "gap": 0.1},
-        {"name": "ajmi-fish-pickle", "h": 0.64, "gap": 0.16}
-      ],
-      "phone": {
-        "products": [
-          {"name": "ajmi-puttu", "h": 0.74},
-          {"name": "ajmi-atta", "h": 0.8, "up": 0.16, "gap": 0.05},
-          {"name": "ajmi-fish-pickle", "h": 0.64, "gap": 0.1}
-        ]
-      }
+        {"name": "ajmi-puttu"},
+        {"name": "ajmi-atta"},
+        {"name": "ajmi-chilli"},
+        {"name": "ajmi-fish-pickle"}
+      ]
     },
     "brand-palat": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
       "logo": "palat",
+      "poster": "pantry",
       "title": "Palat",
       "text": "Appam podi, pickles and coconut oil",
       "products": [
-        {"name": "palat-appam", "h": 0.74},
-        {"name": "palat-coconut-oil", "h": 0.82, "up": 0.14, "gap": 0.16},
-        {"name": "palat-lemon-pickle", "h": 0.56, "gap": 0.18}
+        {"name": "palat-appam"},
+        {"name": "palat-coconut-oil"},
+        {"name": "palat-lemon-pickle"}
       ]
     },
     "brand-heera": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
       "logo": "heera",
+      "poster": "pantry",
       "title": "Heera",
       "text": "Spices, pulses, flours, nuts and dried fruit",
       "products": [
-        {"name": "heera-almonds", "h": 0.72},
-        {"name": "heera-pepper", "h": 0.78, "up": 0.18, "gap": 0.08},
-        {"name": "heera-moong", "h": 0.78, "up": 0.08, "gap": 0.1},
-        {"name": "heera-sultana", "h": 0.7, "gap": 0.08}
-      ],
-      "phone": {
-        "products": [
-          {"name": "heera-almonds", "h": 0.72},
-          {"name": "heera-moong", "h": 0.8, "up": 0.16, "gap": 0.05},
-          {"name": "heera-sultana", "h": 0.72, "gap": 0.05}
-        ]
-      }
+        {"name": "heera-almonds"},
+        {"name": "heera-pepper"},
+        {"name": "heera-moong"},
+        {"name": "heera-sultana"}
+      ]
     },
     "brand-aashirvaad": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
       "logo": "aashirvaad",
-      "logoBack": "#d1242a",
+      "poster": "pantry",
       "title": "Aashirvaad",
       "text": "Wholewheat atta for chapatis",
       "products": [
-        {"name": "aashirvaad-atta", "h": 0.84, "up": 0.14, "block": 1.3}
+        {"name": "aashirvaad-atta"}
       ]
     },
     "brand-tilda": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "pantry",
       "logo": "tilda",
+      "poster": "rice",
       "title": "Tilda",
       "text": "Basmati rice",
       "products": [
-        {"name": "tilda-pure", "h": 0.86, "up": 0.14, "block": 1.5}
+        {"name": "tilda-pure"}
       ]
     },
     "brand-khanum": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "pantry",
       "logo": "khanum",
+      "poster": "pantry",
       "title": "Khanum",
       "text": "Pure butter ghee",
       "products": [
-        {"name": "khanum-ghee", "h": 0.74, "up": 0.12},
-        {"name": "khanum-ghee-1kg", "h": 0.66, "gap": 0.22}
+        {"name": "khanum-ghee"},
+        {"name": "khanum-ghee-1kg"}
       ]
     },
     "brand-parle": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "pantry",
       "logo": "parle",
+      "poster": "sweets",
       "title": "Parle",
       "text": "Parle-G biscuits",
       "products": [
-        {"name": "parle-g", "h": 0.5},
-        {"name": "parle-g", "h": 0.5, "up": 0.22, "gap": 0.06, "block": 1.04}
+        {"name": "parle-g"}
       ]
     },
     "brand-sreeram": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "kitchen",
+      "poster": "kitchen",
       "title": "Sreeram",
       "text": "Stainless steel cookware",
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 0.94, "up": 0.06},
-        {"name": "cutout-idli-cooker", "h": 0.46, "up": 0.16, "gap": 0.06, "block": 1.04},
-        {"name": "sreeram-micro", "h": 0.68, "up": 0.06, "gap": 0.1}
+        {"name": "cutout-puttu-kudam"},
+        {"name": "cutout-idli-cooker"},
+        {"name": "sreeram-micro"}
       ]
     },
     "brand-preethi": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "kitchen",
       "logo": "preethi",
+      "poster": "kitchen",
       "title": "Preethi",
       "text": "Mixer grinders",
       "products": [
-        {"name": "preethi-popular", "h": 0.86, "up": 0.14, "block": 1.08}
+        {"name": "preethi-popular"}
       ]
     },
     "brand-nexo": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "plaster",
-      "scene": "float",
       "logo": "nexo",
+      "poster": "footwear",
       "title": "Nexo",
       "text": "Sandals and everyday shoes",
       "products": [
-        {"name": "cutout-nexo-8015-blue", "h": 0.74, "at": [0.18, 0.44]},
-        {"name": "cutout-nexo-6132-beige", "h": 0.8, "at": [0.5, 0.56]},
-        {"name": "cutout-nexo-4007-black", "h": 0.8, "at": [0.82, 0.46]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "cutout-nexo-8015-blue", "h": 0.74, "at": [0.21, 0.46]},
-          {"name": "cutout-nexo-6132-beige", "h": 0.74, "at": [0.51, 0.52]},
-          {"name": "cutout-nexo-4007-black", "h": 0.78, "at": [0.8, 0.48]}
-        ]
-      }
+        {"name": "cutout-nexo-8015-blue", "h": 0.68},
+        {"name": "cutout-nexo-6132-beige", "h": 0.68},
+        {"name": "cutout-nexo-4007-black", "h": 0.68}
+      ]
     },
     "brand-stylo": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "plaster",
-      "scene": "float",
       "logo": "stylo",
+      "poster": "footwear",
       "title": "Stylo",
       "text": "Soft-cushion sandals",
       "products": [
-        {"name": "cutout-stylo-2006-red", "h": 0.84, "at": [0.52, 0.5]}
+        {"name": "cutout-stylo-2006-red", "h": 0.68}
       ]
     },
     "brand-kasilas": {
       "kind": "page",
-      "backdrop": "stone",
-      "room": "plaster",
-      "scene": "float",
       "logo": "kasilas",
+      "poster": "footwear",
       "title": "Kasilas",
       "text": "Everyday sandals",
       "products": [
-        {"name": "footwear-kasilas-303-blue", "h": 0.86, "at": [0.28, 0.46]},
-        {"name": "footwear-kasilas-303-black", "h": 0.86, "at": [0.72, 0.54]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "footwear-kasilas-303-blue", "h": 0.92, "at": [0.27, 0.5]},
-          {"name": "footwear-kasilas-303-black", "h": 0.92, "at": [0.74, 0.5]}
-        ]
-      }
+        {"name": "footwear-kasilas-303-blue", "h": 0.68},
+        {"name": "footwear-kasilas-303-black", "h": 0.68}
+      ]
     },
     "brand-helixo": {
       "kind": "page",
-      "backdrop": "sage",
-      "room": "plaster",
-      "scene": "float",
       "logo": "helixo",
+      "poster": "footwear",
       "title": "Helixo",
       "text": "Slim-strap sandals",
       "products": [
-        {"name": "footwear-helixo-6873-black", "h": 0.86, "at": [0.28, 0.46]},
-        {"name": "footwear-helixo-6873-white", "h": 0.86, "at": [0.72, 0.54]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "footwear-helixo-6873-black", "h": 0.92, "at": [0.27, 0.5]},
-          {"name": "footwear-helixo-6873-white", "h": 0.92, "at": [0.74, 0.5]}
-        ]
-      }
+        {"name": "footwear-helixo-6873-black", "h": 0.68},
+        {"name": "footwear-helixo-6873-white", "h": 0.68}
+      ]
     },
     "brand-ebaxo": {
       "kind": "page",
-      "backdrop": "mist",
-      "room": "plaster",
-      "scene": "float",
       "logo": "ebaxo",
+      "poster": "footwear",
       "title": "Ebaxo",
       "text": "Slip-on sandals",
       "products": [
-        {"name": "footwear-ebaxo-828-black", "h": 0.86, "at": [0.28, 0.46]},
-        {"name": "footwear-ebaxo-828-peach", "h": 0.86, "at": [0.72, 0.54]}
-      ],
-      "phone": {
-        "products": [
-          {"name": "footwear-ebaxo-828-black", "h": 0.92, "at": [0.27, 0.5]},
-          {"name": "footwear-ebaxo-828-peach", "h": 0.92, "at": [0.74, 0.5]}
-        ]
-      }
+        {"name": "footwear-ebaxo-828-black", "h": 0.68},
+        {"name": "footwear-ebaxo-828-peach", "h": 0.68}
+      ]
     },
     "backdrop": {
       "kind": "page",
@@ -1009,23 +778,41 @@
     },
     "feature-kitchen": {
       "kind": "feature",
-      "backdrop": "mist",
-      "room": "kitchen",
+      "poster": "kitchen",
+      "kicker": "Cook with confidence",
+      "title": "Cookware",
+      "text": "Cookers, grinders and biryani pots",
+      "features": [
+        ["cooking-pot", "Pressure", "cookers"],
+        ["zap", "Mixer", "grinders"],
+        ["soup", "Biryani", "pots"],
+        ["sparkles", "Stainless", "steel"]
+      ],
       "products": [
-        {"name": "cutout-puttu-kudam", "h": 1.0, "up": 0.04},
-        {"name": "kitchen-essentials-cooker", "h": 0.56, "up": 0.14, "gap": 0.04},
-        {"name": "preethi-prime", "h": 0.8, "gap": 0.04}
+        {"name": "cutout-puttu-kudam", "h": 0.96},
+        {"name": "kitchen-essentials-cooker", "h": 0.62},
+        {"name": "preethi-prime", "h": 0.86},
+        {"name": "nolta-biryani-pot", "h": 0.56}
       ]
     },
     "feature-footwear": {
       "kind": "feature",
-      "backdrop": "stone",
-      "room": "plaster",
-      "scene": "float",
+      "poster": "footwear",
+      "kicker": "Step out in style",
+      "title": "Footwear",
+      "text": "Comfortable styles for every day",
+      "burst": {"from": "footwear"},
+      "features": [
+        ["footprints", "Everyday", "comfort"],
+        ["tag", "Great", "value"],
+        ["store", "Free click", "and collect"],
+        ["truck", "Free delivery", "over £40"]
+      ],
       "products": [
-        {"name": "fw-nexo-6501-grey", "h": 0.52, "at": [0.22, 0.42]},
-        {"name": "fw-tovis-4126-cream", "h": 0.52, "at": [0.52, 0.62]},
-        {"name": "fw-stylo-2006-red", "h": 0.46, "at": [0.8, 0.38]}
+        {"name": "fw-nexo-6501-grey", "h": 0.8},
+        {"name": "fw-tovis-4126-cream", "h": 0.84, "gap": -0.14},
+        {"name": "fw-stylo-2006-red", "h": 0.76, "gap": -0.14},
+        {"name": "fw-mocs-9007-black", "h": 0.78, "gap": -0.14}
       ]
     },
     "feature-about": {

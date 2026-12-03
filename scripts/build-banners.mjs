@@ -18,6 +18,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import * as christmas from "../banners/christmas.mjs";
+import { posterHtml } from "../banners/poster.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -26,7 +27,7 @@ const only = args.find((a) => !a.startsWith("--"));
 const outDir = preview ? path.join(root, "banners", "preview") : path.join(root, "public", "banners");
 const read = (...file) => JSON.parse(fs.readFileSync(path.join(root, ...file), "utf8"));
 const save = (data, ...file) => fs.writeFileSync(path.join(root, ...file), `${JSON.stringify(data, null, 2)}\n`);
-const { backdrops, scenes, designs } = read("banners", "designs.json");
+const { backdrops, scenes, posterScenes, designs } = read("banners", "designs.json");
 const studio = fs.readFileSync(path.join(root, "banners", "studio.js"), "utf8");
 
 const SIZES = {
@@ -48,7 +49,52 @@ const browser = [
 if (!browser) throw new Error("Install Chrome or Edge, or set CHROME_PATH to the browser's location.");
 
 /** The image itself, ready to put in the page. */
-const embed = (file) => `data:image/webp;base64,${fs.readFileSync(path.join(root, file)).toString("base64")}`;
+const embed = (file) => `data:image/${path.extname(file) === ".png" ? "png" : "webp"};base64,${fs.readFileSync(path.join(root, file)).toString("base64")}`;
+
+/** Line icons from Lucide (the same set the website uses), loaded once for the posters. */
+const lucide = {};
+for (const name of new Set(["truck", "store", "badge-check", "message-circle", "map-pin", ...Object.values(designs).flatMap((d) => (Array.isArray(d.features) ? d.features.map((f) => f[0]) : []))])) {
+  const file = path.join(root, "node_modules", "lucide-react", "dist", "esm", "icons", `${name}.mjs`);
+  if (!fs.existsSync(file)) throw new Error(`There's no Lucide icon called "${name}"`);
+  lucide[name] = (await import(pathToFileURL(file).href)).__iconData.node;
+}
+const attrs = (o) => Object.entries(o).filter(([k]) => k !== "key").map(([k, v]) => `${k}="${v}"`).join(" ");
+
+/** The shop's details for the poster badge, band and features. */
+const shop = {
+  badge: embed("public/brand/clacton-logo.png"),
+  logo: (name) => embed(`public/brands/${name}.webp`),
+  phone: "+44 7442 322362",
+  address: ["74 St. Osyth Road, Clacton-on-Sea", "Essex CO15 3BU"],
+  freeOver: 40,
+  icon: (name, size, colour) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${colour}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${lucide[name]
+      .map(([tag, a]) => `<${tag} ${attrs(a)}/>`)
+      .join("")}</svg>`,
+};
+
+/**
+ * Prices for the poster bursts come from the shop's own list, so they are always real.
+ * "from" names a category: the burst shows its lowest price for anything in stock.
+ */
+const catalog = read("src", "data", "catalog.json").products;
+function burst(b) {
+  if (!b || b.big) return b;
+  const prices = catalog.filter((p) => p.inStock && p.price > 0 && p.categories.includes(b.from) && (!b.match || new RegExp(b.match, "i").test(p.name))).map((p) => p.price);
+  if (!prices.length) throw new Error(`No prices found for the burst on "${b.from}"`);
+  return { top: b.top ?? "From", big: `£${Math.min(...prices).toFixed(2)}`, bottom: b.bottom };
+}
+
+/** A poster-style picture: one of the photo scenes, with the products and words placed on it. */
+function poster(design, size, W, H) {
+  const d = { ...design, ...(size === "phone" ? design.phone : {}) };
+  d.burst = burst(d.burst);
+  const scene = posterScenes[d.poster];
+  if (!scene) throw new Error(`There's no poster scene called "${d.poster}"`);
+  const file = `banners/scenes/${scene.file ?? d.poster}-${size === "wide" ? "wide" : "phone"}.webp`;
+  const products = d.products.map((p) => (typeof p === "string" ? { name: p } : p)).map((p) => ({ ...p, src: productImage(p.name) }));
+  return posterHtml(d, size, W, H, { ...scene, src: embed(file) }, products, shop);
+}
 
 /** Sharper banner versions of a product come first, then the shop's normal product photos. */
 function productImage(name) {
@@ -261,7 +307,7 @@ async function shoot(send, name, size, design) {
   const [W, H] = SIZES[design.kind][size];
   const id = `${name}-${size}`;
   const page = path.join(temp, `${id}.html`);
-  fs.writeFileSync(page, html(design, size, W, H));
+  fs.writeFileSync(page, design.poster ? poster(design, size, W, H) : html(design, size, W, H));
 
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });

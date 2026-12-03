@@ -14,8 +14,8 @@ const TILES = [
     tone: "bg-[#8e1b26]",
   },
   {
-    title: "Gifts for the kitchen",
-    text: "Thoughtful presents for keen cooks",
+    title: "For your kitchen",
+    text: "Quality cookware and appliances",
     href: "/category/kitchenware",
     image: "/products/preethi-popular.webp",
     tone: "bg-brand-700",

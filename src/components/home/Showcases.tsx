@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-/** Large studio photo that links to its category. */
+/** Large poster picture that links to its category. It has words and a band near its edges, so it is never cropped or zoomed. */
 function FeaturePhoto({ name, href, label }: { name: string; href: string; label: string }) {
   const src = getPicture(name);
   if (!src) return null;
@@ -20,7 +20,7 @@ function FeaturePhoto({ name, href, label }: { name: string; href: string; label
         alt=""
         fill
         sizes="(min-width:1280px) 740px, (min-width:1024px) 58vw, 100vw"
-        className="scroll-drift object-cover"
+        className="object-cover"
       />
     </Link>
   );

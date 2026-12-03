@@ -51,7 +51,7 @@ export function HeroCarousel({ banners }: { banners: HomeBanner[] }) {
               inert={i !== selected}
             >
               <Link href={b.href} draggable={false} className="block focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-brand-500">
-                <BannerImage banner={b} kind="home" alt={b.alt} first={i === 0} soon={mounted && isNext(i)} className={cn(i === selected && "hero-zoom")} />
+                <BannerImage banner={b} kind="home" alt={b.alt} first={i === 0} soon={mounted && isNext(i)} />
               </Link>
             </div>
           ))}
@@ -77,7 +77,8 @@ export function HeroCarousel({ banners }: { banners: HomeBanner[] }) {
             </button>
           ))}
 
-          <div className="absolute inset-x-0 bottom-0 flex justify-center sm:bottom-1">
+          {/* Under the banner, so they never cover its band of shop details */}
+          <div className="flex justify-center pt-2">
             {banners.map((b, i) => (
               <button key={b.name} onClick={() => go(() => api?.scrollTo(i))} aria-label={`Go to slide ${i + 1}`} aria-current={i === selected} className="group px-1.5 py-2">
                 <span
