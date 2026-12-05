@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { getHomeBanners } from "@/lib/home-banners";
 import { getBrands, getCategories, getPosts, getProducts } from "@/lib/catalog";
+import { getComboOffers } from "@/lib/combos-server";
 import { getDailyFreshProducts } from "@/lib/daily-fresh";
 import { site } from "@/lib/site";
+import { ComboOffers } from "@/components/combos/ComboOffers";
 import { ChristmasShop } from "@/components/home/ChristmasShop";
 import { ChristmasTreatsSection } from "@/components/home/ChristmasTreats";
 import { EnjoySoonSection } from "@/components/home/EnjoySoon";
@@ -31,7 +33,8 @@ const TABS = [
 ];
 
 export default async function HomePage() {
-  const [banners, categories, brands, offers, popular, kitchen, footwear, cheapestShoe, fresh, posts, ...tabResults] = await Promise.all([
+  const [combos, banners, categories, brands, offers, popular, kitchen, footwear, cheapestShoe, fresh, posts, ...tabResults] = await Promise.all([
+    getComboOffers(),
     getHomeBanners(),
     getCategories(),
     getBrands(),
@@ -68,6 +71,7 @@ export default async function HomePage() {
       </Suspense>
       <CategorySection categories={categories} />
       <PromoBanner />
+      <ComboOffers offers={combos} home />
       <ProductRailSection title="Current offers" href="/deals" linkLabel="See all offers" products={offers.items} />
       <WholesaleSection />
 
