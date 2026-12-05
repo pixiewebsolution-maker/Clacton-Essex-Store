@@ -58,7 +58,9 @@ export function posterHtml(d, size, W, H, scene, products, shop) {
   const theme = THEMES[d.theme ?? scene.theme];
   if (!theme) throw new Error(`There's no poster theme called "${d.theme ?? scene.theme}"`);
   // Home banners, promos and the large feature pictures are full posters, packed like the shop's printed ones
-  if (d.kind === "home" || d.kind === "promo" || d.kind === "feature") return fullPoster(d, size, W, H, scene, products, shop, theme);
+  // Category and brand banners are packed the same way, in the page banner's shorter shape
+  if (d.kind === "home" || d.kind === "promo" || d.kind === "feature" || (d.kind === "page" && /^(category|brand)-/.test(d.name ?? "")))
+    return fullPoster(d, size, W, H, scene, products, shop, theme);
   const phone = size !== "wide";
   const pictureOnly = d.kind === "tile" || d.kind === "feature";
   const big = d.kind === "home" || d.kind === "promo"; // these have the badge, a button and the band
@@ -272,23 +274,27 @@ const STAR = (() => {
  * WhatsApp and the shop's address.
  *
  * Wide banners keep the words in a column on the left and the products on the right. Phone banners and the
- * large feature pictures stack everything, like a printed poster.
+ * large feature pictures stack everything, like a printed poster. Category and brand banners on phones are
+ * shorter, so they leave out the row of features and keep the band to one line. A brand banner shows the
+ * brand's logo beside the shop's badge, in place of the sign-off.
  */
 function fullPoster(d, size, W, H, scene, products, shop, theme) {
-  const mode = size === "wide" ? "wide" : d.kind === "feature" ? "large" : "tall";
+  const mode = size === "wide" ? "wide" : d.kind === "feature" ? "large" : d.kind === "page" ? "short" : "tall";
   const u = mode === "wide" ? H / 900 : mode === "large" ? W / 1600 : W / 1080;
   const px = (n) => `${Math.round(n * u)}px`;
   const fit = scene[mode === "wide" ? "wide" : "phone"];
+  const tall = mode === "tall" || mode === "short"; // stacked in one column
   const ink = theme.dark ? "#ffffff" : theme.title.startsWith("linear") ? "#1d2a22" : theme.title;
   const plateTitle = theme.plateTitle ?? GOLD;
   const gradientTitle = plateTitle.startsWith("linear");
   const features = (d.features ?? SERVICES).slice(0, 4);
-  const showFeatures = d.features !== false && !(mode === "tall" && d.kind === "promo");
+  const showFeatures = d.features !== false && !(mode === "tall" && d.kind === "promo") && !(mode === "short" && !d.phoneFeatures);
   const signoff = d.signoff ?? "Freshness. Quality. Always.";
   const sizes = {
     wide: { badge: 128, kicker: 56, title: d.kind === "promo" ? 100 : 106, ribbon: 34, cta: 32, feature: 23, circle: 62, band: 112 },
     tall: { badge: 150, kicker: 58, title: 104, ribbon: 34, cta: 34, feature: 25, circle: 68, band: 0 },
     large: { badge: 160, kicker: 64, title: 136, ribbon: 36, cta: 34, feature: 27, circle: 74, band: 128 },
+    short: { badge: 116, kicker: 50, title: 92, ribbon: 30, cta: 30, feature: 22, circle: 58, band: 124 },
   }[mode];
 
   const plate = `<div class="platewrap">
@@ -307,14 +313,18 @@ ${d.text || (d.cta && mode === "wide") ? `<div class="riborow">${d.text ? `<div 
     : "";
 
   const wa = (n) => `<b class="wa" style="width:${px(n)};height:${px(n)}">${shop.icon("message-circle", Math.round(n * 0.58 * u), "#ffffff")}</b>`;
-  const deliver = `<div class="deliver">${shop.icon("truck", Math.round((mode === "tall" ? 78 : 64) * u), theme.accent)}<div><em>We deliver</em><strong>Wholesale &amp; retail</strong></div></div>`;
+  const deliver = `<div class="deliver">${shop.icon("truck", Math.round((mode === "tall" ? 78 : mode === "short" ? 56 : 64) * u), theme.accent)}<div><em>We deliver</em><strong>Wholesale &amp; retail</strong></div></div>`;
   const phoneLine = (n) => `<div class="phone">${wa(n * 1.25)}<span>${esc(shop.phone)}</span></div>`;
   const address = `<div class="addr">${shop.icon("map-pin", Math.round(34 * u), theme.accent)}<span>${esc(shop.address[0])}<br>${esc(shop.address[1])}</span></div>`;
+
+  const signoffOrLogo = d.logo
+    ? `<div class="brand" style="background:${d.logoBack ?? "#ffffff"}"><img src="${shop.logo(d.logo)}" alt=""></div>`
+    : `<div class="signoff">${esc(signoff)}</div>`;
 
   let body;
   if (mode === "wide") {
     body = `<div id="col">
-<div class="head"><div id="badge"><img src="${shop.badge}" alt=""></div><div class="signoff">${esc(signoff)}</div></div>
+<div class="head"><div id="badge"><img src="${shop.badge}" alt=""></div>${signoffOrLogo}</div>
 ${plate}
 ${featureRow}
 </div>
@@ -329,12 +339,12 @@ ${featureRow}
 <div id="band">${deliver}<i class="rule"></i>${phoneLine(44)}<i class="rule"></i><div class="signoff small">${esc(signoff)}</div></div>`;
   } else {
     body = `<div id="col">
-<div class="head"><div id="badge"><img src="${shop.badge}" alt=""></div><div class="signoff">${esc(signoff)}</div></div>
+<div class="head"><div id="badge"><img src="${shop.badge}" alt=""></div>${signoffOrLogo}</div>
 <div id="stage">${burst}</div>
 ${plate}
 ${featureRow}
 </div>
-<div id="band">${deliver}<div class="pill">${phoneLine(46)}</div></div>`;
+<div id="band">${deliver}${mode === "short" ? '<i class="rule"></i>' : ""}<div class="pill">${phoneLine(mode === "short" ? 36 : 46)}</div></div>`;
   }
 
   const data = {
@@ -350,6 +360,7 @@ ${featureRow}
   };
 
   const bandH = mode === "tall" ? null : px(sizes.band);
+  const big = (n, m) => px(mode === "tall" ? n : mode === "short" ? m : n); // sizes that differ on short phone banners
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lilita+One&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800;1,900&display=block">
 <style>
@@ -369,13 +380,15 @@ ${
     : mode === "large"
       ? `#col{left:${px(44)};right:${px(44)};top:${px(32)};bottom:${Math.round(sizes.band * u + 18 * u)}px;gap:${px(18)}}
 #stage{position:relative;flex:1;min-height:0}`
-      : `#col{left:${px(40)};right:${px(40)};top:${px(32)};bottom:${px(250)};gap:${px(16)};align-items:stretch}
+      : `#col{left:${px(40)};right:${px(40)};top:${px(mode === "short" ? 26 : 32)};bottom:${px(mode === "short" ? sizes.band + 18 : 250)};gap:${px(mode === "short" ? 12 : 16)};align-items:stretch}
 #stage{position:relative;flex:1;min-height:0}`
 }
-.head{display:flex;align-items:center;gap:${px(28)};${mode === "tall" ? "justify-content:space-between;" : ""}}
+.head{display:flex;align-items:center;gap:${px(28)};${tall ? "justify-content:space-between;" : ""}}
+.brand{flex:none;height:${px(sizes.badge)};padding:${px(16)} ${px(30)};border-radius:${px(20)};box-shadow:0 0 0 ${px(4)} ${theme.accent},0 ${px(10)} ${px(26)} rgb(0 0 0/.35)}
+.brand img{display:block;height:100%;max-width:${px(mode === "short" ? 520 : 600)};object-fit:contain}
 #badge{flex:none;height:${px(sizes.badge)};padding:${px(12)} ${px(16)};border-radius:${px(20)};background:#fff;box-shadow:0 0 0 ${px(4)} #e2b24f,0 ${px(10)} ${px(26)} rgb(0 0 0/.35)}
 #badge img{display:block;height:100%}
-.signoff{font-family:'Kaushan Script',cursive;font-size:${px(mode === "tall" ? 54 : 50)};line-height:1.05;color:${theme.dark ? theme.kicker : theme.kicker};text-shadow:0 ${px(3)} ${px(10)} rgb(0 0 0/${theme.dark ? ".5" : ".15"});${mode === "tall" ? `text-align:right;max-width:${px(560)}` : ""}}
+.signoff{font-family:'Kaushan Script',cursive;font-size:${big(54, 46)};line-height:1.05;color:${theme.kicker};text-shadow:0 ${px(3)} ${px(10)} rgb(0 0 0/${theme.dark ? ".5" : ".15"});${tall ? `text-align:right;max-width:${px(560)}` : ""}}
 .signoff.small{font-size:${px(44)};color:${theme.accent};text-shadow:none}
 .platewrap{display:flex;flex-direction:column;align-items:${mode === "wide" ? "flex-start" : "center"};${mode === "large" ? "flex:1;min-width:0" : ""}}
 .plate{position:relative;max-width:100%;padding:${px(16)} ${px(46)} ${px(d.text ? 40 : 22)};border-radius:${px(44)};background:${theme.band};border:${px(5)} solid #fff;box-shadow:0 0 0 ${px(7)} ${theme.accent},0 ${px(16)} ${px(34)} rgb(0 0 0/.4);text-align:center}
@@ -388,22 +401,22 @@ h1 span{${gradientTitle ? `background:${plateTitle};-webkit-background-clip:text
 .cta{font-weight:800;font-size:${px(sizes.cta)};line-height:1;padding:.62em 1.2em;border-radius:999px;background:${theme.cta};color:${theme.ctaInk};border:${px(3)} solid #fff;box-shadow:0 ${px(8)} ${px(18)} rgb(0 0 0/.35);white-space:nowrap}
 .features{display:flex;align-items:center;justify-content:space-evenly;gap:${px(10)};padding:${px(14)} ${px(18)};border-radius:${px(26)};background:${theme.dark ? "rgb(0 0 0/.5)" : "rgb(255 255 255/.9)"};box-shadow:0 ${px(8)} ${px(22)} rgb(0 0 0/.25);${mode === "wide" ? "align-self:stretch" : ""}}
 .f{display:flex;align-items:center;gap:${px(12)};font-weight:700;font-size:${px(sizes.feature)};line-height:1.15;color:${ink}}
-${mode === "tall" ? `.f{flex-direction:column;gap:${px(8)};text-align:center;font-size:${px(23)}}` : ""}
+${tall ? `.f{flex-direction:column;gap:${px(8)};text-align:center;font-size:${px(23)}}` : ""}
 .f b{flex:none;display:grid;place-items:center;width:${px(sizes.circle)};height:${px(sizes.circle)};border-radius:50%;background:${theme.band};box-shadow:0 0 0 ${px(3)} ${theme.accent}}
 .frule{flex:none;width:${px(2)};align-self:stretch;margin:${px(6)} 0;background:${theme.accent};opacity:.7}
-.burst{position:absolute;right:${px(mode === "wide" ? 10 : 0)};top:${px(mode === "wide" ? 10 : 0)};width:${px(mode === "tall" ? 220 : 240)};aspect-ratio:1;z-index:5;transform:rotate(-8deg);filter:drop-shadow(0 ${px(10)} ${px(16)} rgb(0 0 0/.4))}
+.burst{position:absolute;right:${px(mode === "wide" ? 10 : 0)};top:${px(mode === "wide" ? 10 : 0)};width:${big(220, 190)};aspect-ratio:1;z-index:5;transform:rotate(-8deg);filter:drop-shadow(0 ${px(10)} ${px(16)} rgb(0 0 0/.4))}
 .burst::before{content:"";position:absolute;inset:0;background:#ffd23f;clip-path:${STAR}}
 .burst::after{content:"";position:absolute;inset:${px(9)};background:linear-gradient(180deg,#e8212f,#a40d19);clip-path:${STAR}}
 .burst div{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
-.burst small{font-weight:800;font-style:italic;font-size:${px(30)};line-height:1}
-.burst strong{font-family:'Lilita One',sans-serif;font-weight:400;font-size:${px(78)};line-height:1;color:#ffe24d;filter:drop-shadow(0 ${px(3)} 0 rgb(0 0 0/.35))}
+.burst small{font-weight:800;font-style:italic;font-size:${big(30, 26)};line-height:1}
+.burst strong{font-family:'Lilita One',sans-serif;font-weight:400;font-size:${big(78, 66)};line-height:1;color:#ffe24d;filter:drop-shadow(0 ${px(3)} 0 rgb(0 0 0/.35))}
 #band{position:absolute;left:0;right:0;bottom:0;${bandH ? `height:${bandH};` : ""}display:flex;align-items:center;${mode === "tall" ? `flex-direction:column;justify-content:center;gap:${px(14)};padding:${px(22)} ${px(30)} ${px(26)};` : `justify-content:space-evenly;padding:0 ${px(30)};`}background:${theme.band};border-top:${px(5)} solid ${theme.accent};box-shadow:0 ${px(-8)} ${px(24)} rgb(0 0 0/.3);color:#fff;white-space:nowrap}
 #band .rule{flex:none;width:${px(2)};height:56%;background:${theme.accent};opacity:.6}
-.deliver{display:flex;align-items:center;gap:${px(18)}}
+.deliver{display:flex;align-items:center;gap:${px(mode === "short" ? 14 : 18)}}
 .deliver div{display:flex;flex-direction:column;line-height:1.02}
-.deliver em{font-weight:700;font-style:italic;font-size:${px(mode === "tall" ? 34 : 26)};color:#fff}
-.deliver strong{font-weight:900;font-style:italic;font-size:${px(mode === "tall" ? 56 : 40)};color:${theme.accent};letter-spacing:-.01em}
-.phone{display:flex;align-items:center;gap:${px(14)};font-weight:800;font-size:${px(mode === "tall" ? 54 : 40)};letter-spacing:-.01em}
+.deliver em{font-weight:700;font-style:italic;font-size:${big(34, 24)};color:#fff}
+.deliver strong{font-weight:900;font-style:italic;font-size:${big(56, 36)};color:${theme.accent};letter-spacing:-.01em}
+.phone{display:flex;align-items:center;gap:${px(14)};font-weight:800;font-size:${big(54, 38)};letter-spacing:-.01em}
 .wa{display:grid;place-items:center;border-radius:50%;background:#25a244;box-shadow:0 0 0 ${px(3)} #fff}
 .pill{padding:${px(8)} ${px(40)} ${px(8)} ${px(12)};border-radius:999px;background:${theme.cta};color:${theme.ctaInk};box-shadow:0 0 0 ${px(4)} #fff}
 .addr,.free{display:flex;align-items:center;gap:${px(12)};font-weight:600;font-size:${px(22)};line-height:1.25}

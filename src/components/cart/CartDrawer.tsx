@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ShoppingBasket, X } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { cartCount, cartSubtotal, useCart } from "@/store/cart";
+import { cartCount, useCart } from "@/store/cart";
+import { useBasketPrice } from "@/components/combos/ComboProvider";
+import { ComboProgress } from "@/components/combos/ComboProgress";
 import { useBulkPricing } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { delivery } from "@/lib/site";
@@ -18,7 +20,8 @@ export function CartDrawer() {
   const pricing = useBulkPricing();
   const { lines, isOpen, close } = useCart();
   const pathname = usePathname();
-  const subtotal = cartSubtotal(lines, pricing);
+  const basket = useBasketPrice(lines);
+  const subtotal = basket.subtotal;
   const count = cartCount(lines);
   const belowMinimum = subtotal < delivery.minimumOrder;
 
@@ -76,6 +79,7 @@ export function CartDrawer() {
           <>
             <div className="px-5 pt-4">
               <FreeDeliveryMeter subtotal={subtotal} />
+              <ComboProgress offers={basket.offers} onNavigate={close} className="mt-3" />
             </div>
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
               {lines.map((l) => (
@@ -87,7 +91,10 @@ export function CartDrawer() {
                 <span className="text-sm text-muted">Subtotal</span>
                 <span className="text-2xl font-bold tabular-nums">{formatPrice(subtotal)}</span>
               </div>
-              <p className="mt-0.5 text-xs text-muted">{pricing ? "Your bulk savings are included. " : ""}Delivery is added at checkout.</p>
+              <p className="mt-0.5 text-xs text-muted">
+                {basket.saving > 0 && <span className="font-semibold text-brand-700">Includes offer savings of {formatPrice(basket.saving)}. </span>}
+                {pricing ? "Your bulk savings are included. " : ""}Delivery is added at checkout.
+              </p>
               {belowMinimum && (
                 <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs font-medium text-sale">
                   Minimum order for delivery is {formatPrice(delivery.minimumOrder)}. Click and collect has no minimum.

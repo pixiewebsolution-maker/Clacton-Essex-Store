@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, Lock, ShoppingBasket, Store, Truck } from "lucide-react";
-import { cartCount, cartSubtotal, useCart } from "@/store/cart";
-import { useBulkPricing } from "@/store/wholesale";
+import { cartCount, useCart } from "@/store/cart";
+import { useBasketPrice } from "@/components/combos/ComboProvider";
+import { ComboProgress } from "@/components/combos/ComboProgress";
 import { useMounted } from "@/lib/use-mounted";
 import { delivery } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
@@ -12,9 +13,9 @@ import { FreeDeliveryMeter } from "@/components/cart/FreeDeliveryMeter";
 
 export function CartView() {
   const mounted = useMounted();
-  const pricing = useBulkPricing();
   const lines = useCart((s) => s.lines);
   const clear = useCart((s) => s.clear);
+  const basket = useBasketPrice(lines);
 
   if (!mounted) return <div className="mt-8 h-80 animate-pulse rounded-2xl bg-white shadow-card" />;
 
@@ -33,7 +34,7 @@ export function CartView() {
     );
   }
 
-  const subtotal = cartSubtotal(lines, pricing);
+  const subtotal = basket.subtotal;
   const shipping = subtotal >= delivery.freeThreshold ? 0 : delivery.fee;
 
   return (
@@ -56,11 +57,15 @@ export function CartView() {
         <div className="rounded-2xl bg-white p-6 shadow-card">
           <h2 className="text-lg font-bold">Order summary</h2>
           <FreeDeliveryMeter subtotal={subtotal} className="mt-4" />
+          <ComboProgress offers={basket.offers} className="mt-4" />
           <dl className="mt-5 space-y-2.5 text-[17px]">
             <div className="flex justify-between">
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
             </div>
+            {basket.saving > 0 && (
+              <p className="-mt-1.5 text-sm font-semibold text-brand-700">Includes offer savings of {formatPrice(basket.saving)}</p>
+            )}
             <div className="flex justify-between">
               <dt className="flex items-center gap-1.5 text-muted">
                 <Truck className="size-4" /> Delivery

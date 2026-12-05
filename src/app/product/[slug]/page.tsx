@@ -14,6 +14,7 @@ import { Gallery } from "@/components/product/Gallery";
 import { Price } from "@/components/product/Price";
 import { ProductBadges } from "@/components/product/Badges";
 import { ProductDatesPanel } from "@/components/product/ProductDates";
+import { ComboPanel } from "@/components/combos/ComboPanel";
 import { BuyBox } from "@/components/product/BuyBox";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -122,6 +123,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
               {product.offerText && (
                 <p className="mt-3 rounded-xl bg-brand-50 px-3.5 py-2.5 text-sm font-bold text-brand-700">{product.offerText}</p>
               )}
+              <ComboPanel id={product.id} />
               <ProductDatesPanel dates={product.dates} />
               <BuyBox key={product.id} product={product} />
               <ul className="mt-5 grid gap-3 border-t border-line pt-5 text-[15px] sm:grid-cols-2">

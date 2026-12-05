@@ -244,7 +244,7 @@ export interface WooOrderInput {
   status?: string;
   billing: Record<string, string>;
   shipping: Record<string, string>;
-  /** subtotal and total are only sent for wholesale lines, to record the discounted price */
+  /** subtotal and total are only sent for discounted lines (wholesale or combo offers), to record the price paid */
   line_items: {
     product_id: number;
     quantity: number;

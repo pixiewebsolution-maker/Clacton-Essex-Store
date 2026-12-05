@@ -3,20 +3,26 @@
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import type { CartLine } from "@/lib/types";
-import { lineTotal, nextWholesaleTier, unitPrice, wholesaleTier } from "@/lib/wholesale";
+import { dealShortLabel } from "@/lib/combos";
+import { nextWholesaleTier, unitPrice } from "@/lib/wholesale";
 import { MAX_PER_LINE, useCart } from "@/store/cart";
 import { useBulkPricing } from "@/store/wholesale";
 import { cn, formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product/ProductImage";
+import { useBasketPrice } from "@/components/combos/ComboProvider";
 
 export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; compact?: boolean; onNavigate?: () => void }) {
   const setQuantity = useCart((s) => s.setQuantity);
   const remove = useCart((s) => s.remove);
   const pricing = useBulkPricing();
-  const tier = wholesaleTier(line, line.quantity, pricing);
-  const next = nextWholesaleTier(line, line.quantity, pricing);
+  const priced = useBasketPrice(useCart((s) => s.lines)).lines[line.key];
+  const offer = priced?.offer ?? null;
+  const tier = priced?.tier ?? null;
+  // Products in a combo offer don't get bulk discounts as well
+  const next = offer ? null : nextWholesaleTier(line, line.quantity, pricing);
   const max = line.maxQuantity ?? MAX_PER_LINE;
-  const unit = unitPrice(line, line.quantity, pricing);
+  const unit = offer ? line.price : unitPrice(line, line.quantity, pricing);
+  const total = priced?.total ?? line.price * line.quantity;
 
   return (
     <li className="flex gap-3.5 py-4">
@@ -48,6 +54,11 @@ export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; co
           <span className={tier ? "text-brand-600" : undefined}>{formatPrice(unit)} each</span>
         </p>
         {tier && <p className="mt-0.5 text-xs font-bold text-brand-600">Bulk saving of {tier.off}% applied</p>}
+        {offer && (
+          <p className="mt-1 text-xs font-semibold">
+            <span className="rounded-md bg-brand-50 px-1.5 py-0.5 text-brand-700">{dealShortLabel(offer.deal)}</span>
+          </p>
+        )}
         {next && next.min <= max && next.min - line.quantity <= 6 && (
           <p className="mt-0.5 text-xs font-semibold text-muted">
             Add {next.min - line.quantity} more to save {next.off}%
@@ -68,7 +79,10 @@ export function CartLineItem({ line, compact, onNavigate }: { line: CartLine; co
               <Plus className="size-3.5" />
             </button>
           </div>
-          <span className="text-[17px] font-bold tabular-nums">{formatPrice(lineTotal(line, line.quantity, pricing))}</span>
+          <span className="text-right tabular-nums">
+            {priced && priced.saving > 0 && <span className="mr-1.5 text-xs font-semibold text-muted line-through">{formatPrice(priced.full)}</span>}
+            <span className="text-[17px] font-bold">{formatPrice(total)}</span>
+          </span>
         </div>
       </div>
     </li>

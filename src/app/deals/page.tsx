@@ -4,12 +4,15 @@ import { Suspense } from "react";
 import { Gift, Scissors, Wallet } from "lucide-react";
 import { ListingSkeleton, ProductListing } from "@/components/shop/ProductListing";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ComboOffers } from "@/components/combos/ComboOffers";
+import { getComboOffers } from "@/lib/combos-server";
 import { hrefWith } from "@/lib/query";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Offers",
-  description: "Price cuts, Wallet Savers and multi-buys from across the shop, updated regularly.",
+  description: "Mix and match offers, price cuts, Wallet Savers and multi-buys from across the shop, updated regularly.",
 };
 
 const FILTERS = [
@@ -38,7 +41,8 @@ async function Results({ searchParams }: { searchParams: PageProps<"/deals">["se
   );
 }
 
-export default function DealsPage(props: PageProps<"/deals">) {
+export default async function DealsPage(props: PageProps<"/deals">) {
+  const offers = await getComboOffers();
   return (
     <>
       <PageHeader
@@ -47,7 +51,9 @@ export default function DealsPage(props: PageProps<"/deals">) {
         description="Savings across the shop, while stocks last."
         banner="page-offers"
       />
-      <section className="container-x pt-10">
+      <ComboOffers offers={offers} />
+      <section className={offers.length ? "container-x pt-20" : "container-x pt-10"}>
+        {offers.length > 0 && <SectionHeading title="More offers" />}
         <Suspense fallback={<ListingSkeleton />}>
           <Results searchParams={props.searchParams} />
         </Suspense>

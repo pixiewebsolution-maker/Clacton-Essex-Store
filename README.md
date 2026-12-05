@@ -105,7 +105,8 @@ and About pages have no text, and are listed in `src/data/pictures.json`.
 Every banner and picture except the `feature-about` photo and `backdrop` is made in the style of the shop's printed
 posters, which are kept in `banners/reference/` as the model.
 
-Home banners, promos and the large `feature-*` pictures are full posters, packed like the printed ones:
+Home banners, promos, the large `feature-*` pictures and the `category-*` and `brand-*` banners are full posters,
+packed like the printed ones:
 
 - the shop's badge and a script sign-off
 - the products standing large in the scene
@@ -113,7 +114,10 @@ Home banners, promos and the large `feature-*` pictures are full posters, packed
 - a row of four features
 - a band with "We deliver wholesale & retail", the WhatsApp number and, on wide banners, the address
 
-Category, page and brand banners are lighter: a script line, a headline and a ribbon on the scene. Category
+Category and brand banners on phones are shorter, so they leave out the row of features and keep the band to one
+line. A brand banner shows the brand's logo beside the shop's badge, in place of the sign-off.
+
+The other page banners (`page-*`) are lighter: a script line, a headline and a ribbon on the scene. Category
 pictures (tiles) show only the products in the scene.
 
 | Setting | What it does |
@@ -127,6 +131,8 @@ pictures (tiles) show only the products in the scene.
 | `burst` | Full posters only: a star with a price. `{"from": "footwear"}` shows the lowest in-stock price in that category, read from `src/data/catalog.json`, so it's always real. `match` limits it to product names containing those words. |
 | `signoff` | Full posters only: the script line beside the badge. Defaults to "Freshness. Quality. Always." from the shop's posters. |
 | `products` | `name`, `h` (how tall it is compared with the others) and, on full posters, `gap` (a negative number overlaps the product before it) |
+| `logo` | Brand banners: the logo file in `public/brands/`. `logoBack` sets the colour behind it. |
+| `phoneFeatures` | Category and brand banners: `true` shows the row of features on the phone version too |
 | `phone` | A different set of products for the phone version |
 
 Each scene in `posterScenes` has its colours (`theme`, from `banners/poster.mjs`) and, for the wide and phone
@@ -320,6 +326,39 @@ Tested with WooCommerce on a temporary local site: applications, approval, passw
 prices and orders. **Emails, Stripe payments and the live server still need testing.** Ask the shop's accountant to
 check the VAT on discounted orders.
 
+## Combo offers
+
+Staff can run mix-and-match offers on chosen products, such as **any 3 for £5** (with a better price for more,
+such as any 5 for £8) or **buy 2, get 1 free**. Customers can mix any products in the same offer.
+
+**Set up**
+
+1. Copy `wordpress/clacton-combos.php` to `wp-content/mu-plugins/`. It uses the settings from
+   `headless-revalidate.php` to refresh the website, so install that too.
+2. In WooCommerce > **Combo offers**, add an offer: give it a name (shown on the website), choose the deal, then
+   pick products or whole categories. First and last days are optional. Publish it to put it on the website, or
+   switch it to Draft to pause it.
+
+**How it works**
+
+- Products in an offer show its price on their cards and product page. Each offer has its own section on the Offers
+  page, which the basket links to.
+- The basket groups items in the way that saves the customer the most, never charges more than the normal prices,
+  and says what to add for the next saving, such as "Add 1 more to get 3 for £5".
+- Checkout fetches the offers from WordPress again and works out the prices itself. If the total has changed, the
+  customer sees the new one before they can order. If WordPress can't be reached, the order isn't placed.
+- WooCommerce orders show the offer price on each item, with an "Offer" note, and the total saving in the
+  `_ces_combo_savings` field. Stripe shows the same prices.
+- A product can be in one offer at a time. If it's in more than one, the oldest offer is used.
+- Products in an offer don't get wholesale bulk discounts as well.
+- Saving an offer updates the website within seconds. Offers that start or end on a date can take up to an hour to
+  appear or disappear, but checkout always uses the right ones.
+- The offers only apply to orders placed on the website, because WooCommerce's own basket isn't used.
+- Without WordPress, two sample offers (snack packets and pickles) show while running `npm run dev`, from
+  `src/data/combos-sample.json`. They never show on the live site.
+
+The plugin hasn't been tested on a WordPress site yet. Try it on a staging copy before launch.
+
 ## Before launch (TODO)
 
 - Set the real wholesale rates, quantities and eligible products in WordPress, then test a full application and order
@@ -335,7 +374,7 @@ check the VAT on discounted orders.
 - Confirm the Preethi mixer's exact model, voltage, plug and UK compliance
 - Confirm the Pigeon InstaMini's exact model and price. The sheet lists a price of £26.80 and VAT of £5.80, which
   don't match a VAT-inclusive price at 20%. The product page currently says the price includes 20% VAT.
-- Confirm the rules for "2 + 1" offers. The basket doesn't apply them automatically.
+- Confirm the rules for the "2 + 1" offer packs. To have the basket apply them, set them up as combo offers.
 - Keep written permission for brand images on file, and replace the Flipkart photo: see `IMAGE-SOURCES.md`
 - Confirm the returns and cancellation policy, and provide food allergen information
 
@@ -353,8 +392,10 @@ src/lib/catalog.ts       cached data facade (WooCommerce or local JSON)
 src/lib/woocommerce.ts   Store API + REST API + WP posts client
 src/lib/wholesale.ts     bulk price calculation (contains no rates)
 src/lib/wholesale-server.ts  wholesale login and the private connection to WordPress
+src/lib/combos.ts        combo offer pricing for the basket and checkout
+src/lib/combos-server.ts loads combo offers from WordPress
 src/lib/checkout.ts      shared Zod schema, totals, delivery rules
-src/components/          layout, product, cart, shop, home sections
+src/components/          layout, product, cart, combos, shop, home sections
 scripts/import-csv.mjs   raw CSV to catalog.json + WooCommerce import CSV
-wordpress/               WooCommerce import file + mu-plugin
+wordpress/               WooCommerce import file + mu-plugins (storefront bridge, wholesale, combo offers)
 ```

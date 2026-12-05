@@ -3,8 +3,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { CartLine, Product } from "@/lib/types";
-import { lineTotal, type BulkPricing } from "@/lib/wholesale";
-import { round2 } from "@/lib/utils";
 
 interface CartState {
   lines: CartLine[];
@@ -85,5 +83,4 @@ export const useCart = create<CartState>()(
 );
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.quantity, 0);
-export const cartSubtotal = (lines: CartLine[], pricing: BulkPricing | null) =>
-  round2(lines.reduce((n, l) => n + lineTotal(l, l.quantity, pricing), 0));
+// Basket totals, with combo offers and bulk discounts: useBasketPrice in src/components/combos/ComboProvider.tsx

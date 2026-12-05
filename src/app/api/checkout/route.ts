@@ -6,14 +6,16 @@ import { delivery, site } from "@/lib/site";
 import { stripe, stripeEnabled } from "@/lib/stripe";
 import { wooCreateOrder, wooOrdersEnabled, wooEnabled } from "@/lib/woocommerce";
 import { ukDate } from "@/lib/today";
-import { formatPrice, round2 } from "@/lib/utils";
-import { lineTotal, unitPrice, wholesaleTier } from "@/lib/wholesale";
+import { formatPrice } from "@/lib/utils";
+import { dealLabel, priceBasket, type ComboOffer } from "@/lib/combos";
+import { getComboOffersForCheckout } from "@/lib/combos-server";
 import { getWholesaleSession } from "@/lib/wholesale-server";
 
 /**
  * Creates the order. Prices are always recalculated here from the catalogue:
  * the browser only sends product IDs and quantities.
  * Bulk discounts also need an approved wholesale customer, checked with WordPress for every order.
+ * Combo offers are fetched from WordPress again too.
  */
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -56,7 +58,20 @@ export async function POST(request: NextRequest) {
 
   const wholesale = await getWholesaleSession();
   const pricing = wholesale?.pricing ?? null;
-  const subtotal = round2(lines.reduce((n, l) => n + lineTotal(l.product, l.quantity, pricing), 0));
+  let offers: ComboOffer[];
+  try {
+    offers = await getComboOffersForCheckout();
+  } catch (err) {
+    console.error(err);
+    return Response.json({ error: "We couldn't check today's offers just now. Please try again or call us." }, { status: 502 });
+  }
+  const basket = priceBasket(
+    lines.map((l, i) => ({ key: String(i), id: l.product.id, price: l.product.price, regularPrice: l.product.regularPrice, quantity: l.quantity })),
+    offers,
+    pricing,
+  );
+  const priced = lines.map((l, i) => ({ ...l, ...basket.lines[String(i)] }));
+  const subtotal = basket.subtotal;
   if (data.method === "delivery" && subtotal < delivery.minimumOrder) {
     return Response.json({ error: `Minimum order for delivery is ${formatPrice(delivery.minimumOrder)}.` }, { status: 422 });
   }
@@ -66,6 +81,7 @@ export async function POST(request: NextRequest) {
       {
         error: `Your total is now ${formatPrice(total)}. Please check your order, then place it again.`,
         prices: products.map(({ id, price, regularPrice }) => ({ id, price, regularPrice })),
+        offers,
       },
       { status: 409, headers: { "Cache-Control": "private, no-store" } },
     );
@@ -102,17 +118,19 @@ export async function POST(request: NextRequest) {
         status: isCard ? "pending" : "processing",
         billing: { ...address, email: data.email, phone: data.phone },
         shipping: address,
-        line_items: lines.map((l) => ({
-          product_id: l.product.id,
-          quantity: l.quantity,
-          ...(wholesaleTier(l.product, l.quantity, pricing)
-            ? {
-                subtotal: round2(l.product.price * l.quantity).toFixed(2),
-                total: lineTotal(l.product, l.quantity, pricing).toFixed(2),
-              }
-            : {}),
-          ...(l.option ? { meta_data: [{ key: "Size", value: l.option }] } : {}),
-        })),
+        line_items: priced.map((l) => {
+          const meta = [
+            ...(l.option ? [{ key: "Size", value: l.option }] : []),
+            ...(l.offer ? [{ key: "Offer", value: `${l.offer.title}: ${dealLabel(l.offer.deal)}` }] : []),
+          ];
+          return {
+            product_id: l.product.id,
+            quantity: l.quantity,
+            // WooCommerce shows the difference as the discount on this item
+            ...(l.total !== l.full ? { subtotal: l.full.toFixed(2), total: l.total.toFixed(2) } : {}),
+            ...(meta.length ? { meta_data: meta } : {}),
+          };
+        }),
         shipping_lines: [
           {
             method_id: data.method === "delivery" ? "flat_rate" : "local_pickup",
@@ -127,6 +145,7 @@ export async function POST(request: NextRequest) {
           { key: "_fulfilment_slot", value: data.slot },
           { key: "_created_via_storefront", value: "nextjs" },
           ...(wholesale ? [{ key: "_ces_wholesale_order", value: "yes" }] : []),
+          ...(basket.saving > 0 ? [{ key: "_ces_combo_savings", value: basket.saving.toFixed(2) }] : []),
         ],
       });
       orderId = order.id;
@@ -149,18 +168,25 @@ export async function POST(request: NextRequest) {
         customer_email: data.email,
         client_reference_id: orderId ? String(orderId) : orderNumber,
         line_items: [
-          ...lines.map((l) => ({
-            quantity: l.quantity,
-            price_data: {
-              currency: "gbp",
-              unit_amount: Math.round(unitPrice(l.product, l.quantity, pricing) * 100),
-              product_data: {
-                name: l.option ? `${l.product.name} (${l.option})` : l.product.name,
-                // Stripe needs absolute image URLs
-                ...(l.product.image?.startsWith("https://") ? { images: [l.product.image] } : {}),
+          ...priced.map((l) => {
+            const name = l.option ? `${l.product.name} (${l.option})` : l.product.name;
+            const amount = Math.round(l.total * 100);
+            // Stripe charges whole pence per item. If an offer leaves a line that doesn't split evenly, charge it as one.
+            const even = amount % l.quantity === 0;
+            return {
+              quantity: even ? l.quantity : 1,
+              price_data: {
+                currency: "gbp",
+                unit_amount: even ? amount / l.quantity : amount,
+                product_data: {
+                  name: even ? name : `${l.quantity} × ${name}`,
+                  ...(l.offer ? { description: `${l.offer.title}: ${dealLabel(l.offer.deal)}` } : {}),
+                  // Stripe needs absolute image URLs
+                  ...(l.product.image?.startsWith("https://") ? { images: [l.product.image] } : {}),
+                },
               },
-            },
-          })),
+            };
+          }),
           ...(shipping > 0
             ? [{ quantity: 1, price_data: { currency: "gbp", unit_amount: Math.round(shipping * 100), product_data: { name: "Local delivery" } } }]
             : []),

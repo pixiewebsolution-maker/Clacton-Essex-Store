@@ -7,6 +7,7 @@ import { useBulkPricing } from "@/store/wholesale";
 import { lineKey, useCart } from "@/store/cart";
 import { useMounted } from "@/lib/use-mounted";
 import { cn, formatPrice } from "@/lib/utils";
+import { useOfferFor } from "@/components/combos/ComboProvider";
 import { AddToCart } from "./AddToCart";
 import { WishlistButton } from "./WishlistButton";
 
@@ -14,6 +15,8 @@ import { WishlistButton } from "./WishlistButton";
 export function BuyBox({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
   const pricing = useBulkPricing();
+  // Products in a combo offer don't get bulk discounts as well
+  const offer = useOfferFor(product.id);
   return (
     <div className="mt-5">
       {product.sizes?.length ? (
@@ -36,7 +39,7 @@ export function BuyBox({ product }: { product: Product }) {
         </fieldset>
       ) : null}
 
-      {pricing && isWholesale(product, pricing) && product.inStock && <BulkPrices product={product} pricing={pricing} />}
+      {pricing && !offer && isWholesale(product, pricing) && product.inStock && <BulkPrices product={product} pricing={pricing} />}
 
       <div className="flex gap-3">
         <AddToCart product={product} option={size} variant="page" className="flex-1" />

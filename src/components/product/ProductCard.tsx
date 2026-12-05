@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { brandName } from "@/lib/brand-names";
 import { cn } from "@/lib/utils";
+import { ComboNote } from "@/components/combos/ComboNote";
 import { BulkNote } from "./BulkNote";
 import { CardDate } from "./ProductDates";
 import { ProductImage } from "./ProductImage";
@@ -41,7 +42,7 @@ export function ProductCard({ product, priority, className }: { product: Product
           <Price price={product.price} regularPrice={product.regularPrice} />
           <p className="mt-0.5 min-h-[1.25rem] text-xs font-semibold">
             <BulkNote id={product.id} price={product.price} regularPrice={product.regularPrice} stock={product.stock}>
-              {note && <span className="text-brand-500">{note}</span>}
+              <ComboNote id={product.id}>{note && <span className="text-brand-500">{note}</span>}</ComboNote>
             </BulkNote>
           </p>
           <div className="relative z-10 mt-2.5">

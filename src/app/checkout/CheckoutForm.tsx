@@ -9,13 +9,14 @@ import { toast } from "sonner";
 import { Banknote, CreditCard, Loader2, Lock, MapPin, ShoppingBasket, Store, Truck } from "lucide-react";
 import { checkoutSchema, totals, upcomingDays, type CheckoutData, type CheckoutInput } from "@/lib/checkout";
 import { delivery, site } from "@/lib/site";
-import { lineTotal, wholesaleTier } from "@/lib/wholesale";
-import { cartSubtotal, useCart } from "@/store/cart";
-import { useBulkPricing, useWholesale } from "@/store/wholesale";
+import { dealShortLabel } from "@/lib/combos";
+import { useCart } from "@/store/cart";
+import { useWholesale } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { cn, formatPrice } from "@/lib/utils";
 import { ProductImage } from "@/components/product/ProductImage";
 import { Field } from "@/components/ui/Field";
+import { useBasketPrice, useComboOffers } from "@/components/combos/ComboProvider";
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
@@ -31,13 +32,14 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
   const mounted = useMounted();
-  const pricing = useBulkPricing();
   const router = useRouter();
   const params = useSearchParams();
   const lines = useCart((s) => s.lines);
   const clear = useCart((s) => s.clear);
   const reprice = useCart((s) => s.reprice);
   const refreshWholesale = useWholesale((s) => s.refresh);
+  const { setOffers } = useComboOffers();
+  const basket = useBasketPrice(lines);
   const [submitting, setSubmitting] = useState(false);
   const days = useMemo(() => (mounted ? upcomingDays(6) : []), [mounted]);
 
@@ -92,7 +94,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
     );
   }
 
-  const subtotal = cartSubtotal(lines, pricing);
+  const subtotal = basket.subtotal;
   const t = totals(method, subtotal);
   const belowMinimum = method === "delivery" && subtotal < delivery.minimumOrder;
 
@@ -106,6 +108,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
           reprice(json.prices);
           await refreshWholesale();
         }
+        if (json.offers) setOffers(json.offers);
         if (json.issues) {
           for (const issue of json.issues) if (issue.path?.[0]) setError(issue.path[0], { message: issue.message });
         }
@@ -282,9 +285,10 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
                 <span className="min-w-0 flex-1 text-[15px] font-semibold">
                   <span className="line-clamp-2">{l.name}</span>
                   {l.option && <span className="block text-xs text-muted">{l.option}</span>}
-                  {wholesaleTier(l, l.quantity, pricing) && <span className="block text-xs text-brand-600">Bulk saving applied</span>}
+                  {basket.lines[l.key]?.tier && <span className="block text-xs text-brand-600">Bulk saving applied</span>}
+                  {basket.lines[l.key]?.offer && <span className="block text-xs text-brand-600">{dealShortLabel(basket.lines[l.key].offer!.deal)}</span>}
                 </span>
-                <span className="text-sm font-bold tabular-nums">{formatPrice(lineTotal(l, l.quantity, pricing))}</span>
+                <span className="text-sm font-bold tabular-nums">{formatPrice(basket.lines[l.key]?.total ?? l.price * l.quantity)}</span>
               </li>
             ))}
           </ul>
@@ -293,6 +297,7 @@ export function CheckoutForm({ cardEnabled }: { cardEnabled: boolean }) {
               <dt className="text-muted">Subtotal</dt>
               <dd className="font-semibold tabular-nums">{formatPrice(t.subtotal)}</dd>
             </div>
+            {basket.saving > 0 && <p className="-mt-1 text-sm font-semibold text-brand-700">Includes offer savings of {formatPrice(basket.saving)}</p>}
             <div className="flex justify-between">
               <dt className="text-muted">{method === "delivery" ? "Delivery" : "Collection"}</dt>
               <dd className="font-semibold">{t.shipping ? formatPrice(t.shipping) : <span className="text-brand-600">Free</span>}</dd>

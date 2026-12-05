@@ -355,16 +355,16 @@
       "title": "Footwear",
       "text": "Comfortable styles for every day",
       "products": [
-        {"name": "fw-nexo-6501-grey", "h": 0.6},
-        {"name": "fw-stylo-2006-red", "h": 0.56},
-        {"name": "fw-tovis-4126-cream", "h": 0.6},
-        {"name": "fw-helixo-6873-black", "h": 0.56}
+        {"name": "fw-nexo-6501-grey", "h": 0.8},
+        {"name": "fw-tovis-4126-cream", "h": 0.84, "gap": -0.14},
+        {"name": "fw-stylo-2006-red", "h": 0.76, "gap": -0.14},
+        {"name": "fw-helixo-6873-black", "h": 0.76, "gap": -0.14}
       ],
       "phone": {
         "products": [
-          {"name": "fw-nexo-6501-grey", "h": 0.6},
-          {"name": "fw-tovis-4126-cream", "h": 0.6},
-          {"name": "fw-stylo-2006-red", "h": 0.56}
+          {"name": "fw-nexo-6501-grey", "h": 0.92},
+          {"name": "fw-tovis-4126-cream", "h": 0.96, "gap": -0.16},
+          {"name": "fw-stylo-2006-red", "h": 0.88, "gap": -0.16}
         ]
       }
     },
@@ -657,9 +657,10 @@
       "logo": "tilda",
       "poster": "rice",
       "title": "Tilda",
-      "text": "Basmati rice",
+      "text": "Basmati and easy cook rice",
       "products": [
-        {"name": "tilda-pure"}
+        {"name": "tilda-pure"},
+        {"name": "tilda-easy-cook"}
       ]
     },
     "brand-khanum": {
@@ -701,7 +702,8 @@
       "title": "Preethi",
       "text": "Mixer grinders",
       "products": [
-        {"name": "preethi-popular"}
+        {"name": "preethi-popular"},
+        {"name": "preethi-prime", "h": 0.92}
       ]
     },
     "brand-nexo": {
@@ -711,9 +713,10 @@
       "title": "Nexo",
       "text": "Sandals and everyday shoes",
       "products": [
-        {"name": "cutout-nexo-8015-blue", "h": 0.68},
-        {"name": "cutout-nexo-6132-beige", "h": 0.68},
-        {"name": "cutout-nexo-4007-black", "h": 0.68}
+        {"name": "fw-nexo-6501-grey", "h": 0.84},
+        {"name": "cutout-nexo-8015-blue", "h": 0.84, "gap": -0.14},
+        {"name": "cutout-nexo-6132-beige", "h": 0.84, "gap": -0.14},
+        {"name": "cutout-nexo-4007-black", "h": 0.84, "gap": -0.14}
       ]
     },
     "brand-stylo": {
@@ -723,7 +726,7 @@
       "title": "Stylo",
       "text": "Soft-cushion sandals",
       "products": [
-        {"name": "cutout-stylo-2006-red", "h": 0.68}
+        {"name": "cutout-stylo-2006-red", "h": 0.9}
       ]
     },
     "brand-kasilas": {
@@ -733,8 +736,8 @@
       "title": "Kasilas",
       "text": "Everyday sandals",
       "products": [
-        {"name": "footwear-kasilas-303-blue", "h": 0.68},
-        {"name": "footwear-kasilas-303-black", "h": 0.68}
+        {"name": "footwear-kasilas-303-blue", "h": 0.9},
+        {"name": "footwear-kasilas-303-black", "h": 0.9, "gap": -0.12}
       ]
     },
     "brand-helixo": {
@@ -744,8 +747,8 @@
       "title": "Helixo",
       "text": "Slim-strap sandals",
       "products": [
-        {"name": "footwear-helixo-6873-black", "h": 0.68},
-        {"name": "footwear-helixo-6873-white", "h": 0.68}
+        {"name": "footwear-helixo-6873-black", "h": 0.9},
+        {"name": "footwear-helixo-6873-white", "h": 0.9, "gap": -0.12}
       ]
     },
     "brand-ebaxo": {
@@ -755,8 +758,8 @@
       "title": "Ebaxo",
       "text": "Slip-on sandals",
       "products": [
-        {"name": "footwear-ebaxo-828-black", "h": 0.68},
-        {"name": "footwear-ebaxo-828-peach", "h": 0.68}
+        {"name": "footwear-ebaxo-828-black", "h": 0.9},
+        {"name": "footwear-ebaxo-828-peach", "h": 0.9, "gap": -0.12}
       ]
     },
     "backdrop": {

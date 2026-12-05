@@ -10,6 +10,8 @@ import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { WholesaleLoader } from "@/components/wholesale/WholesaleLoader";
 import { Snowfall } from "@/components/season/ChristmasDecor";
+import { ComboProvider } from "@/components/combos/ComboProvider";
+import { getComboOffers } from "@/lib/combos-server";
 import { christmasThemeOn } from "@/lib/season";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700", "800"], display: "swap" });
@@ -56,7 +58,7 @@ const storeJsonLd = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const christmas = await christmasThemeOn();
+  const [christmas, offers] = await Promise.all([christmasThemeOn(), getComboOffers()]);
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" data-season={christmas ? "christmas" : undefined} className={poppins.variable}>
       <body className="flex min-h-dvh flex-col">
@@ -64,16 +66,18 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only z-[100] rounded-lg bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
-        <Header christmas={christmas} />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer christmas={christmas} />
-        {christmas && <Snowfall />}
-        <MobileTabBar />
-        <WhatsAppFloat />
-        <CartDrawer />
-        <WholesaleLoader />
+        <ComboProvider offers={offers}>
+          <Header christmas={christmas} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer christmas={christmas} />
+          {christmas && <Snowfall />}
+          <MobileTabBar />
+          <WhatsAppFloat />
+          <CartDrawer />
+          <WholesaleLoader />
+        </ComboProvider>
         <Toaster
           position="top-center"
           offset={{ top: 124 }}

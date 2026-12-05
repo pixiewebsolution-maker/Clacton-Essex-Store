@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
-import { cartCount, cartSubtotal, useCart } from "@/store/cart";
+import { cartCount, useCart } from "@/store/cart";
+import { useBasketPrice } from "@/components/combos/ComboProvider";
 import { useWishlist } from "@/store/wishlist";
-import { useBulkPricing } from "@/store/wholesale";
 import { useMounted } from "@/lib/use-mounted";
 import { formatPrice } from "@/lib/utils";
 
@@ -19,12 +19,12 @@ function Dot({ n }: { n: number }) {
 
 export function HeaderActions() {
   const mounted = useMounted();
-  const pricing = useBulkPricing();
   const lines = useCart((s) => s.lines);
   const open = useCart((s) => s.open);
   const saved = useWishlist((s) => s.items.length);
   const count = mounted ? cartCount(lines) : 0;
-  const total = mounted ? cartSubtotal(lines, pricing) : 0;
+  const basket = useBasketPrice(lines);
+  const total = mounted ? basket.subtotal : 0;
 
   return (
     <div className="flex items-center justify-end gap-2 lg:gap-3">

@@ -307,7 +307,7 @@ async function shoot(send, name, size, design) {
   const [W, H] = SIZES[design.kind][size];
   const id = `${name}-${size}`;
   const page = path.join(temp, `${id}.html`);
-  fs.writeFileSync(page, design.poster ? poster(design, size, W, H) : html(design, size, W, H));
+  fs.writeFileSync(page, design.poster ? poster({ ...design, name }, size, W, H) : html(design, size, W, H));
 
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
