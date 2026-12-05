@@ -31,6 +31,9 @@ export const site = {
   locale: "en-GB",
 } as const;
 
+/** The shop's message for the season. It shows only while the Christmas theme is on. */
+export const SEASON_CAPTION = "Enjoy your Christmas and New Year shopping this festive season with the Clacton digital platform";
+
 /** Delivery & fulfilment rules, server re-checks these at checkout. */
 export const delivery = {
   freeThreshold: 40, // free local delivery over £40

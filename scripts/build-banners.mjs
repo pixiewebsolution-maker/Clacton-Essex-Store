@@ -98,7 +98,7 @@ function poster(design, size, W, H) {
 
 /** Sharper banner versions of a product come first, then the shop's normal product photos. */
 function productImage(name) {
-  const file = [`banners/products/${name}.webp`, `public/categories/${name}.webp`, `public/products/${name}.webp`, `public/photos/${name}.webp`].find((p) =>
+  const file = [`banners/products/${name}.webp`, `banners/art/${name}.webp`, `public/categories/${name}.webp`, `public/products/${name}.webp`, `public/photos/${name}.webp`].find((p) =>
     fs.existsSync(path.join(root, p)),
   );
   if (!file) throw new Error(`No image found for "${name}"`);
@@ -348,7 +348,7 @@ try {
     const files = {};
     for (const size of Object.keys(SIZES[design.kind])) files[size] = await shoot(chrome.send, name, size, design);
     if (files.wide) {
-      const alt = [design.title, design.text, design.cta].filter(Boolean).join(". ");
+      const alt = design.alt ?? [design.title, design.text, design.cta].filter(Boolean).join(". ");
       list.banners[name] = { ...(design.href && { href: design.href }), ...(design.from && { from: design.from }), ...(design.until && { until: design.until }), alt, ...files };
     } else {
       pictures[name] = files.square ?? files.large;

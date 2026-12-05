@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { christmasThemeOn } from "@/lib/season";
+import { SEASON_CAPTION } from "@/lib/site";
 import { ChristmasTree } from "@/components/season/ChristmasDecor";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -10,7 +11,7 @@ const TILES = [
     title: "Christmas treats",
     text: "Sweet things for the festive table",
     href: "/christmas",
-    image: "/products/cm-plum-cake.webp",
+    image: "/products/ajmi-rich-plum-cake.webp",
     tone: "bg-[#8e1b26]",
   },
   {
@@ -46,7 +47,7 @@ export async function ChristmasShop() {
           <h2 id="christmas-shop-heading" className="section-title text-[32px] leading-[1.1] text-balance sm:text-[46px]">
             Christmas starts here
           </h2>
-          <p className="mt-3 max-w-xl text-lg text-muted">Festive favourites and thoughtful gifts, all in one place.</p>
+          <p className="mt-4 max-w-3xl text-xl leading-snug font-semibold text-balance text-[#8e1b26] sm:text-[26px]">{SEASON_CAPTION}</p>
         </div>
       </div>
       <Reveal stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

@@ -73,14 +73,24 @@
       "from": "2026-11-24",
       "until": "2026-12-25",
       "poster": "xmas-red",
-      "kicker": "Celebrate",
-      "title": "Christmas and New Year",
-      "text": "Festive cakes and treats for every table",
+      "kicker": "Enjoy your festive season",
+      "title": "Christmas & New Year shopping",
+      "text": "with the Clacton digital platform",
       "cta": "Shop Christmas treats",
+      "alt": "Enjoy your festive season Christmas and New Year shopping with the Clacton digital platform. Shop Christmas treats",
+      "features": false,
       "products": [
-        {"name": "cm-plum-cake"},
-        {"name": "bakemill-plum-cake", "h": 0.84}
-      ]
+        {"name": "ajmi-dates-cashew-cake", "h": 0.66},
+        {"name": "ajmi-rich-plum-cake", "h": 0.84, "gap": -0.26},
+        {"name": "santa", "h": 1, "gap": -0.2}
+      ],
+      "phone": {
+        "products": [
+          {"name": "ajmi-dates-cashew-cake", "h": 0.66},
+          {"name": "ajmi-rich-plum-cake", "h": 0.84, "gap": -0.12},
+          {"name": "santa", "h": 1, "gap": -0.1}
+        ]
+      }
     },
     "page-christmas": {
       "kind": "page",
@@ -89,9 +99,17 @@
       "title": "Christmas treats",
       "text": "Sweet things for the festive table",
       "products": [
-        {"name": "cm-plum-cake"},
-        {"name": "bakemill-plum-cake", "h": 0.84}
-      ]
+        {"name": "ajmi-dates-cashew-cake", "h": 0.74},
+        {"name": "ajmi-rich-plum-cake", "h": 0.92, "gap": -0.03},
+        {"name": "santa", "h": 1, "gap": -0.012}
+      ],
+      "phone": {
+        "products": [
+          {"name": "ajmi-dates-cashew-cake", "h": 0.74},
+          {"name": "ajmi-rich-plum-cake", "h": 0.92, "gap": -0.1},
+          {"name": "santa", "h": 1, "gap": -0.08}
+        ]
+      }
     },
     "home-christmas-offers": {
       "kind": "home",

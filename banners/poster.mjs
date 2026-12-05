@@ -287,7 +287,7 @@ function fullPoster(d, size, W, H, scene, products, shop, theme) {
   const ink = theme.dark ? "#ffffff" : theme.title.startsWith("linear") ? "#1d2a22" : theme.title;
   const plateTitle = theme.plateTitle ?? GOLD;
   const gradientTitle = plateTitle.startsWith("linear");
-  const features = (d.features ?? SERVICES).slice(0, 4);
+  const features = (Array.isArray(d.features) ? d.features : SERVICES).slice(0, 4);
   const showFeatures = d.features !== false && !(mode === "tall" && d.kind === "promo") && !(mode === "short" && !d.phoneFeatures);
   const signoff = d.signoff ?? "Freshness. Quality. Always.";
   const sizes = {
